@@ -1664,7 +1664,7 @@
     "type": "conceptual",
     "difficulty": "intermediate",
     "prompt": "How do React 19 `useActionState` and `useFormStatus` simplify async form handling?",
-    "shortExplanation": "`useActionState` wraps an async action function and returns `[state, formAction, isPending]`, eliminating manual loading/error `useState` boilerplate. `useFormStatus` (from `react-dom`) lets nested submit buttons read the parent `<form>` pending status without prop drilling.",
+    "shortExplanation": "`useActionState` (from `react`) wraps an async action function and returns `[state, formAction, isPending]`, eliminating manual loading/error `useState` boilerplate. `useFormStatus` (a **`react-dom` web-only API**, not available in React Native) lets nested submit buttons read the parent `<form>` pending status without prop drilling.",
     "tags": [
       "react-19",
       "forms",
@@ -1692,7 +1692,8 @@
       "suspense"
     ],
     "estimatedMinutes": 6,
-    "order": 92
+    "order": 92,
+    "detailedExplanation": "Unlike `useContext`, `use()` can be called inside conditionals and loops. When reading a Promise, `use()` integrates with the nearest `<Suspense>` boundary while pending and with an Error Boundary on rejection (it cannot be wrapped in `try/catch`). Always pass a stable, cached Promise created outside render (such as from a framework loader or Server Component) so re-renders do not trigger infinite suspensions."
   },
   {
     "id": "react-q-093",
@@ -1762,5 +1763,25 @@
     ],
     "estimatedMinutes": 7,
     "order": 96
+  },
+  {
+    "id": "react-q-097",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-rendering",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "How do React Server Components (RSC) differ from Client Components, and what are the trade-offs?",
+    "shortExplanation": "**Server Components** run exclusively on the server (zero JavaScript shipped to the client) and can access databases/secrets directly, while **Client Components** (marked with `\"use client\"`) run in the client bundle to support state, effects, and event handlers. RSC requires a supporting framework/bundler (e.g., Next.js App Router) rather than plain React SPAs or core React Native.",
+    "detailedExplanation": "Props passed from a Server Component to a Client Component must be serializable across the network boundary (no raw functions or class instances). Client Components can still be rendered inside Server Components, and Server Components can be passed as `children` props into Client Components to avoid pulling heavy server-only modules into the client bundle.",
+    "tags": [
+      "react-19",
+      "rsc",
+      "server-components",
+      "client-components",
+      "architecture"
+    ],
+    "estimatedMinutes": 7,
+    "order": 97
   }
 ]

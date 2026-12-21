@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.2.0",
-  "lastUpdated": "2026-12-21T18:52:02.878Z",
+  "contentVersion": "1.3.0",
+  "lastUpdated": "2026-12-21T19:00:50.687Z",
   "categories": "content/categories.json",
   "categoriesChecksum": "e6583511ba5cac251f4f182b919dd8f41e114d8e9722ff02916c1385a24582d7",
   "stats": {
@@ -9,7 +9,7 @@
     "categories": 12,
     "topics": 95,
     "guides": 30,
-    "questions": 298
+    "questions": 299
   },
   "technologies": [
     {
@@ -43,7 +43,7 @@
       "counts": {
         "topics": 30,
         "guides": 10,
-        "questions": 96
+        "questions": 97
       },
       "files": {
         "metadata": "content/technologies/react/technology.json",
@@ -55,7 +55,7 @@
         "metadata": "ebb26aa437d751801a1d8e5173d3866c1bfa5a49136a1fe05234ccb757d5d6a8",
         "topics": "989c838c4a1d1aa218872b8079ceeaec2ed5272a61643d67d6bafdd4f1123019",
         "guides": "043f61a1876582a61dfcf72944de4bb86f2ca58cdbca3b0b032d52873f8a4a79",
-        "questions": "a0b137e865c2624ca71480db3cf66a2ad9cc485593e9e3853d2b729d59025321"
+        "questions": "cd06125eae3abed723867fea2d0525008c74d64fdd657f8974d3f99c5067c04a"
       }
     },
     {
@@ -78,7 +78,7 @@
         "metadata": "9f80bf8577d3f23249b05de14cc90a6ac0bf7e246ce0d30cb390d69d68174f12",
         "topics": "69aa1beef6e7fee3dcc16e006441d128768d4bb7740bed42f926de294e255315",
         "guides": "1b4523f819426f882fe72b5d59546bbfb17a0eea1c90f7faaade75e35be20afb",
-        "questions": "2b8d03ec91bbf42a3cb1ea888b0a2db0a404285cf2c7f13ce227c27179ba3b78"
+        "questions": "d368a1bc2da2c9cb3109d3b2d6dfef9180c7eb8f49428498c2765749d538a0d6"
       }
     }
   ]

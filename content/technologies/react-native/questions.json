@@ -957,7 +957,8 @@
     "tags": [
       "hermes",
       "startup-time"
-    ]
+    ],
+    "detailedExplanation": "Hermes became the default JavaScript engine in React Native to deliver faster startup and lower memory overhead via AOT bytecode. **Version-specific status:** React Native **0.82** introduced an experimental opt-in for **Hermes V1**, and React Native **0.84** enabled **Hermes V1 by default** on both iOS and Android—do not assume Hermes V1 behavior on older React Native versions."
   },
   {
     "id": "rn-q-052",
@@ -1709,8 +1710,8 @@
     "topicId": "rn-architecture",
     "type": "conceptual",
     "difficulty": "expert",
-    "prompt": "Summarize the evolution and current status of React Native’s New Architecture (0.68 → 0.76 → 0.82+).",
-    "shortExplanation": "Introduced experimentally in RN 0.68, the **New Architecture** (JSI, Fabric, TurboModules, Codegen) became **enabled by default in RN 0.76**, and legacy architecture code paths were deprecated/removed starting in **RN 0.82+**, making the C++/JSI core the standard runtime.",
+    "prompt": "Summarize the evolution and current status of React Native’s New Architecture (0.68 → 0.76 → 0.82 → 0.84).",
+    "shortExplanation": "Introduced experimentally in RN **0.68**, the New Architecture (JSI, Fabric, TurboModules, Codegen) became **enabled by default in RN 0.76**, **New Architecture–only in RN 0.82** (ignoring `newArchEnabled=false` / `RCT_NEW_ARCH_ENABLED=0`), and paired with **Hermes V1 by default in RN 0.84**.",
     "tags": [
       "new-architecture",
       "jsi",
@@ -1718,6 +1719,7 @@
       "turbo-modules"
     ],
     "estimatedMinutes": 6,
-    "order": 96
+    "order": 96,
+    "detailedExplanation": "In React Native 0.82, apps can no longer opt out to the legacy Bridge/Paper architecture via `newArchEnabled=false` or `RCT_NEW_ARCH_ENABLED=0`, and Hermes V1 became available as an experimental opt-in. React Native 0.84 promoted Hermes V1 to the default engine on iOS and Android and enabled precompiled `.xcframework` React Native core binaries on iOS by default."
   }
 ]

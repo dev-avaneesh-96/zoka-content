@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.0] - 2026-12-22
+
+### Phase 7.1 – Final Interview Question Coverage & Accuracy Audit
+
+- **React (96 -> 97 questions)**:
+  - Updated `react-q-091` to explicitly identify `useFormStatus` as a `react-dom` (web-only) API unavailable in React Native.
+  - Updated `react-q-092` to clarify React 19 `use()` requires a stable/cached Promise created outside render and integrates with Error Boundaries (cannot be wrapped in `try/catch`).
+  - Added `react-q-097` (Senior, Comparison) covering React Server Components (RSC) vs Client Components and framework/bundler requirements.
+- **React Native (96 -> 96 questions)**:
+  - Updated `rn-q-051` with version-specific Hermes V1 status (experimental opt-in in RN 0.82; default in RN 0.84).
+  - Updated `rn-q-096` to document the exact milestone progression (0.68 -> 0.76 -> 0.82 New Architecture only -> 0.84 Hermes V1 by default).
+- **JavaScript (106 -> 106 questions)**:
+  - Audited and confirmed browser vs Node.js distinctions (`js-q-087`, `js-q-097`) are accurate; no edits required.
+- Updated `manifest.json` SHA-256 checksums, counts (299 total questions), and `contentVersion` to `1.3.0`.
+
 All notable content releases for `zoka-content` are documented in this file.
 
 ## [1.2.0] — 2026-12-22
