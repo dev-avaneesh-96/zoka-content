@@ -37,7 +37,10 @@
       }
     ],
     "estimatedMinutes": 12,
-    "relatedTopicIds": ["rn-fabric", "rn-turbo-modules"],
+    "relatedTopicIds": [
+      "rn-fabric",
+      "rn-turbo-modules"
+    ],
     "order": 2
   },
   {
@@ -48,7 +51,115 @@
     "shortExplanation": "`ScrollView` renders all child elements immediately; `FlatList` renders items lazily inside a sliding viewport window to preserve memory and frame rate.",
     "detailedExplanation": "For a small settings page of 10 rows, `ScrollView` is simple and appropriate. For feeds or catalogs with hundreds or thousands of items, `FlatList` unmounts off-screen rows beyond `windowSize`, reducing peak RAM and initial mount latency. Combine it with memoized row components, stable `keyExtractor`, and `getItemLayout` for fixed-height rows.",
     "estimatedMinutes": 9,
-    "relatedTopicIds": ["rn-performance"],
+    "relatedTopicIds": [
+      "rn-performance"
+    ],
     "order": 3
+  },
+  {
+    "id": "lc-rn-architecture-guide",
+    "topicId": "rn-architecture",
+    "technologyId": "react-native",
+    "title": "React Native Architecture (Classic vs New Architecture)",
+    "shortExplanation": "React Native maps React trees to real native UI views. The New Architecture replaces the async JSON Bridge with JSI, Fabric, and TurboModules.",
+    "detailedExplanation": "Under the Classic Architecture, JS and native communicated asynchronously via batched JSON messages across the Bridge. The **New Architecture** introduces three pillars: **JSI** (direct C++ HostObject references without JSON serialization), **Fabric** (unified C++ shadow tree renderer supporting concurrent React and synchronous layout measurement), and **TurboModules** (lazy-loaded, Codegen-typed native modules). Combined with **Hermes** bytecode AOT compilation, startup time and UI responsiveness improve substantially.",
+    "bestPractices": [
+      "Understand which work belongs on the JS thread vs UI thread before optimizing."
+    ],
+    "estimatedMinutes": 16,
+    "relatedTopicIds": [
+      "rn-bridge-jsi",
+      "rn-fabric",
+      "rn-turbo-modules",
+      "rn-hermes"
+    ],
+    "order": 4
+  },
+  {
+    "id": "lc-rn-navigation-guide",
+    "topicId": "rn-navigation",
+    "technologyId": "react-native",
+    "title": "Navigation and Application Structure Guide",
+    "shortExplanation": "Organize mobile apps with native stacks, bottom tabs, deep links, and clean separation between route files and feature logic.",
+    "detailedExplanation": "Keep route files thin and pass only serializable IDs as navigation parameters (never full objects or callbacks). Remember that tab screens stay **mounted** when switching tabs—use focus effects (`useFocusEffect`) rather than mount-only effects when refreshing data on return.",
+    "estimatedMinutes": 14,
+    "relatedTopicIds": [
+      "rn-nested-navigation",
+      "rn-deep-linking",
+      "rn-screen-lifecycle"
+    ],
+    "order": 5
+  },
+  {
+    "id": "lc-rn-storage-guide",
+    "topicId": "rn-storage",
+    "technologyId": "react-native",
+    "title": "Choosing the Right Local Storage in React Native",
+    "shortExplanation": "Match storage tools to data sensitivity, size, and query needs: AsyncStorage, SecureStore, MMKV, or SQLite.",
+    "detailedExplanation": "Use **SecureStore** (Keychain/Keystore) for auth tokens and secrets. Use **AsyncStorage** for small unencrypted JSON preferences and lightweight caches. Use **MMKV** (JSI-backed) for ultra-fast synchronous key-value reads. Use **SQLite** for large relational datasets needing indexed queries.",
+    "commonMistakes": [
+      "Storing passwords or JWT secrets inside plain AsyncStorage."
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "rn-offline-handling"
+    ],
+    "order": 6
+  },
+  {
+    "id": "lc-rn-platform-guide",
+    "topicId": "rn-platform-specific",
+    "technologyId": "react-native",
+    "title": "Cross-Platform UI and Platform-Specific Code",
+    "shortExplanation": "Share 90%+ of application logic while isolating platform polish cleanly using `Platform.select`, file extensions, and safe-area insets.",
+    "detailedExplanation": "Always account for notches, status bars, home indicators, and Android navigation bars via `react-native-safe-area-context`. Use `shadow*` props on iOS and `elevation` on Android. When behavior diverges significantly, isolate implementations in `.ios.js`, `.android.js`, and `.web.js` files.",
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "rn-android-ios-diff",
+      "rn-stylesheet"
+    ],
+    "order": 7
+  },
+  {
+    "id": "lc-rn-debugging-guide",
+    "topicId": "rn-debugging",
+    "technologyId": "react-native",
+    "title": "Debugging Production React Native Apps",
+    "shortExplanation": "Dev mode masks real frame drops and startup costs—always profile performance and validate crashes against release builds.",
+    "detailedExplanation": "Use React Native DevTools for JS debugging and React component profiling. Inspect native crashes with `adb logcat` on Android and Xcode Console / symbolicated crash reports on iOS. Track JS heap growth and image decoding memory carefully on mid-range Android devices.",
+    "estimatedMinutes": 14,
+    "relatedTopicIds": [
+      "rn-release-builds",
+      "rn-performance"
+    ],
+    "order": 8
+  },
+  {
+    "id": "lc-rn-offline-guide",
+    "topicId": "rn-offline-handling",
+    "technologyId": "react-native",
+    "title": "Offline-First Resilience Patterns",
+    "shortExplanation": "Mobile networks drop constantly—render cached data immediately, validate updates atomically, and never block startup on remote requests.",
+    "detailedExplanation": "A resilient app separates content fetch from screen mount: load the last valid local snapshot first, fetch updates asynchronously with explicit timeouts, validate incoming payloads before replacing cache, and surface calm non-blocking offline status banners.",
+    "estimatedMinutes": 14,
+    "relatedTopicIds": [
+      "rn-storage",
+      "rn-app-lifecycle"
+    ],
+    "order": 9
+  },
+  {
+    "id": "lc-rn-forms-guide",
+    "topicId": "rn-textinput",
+    "technologyId": "react-native",
+    "title": "Mobile Forms, Keyboard Handling, and Accessibility",
+    "shortExplanation": "Good mobile forms prevent keyboard overlap, chain focus smoothly across inputs, and announce validation errors clearly.",
+    "detailedExplanation": "Wrap forms in `KeyboardAvoidingView` (or keyboard-aware scroll views), set appropriate `keyboardType` and `returnKeyType`, disable auto-capitalization on email/username inputs, and ensure touch targets remain at least `44×44` pt.",
+    "estimatedMinutes": 10,
+    "relatedTopicIds": [
+      "rn-forms-validation",
+      "rn-pressable"
+    ],
+    "order": 10
   }
 ]

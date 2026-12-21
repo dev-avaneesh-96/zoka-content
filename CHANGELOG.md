@@ -2,6 +2,16 @@
 
 All notable content releases for `zoka-content` are documented in this file.
 
+## [1.1.0] — 2026-12-22
+
+### Added
+- Major learning content expansion across all three existing technologies (zero existing IDs changed or removed):
+  - **JavaScript**: 35 topics (+26), 10 guides (+7), 100 questions (+88)
+  - **React**: 30 topics (+21), 10 guides (+7), 90 questions (+78)
+  - **React Native**: 30 topics (+20), 10 guides (+7), 90 questions (+78)
+- Total catalog size: **3 technologies, 12 categories, 95 topics, 30 guides, 280 interview questions**.
+- Recalculated SHA-256 checksums for every modified JSON file in `manifest.json`.
+
 ## [1.0.0] — 2026-12-21
 
 ### Added

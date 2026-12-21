@@ -9,12 +9,32 @@
     "prompt": "What is the default `flexDirection` in React Native compared to CSS on the web?",
     "shortExplanation": "React Native defaults to `'column'`, whereas CSS on the web defaults to `'row'`.",
     "options": [
-      { "id": "a", "text": "Both default to `'row'`.", "isCorrect": false },
-      { "id": "b", "text": "React Native defaults to `'column'`; web CSS defaults to `'row'`.", "isCorrect": true },
-      { "id": "c", "text": "React Native defaults to `'column-reverse'`.", "isCorrect": false },
-      { "id": "d", "text": "React Native requires `display: 'flex'` before `flexDirection` works.", "isCorrect": false }
+      {
+        "id": "a",
+        "text": "Both default to `'row'`.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "React Native defaults to `'column'`; web CSS defaults to `'row'`.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "React Native defaults to `'column-reverse'`.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "React Native requires `display: 'flex'` before `flexDirection` works.",
+        "isCorrect": false
+      }
     ],
-    "tags": ["flexbox", "yoga", "layout"],
+    "tags": [
+      "flexbox",
+      "yoga",
+      "layout"
+    ],
     "estimatedMinutes": 3,
     "order": 1
   },
@@ -28,7 +48,12 @@
     "prompt": "When should you choose `FlatList` over `ScrollView`?",
     "shortExplanation": "Use `ScrollView` for a small, bounded set of elements. Use `FlatList` for large or dynamic lists so only items near the viewport are mounted.",
     "detailedExplanation": "`ScrollView` instantiates every child native view at once, which causes high memory usage and slow initial rendering on long datasets. `FlatList` uses windowed rendering (`initialNumToRender`, `windowSize`) to mount items on demand.",
-    "tags": ["flatlist", "scrollview", "memory", "lists"],
+    "tags": [
+      "flatlist",
+      "scrollview",
+      "memory",
+      "lists"
+    ],
     "estimatedMinutes": 4,
     "order": 2
   },
@@ -41,7 +66,11 @@
     "difficulty": "beginner",
     "prompt": "Does React Native render web HTML inside a WebView to build its UI?",
     "shortExplanation": "No. Core components like `<View>`, `<Text>`, and `<Image>` map to real platform native views (`UIView` / `android.view.View`) controlled by React running in JavaScript.",
-    "tags": ["architecture", "native-views", "fundamentals"],
+    "tags": [
+      "architecture",
+      "native-views",
+      "fundamentals"
+    ],
     "estimatedMinutes": 3,
     "order": 3
   },
@@ -55,7 +84,11 @@
     "prompt": "What are the primary responsibilities of the JavaScript thread versus the UI (main) thread in React Native?",
     "shortExplanation": "The JS thread executes React logic, business code, and API handlers; the UI thread renders native views, handles touch gestures, and draws frames at 60–120fps.",
     "detailedExplanation": "If heavy synchronous computation stalls the JS thread, interactions requiring JS callbacks (like navigation transitions or state updates) feel sluggish—even though native scroll momentum or compositor-driven animations can remain smooth on the UI thread.",
-    "tags": ["threads", "js-thread", "ui-thread"],
+    "tags": [
+      "threads",
+      "js-thread",
+      "ui-thread"
+    ],
     "estimatedMinutes": 5,
     "order": 4
   },
@@ -72,7 +105,11 @@
       "Pass small serializable IDs in route params and load full data inside the target screen.",
       "Provide a fallback not-found screen for invalid or expired deep link targets."
     ],
-    "tags": ["navigation", "deep-linking", "routing"],
+    "tags": [
+      "navigation",
+      "deep-linking",
+      "routing"
+    ],
     "estimatedMinutes": 6,
     "order": 5
   },
@@ -93,7 +130,12 @@
         "code": "<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>\n  <AppIcon name=\"info\" size={18} />\n  <Text style={{ flex: 1 }}>\n    Long explanatory text that now wraps cleanly inside the row.\n  </Text>\n</View>"
       }
     ],
-    "tags": ["flexbox", "text-wrapping", "debugging", "layout"],
+    "tags": [
+      "flexbox",
+      "text-wrapping",
+      "debugging",
+      "layout"
+    ],
     "estimatedMinutes": 4,
     "order": 6
   },
@@ -107,7 +149,12 @@
     "prompt": "Compare the legacy React Native Bridge with JSI. What bottlenecks does JSI eliminate?",
     "shortExplanation": "The legacy Bridge forced asynchronous, batched JSON serialization over a message queue. JSI replaces it with direct C++ HostObject bindings, removing JSON serialization overhead and allowing synchronous calls when required.",
     "detailedExplanation": "With JSI, JavaScript libraries can invoke native C++/Obj-C/Java methods directly without copying huge payloads through JSON strings—unlocking much faster storage (MMKV), gesture/animation engines (Reanimated worklets), and Fabric.",
-    "tags": ["bridge", "jsi", "performance", "new-architecture"],
+    "tags": [
+      "bridge",
+      "jsi",
+      "performance",
+      "new-architecture"
+    ],
     "estimatedMinutes": 7,
     "order": 7
   },
@@ -120,7 +167,12 @@
     "difficulty": "senior",
     "prompt": "How do TurboModules improve startup time and type safety compared to legacy Native Modules?",
     "shortExplanation": "TurboModules load lazily on first access instead of eagerly initializing every module at app startup, communicate through JSI without JSON serialization, and use Codegen to generate strongly typed native interfaces.",
-    "tags": ["turbo-modules", "startup-time", "codegen", "jsi"],
+    "tags": [
+      "turbo-modules",
+      "startup-time",
+      "codegen",
+      "jsi"
+    ],
     "estimatedMinutes": 6,
     "order": 8
   },
@@ -137,7 +189,11 @@
       "Check if a maintained Expo module already covers the capability before writing custom native code.",
       "Keep the native module surface small, typed, and well-isolated behind a JS adapter."
     ],
-    "tags": ["native-modules", "architecture", "trade-offs"],
+    "tags": [
+      "native-modules",
+      "architecture",
+      "trade-offs"
+    ],
     "estimatedMinutes": 6,
     "order": 9
   },
@@ -151,7 +207,12 @@
     "prompt": "Explain the Fabric rendering pipeline and how its shared C++ shadow tree unlocks concurrent React and synchronous layout measurements.",
     "shortExplanation": "Fabric executes a unified C++ renderer across iOS and Android. React creates immutable shadow tree nodes with Yoga layout computed in C++, allowing synchronous measurements (`measure()`) and priority-aware concurrent updates without hopping asynchronously through JSON.",
     "detailedExplanation": "The pipeline runs in three phases: (1) Render — creating immutable C++ shadow nodes from React elements, (2) Commit — running Yoga layout and promoting the next shadow tree atomically, and (3) Mount — diffing and mutating host views on the UI thread.",
-    "tags": ["fabric", "shadow-tree", "yoga", "new-architecture"],
+    "tags": [
+      "fabric",
+      "shadow-tree",
+      "yoga",
+      "new-architecture"
+    ],
     "estimatedMinutes": 10,
     "order": 10
   },
@@ -164,7 +225,13 @@
     "difficulty": "expert",
     "prompt": "A gesture-driven card stack drops to 20fps on mid-range Android devices even after memoizing components. Where is the bottleneck and how do you solve it?",
     "shortExplanation": "Animated values are likely updated on the JS thread via `useState`, causing a React re-render every frame. Move gesture tracking and style interpolation to UI-thread worklets (e.g., Reanimated + Gesture Handler) so React never re-renders during the drag.",
-    "tags": ["performance", "reanimated", "worklets", "ui-thread", "android"],
+    "tags": [
+      "performance",
+      "reanimated",
+      "worklets",
+      "ui-thread",
+      "android"
+    ],
     "estimatedMinutes": 8,
     "order": 11
   },
@@ -181,8 +248,1368 @@
       "Profile JS frame rate and memory in a release build—never benchmark in dev mode with debugging enabled.",
       "Tune `windowSize`, `maxToRenderPerBatch`, and `removeClippedSubviews` based on measured memory vs blank-area trade-offs."
     ],
-    "tags": ["flatlist", "blank-frames", "virtualization", "android", "profiling"],
+    "tags": [
+      "flatlist",
+      "blank-frames",
+      "virtualization",
+      "android",
+      "profiling"
+    ],
     "estimatedMinutes": 9,
     "order": 12
+  },
+  {
+    "id": "rn-q-013",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-view-text",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why must raw strings always be wrapped inside a `<Text>` component in React Native?",
+    "shortExplanation": "Unlike HTML where text can live directly inside a `<div>`, React Native throws a runtime error if a string is rendered directly inside `<View>`. Only `<Text>` maps to native text-rendering widgets.",
+    "estimatedMinutes": 4,
+    "order": 13,
+    "tags": [
+      "view",
+      "text"
+    ]
+  },
+  {
+    "id": "rn-q-014",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-pressable",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "Why is `Pressable` preferred over `TouchableOpacity` and `TouchableHighlight` in modern React Native?",
+    "shortExplanation": "`Pressable` provides a unified, extensible API supporting state-based styling (`pressed`), `hitSlop`, `android_ripple`, hover/focus states on web, and long-press handling.",
+    "estimatedMinutes": 4,
+    "order": 14,
+    "tags": [
+      "pressable",
+      "touchables"
+    ]
+  },
+  {
+    "id": "rn-q-015",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-stylesheet",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What are the benefits of using `StyleSheet.create()` over inline style objects?",
+    "shortExplanation": "It validates style properties in development, keeps render functions clean, creates stable style references instead of allocating new objects every render, and improves readability.",
+    "estimatedMinutes": 4,
+    "order": 15,
+    "tags": [
+      "stylesheet",
+      "styling"
+    ]
+  },
+  {
+    "id": "rn-q-016",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-images",
+    "type": "debugging",
+    "difficulty": "beginner",
+    "prompt": "Why does a remote `<Image source={{ uri: \"...\" }} />` render blank even when the URL works?",
+    "shortExplanation": "Unlike local static images (`require(\"./img.png\")`), React Native cannot determine remote image dimensions ahead of time—you must specify explicit `width` and `height` (or `aspectRatio`).",
+    "estimatedMinutes": 4,
+    "order": 16,
+    "tags": [
+      "image",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rn-q-017",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-stylesheet",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Do CSS units like `px`, `rem`, or `em` work in React Native StyleSheet?",
+    "shortExplanation": "No. Style values are unitless density-independent numbers (dip/pt) or percentage strings like `\"100%\"`—never `\"16px\"` or `\"1rem\"`.",
+    "estimatedMinutes": 4,
+    "order": 17,
+    "tags": [
+      "stylesheet",
+      "layout"
+    ]
+  },
+  {
+    "id": "rn-q-018",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-stylesheet",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "How do shadows differ between iOS and Android in React Native?",
+    "shortExplanation": "iOS uses `shadowColor`, `shadowOffset`, `shadowOpacity`, and `shadowRadius`. Android uses the single `elevation` property (or modern CSS `boxShadow` in newer React Native versions).",
+    "estimatedMinutes": 4,
+    "order": 18,
+    "tags": [
+      "shadows",
+      "android",
+      "ios"
+    ]
+  },
+  {
+    "id": "rn-q-019",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-platform-specific",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which API cleanly returns platform-specific values inline inside JavaScript?",
+    "shortExplanation": "`Platform.select({ ios: ..., android: ..., web: ..., default: ... })` selects the matching value for the active runtime.",
+    "estimatedMinutes": 4,
+    "order": 19,
+    "options": [
+      {
+        "id": "a",
+        "text": "`Device.choose()`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "`Platform.select()`",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "`StyleSheet.platform()`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "`OS.switch()`",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "platform",
+      "api"
+    ]
+  },
+  {
+    "id": "rn-q-020",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is the purpose of `keyExtractor` in a `FlatList`?",
+    "shortExplanation": "It tells `FlatList` how to derive a unique string key for each item so React Native can track, recycle, and preserve item state accurately across updates.",
+    "estimatedMinutes": 4,
+    "order": 20,
+    "tags": [
+      "flatlist",
+      "keys"
+    ]
+  },
+  {
+    "id": "rn-q-021",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-sectionlist",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "When should you use `SectionList` instead of `FlatList`?",
+    "shortExplanation": "Use `SectionList` when displaying logically grouped lists with section headers (such as contacts grouped A–Z or transaction history grouped by date) including sticky header support.",
+    "estimatedMinutes": 4,
+    "order": 21,
+    "tags": [
+      "sectionlist",
+      "flatlist"
+    ]
+  },
+  {
+    "id": "rn-q-022",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-textinput",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "How do you prevent the on-screen keyboard from covering form inputs at the bottom of a screen?",
+    "shortExplanation": "Use `KeyboardAvoidingView` (typically `behavior=\"padding\"` on iOS) combined with a `ScrollView` with `keyboardShouldPersistTaps=\"handled\"`.",
+    "estimatedMinutes": 4,
+    "order": 22,
+    "tags": [
+      "keyboard",
+      "forms"
+    ]
+  },
+  {
+    "id": "rn-q-023",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-view-text",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What does `numberOfLines={2}` on a `<Text>` component do?",
+    "shortExplanation": "It truncates overflowing text after two lines with an ellipsis (`...` by default, configurable via `ellipsizeMode`).",
+    "estimatedMinutes": 4,
+    "order": 23,
+    "tags": [
+      "text",
+      "ui"
+    ]
+  },
+  {
+    "id": "rn-q-024",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-stylesheet",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What does `StyleSheet.hairlineWidth` represent?",
+    "shortExplanation": "It represents the thinnest crisp line width supported on the current device screen density (1 physical pixel divided by `PixelRatio.get()`).",
+    "estimatedMinutes": 4,
+    "order": 24,
+    "tags": [
+      "stylesheet",
+      "pixel-ratio"
+    ]
+  },
+  {
+    "id": "rn-q-025",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "In React Native, if a parent has `flexDirection: \"column\"`, which axis does `justifyContent` control?",
+    "shortExplanation": "`justifyContent` always aligns items along the **main axis**—which is vertical when `flexDirection` is `\"column\"`.",
+    "estimatedMinutes": 4,
+    "order": 25,
+    "options": [
+      {
+        "id": "a",
+        "text": "Horizontal (cross axis)",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "Vertical (main axis)",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Both axes simultaneously",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "Only text baseline alignment",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "flexbox",
+      "layout"
+    ]
+  },
+  {
+    "id": "rn-q-026",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-core-components",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `Image` and `ImageBackground`?",
+    "shortExplanation": "`ImageBackground` wraps an `Image` with `position: \"absolute\"` so you can safely nest child components on top of it (unlike `Image`, which cannot contain children directly).",
+    "estimatedMinutes": 4,
+    "order": 26,
+    "tags": [
+      "image",
+      "components"
+    ]
+  },
+  {
+    "id": "rn-q-027",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-platform-specific",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why should you use `react-native-safe-area-context` instead of hardcoded top/bottom padding?",
+    "shortExplanation": "Notches, Dynamic Islands, status bars, and gesture indicator bars vary across devices and orientations. Safe-area insets dynamically adapt padding to each screen.",
+    "estimatedMinutes": 4,
+    "order": 27,
+    "tags": [
+      "safe-area",
+      "layout"
+    ]
+  },
+  {
+    "id": "rn-q-028",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-pressable",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is `hitSlop` on `Pressable` and when should you use it?",
+    "shortExplanation": "`hitSlop` expands the invisible touchable area around a small icon or button without changing its visual layout, helping meet the `44×44` pt mobile touch-target guideline.",
+    "estimatedMinutes": 4,
+    "order": 28,
+    "tags": [
+      "pressable",
+      "accessibility"
+    ]
+  },
+  {
+    "id": "rn-q-029",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-stylesheet",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "How does passing an array to `style` work in React Native?",
+    "shortExplanation": "`style={[baseStyle, active && activeStyle, overrideStyle]}` merges styles from left to right—later entries override earlier properties, and falsy entries are safely ignored.",
+    "estimatedMinutes": 4,
+    "order": 29,
+    "tags": [
+      "stylesheet",
+      "composition"
+    ]
+  },
+  {
+    "id": "rn-q-030",
+    "technologyId": "react-native",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "rn-core-components",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why does React Native require a `<View>` or `<ScrollView>` instead of scrolling automatically like a web browser?",
+    "shortExplanation": "Unlike web browsers where `<body>` scrolls by default, native view containers clip or overflow statically unless placed inside a scrollable host component (`ScrollView`, `FlatList`, `SectionList`).",
+    "estimatedMinutes": 4,
+    "order": 30,
+    "tags": [
+      "scrollview",
+      "layout"
+    ]
+  },
+  {
+    "id": "rn-q-031",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-storage",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `AsyncStorage` and `expo-secure-store` (Keychain/Keystore).",
+    "shortExplanation": "`AsyncStorage` is unencrypted, asynchronous key-value storage suited for preferences and public caches. `SecureStore` encrypts small sensitive values (auth tokens, keys) using OS hardware-backed Keychain (iOS) or Keystore (Android).",
+    "estimatedMinutes": 5,
+    "order": 31,
+    "tags": [
+      "storage",
+      "security"
+    ]
+  },
+  {
+    "id": "rn-q-032",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-screen-lifecycle",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does `useEffect(..., [])` not re-run when returning to a tab screen in tab navigation?",
+    "shortExplanation": "Bottom tab navigators keep inactive tab screens mounted in memory to preserve scroll position and state. Use `useFocusEffect` when work must re-run every time the screen gains focus.",
+    "estimatedMinutes": 5,
+    "order": 32,
+    "tags": [
+      "navigation",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": "rn-q-033",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-app-lifecycle",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What are the three `AppState` values in React Native and how do you use them?",
+    "shortExplanation": "`active` (foreground interactive), `background` (minimized/hidden), and `inactive` (iOS transitions/incoming call overlay). Pause polling/timers in background and refresh stale data when returning to `active`.",
+    "estimatedMinutes": 5,
+    "order": 33,
+    "tags": [
+      "appstate",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": "rn-q-034",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does putting a `FlatList` inside a vertical `ScrollView` trigger a \"VirtualizedLists should never be nested\" warning?",
+    "shortExplanation": "The outer `ScrollView` gives the inner `FlatList` infinite height, completely disabling virtualization and rendering every item at once. Use `ListHeaderComponent` / `ListFooterComponent` on the `FlatList` instead.",
+    "estimatedMinutes": 5,
+    "order": 34,
+    "tags": [
+      "flatlist",
+      "scrollview",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rn-q-035",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What does `getItemLayout` do in `FlatList` and when can you use it?",
+    "shortExplanation": "When rows have a fixed, known height, `getItemLayout` lets `FlatList` compute scroll offsets synchronously in O(1) without measuring every item asynchronously—dramatically speeding up `scrollToIndex` and initial jumps.",
+    "estimatedMinutes": 5,
+    "order": 35,
+    "tags": [
+      "flatlist",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-036",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-nested-navigation",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "Why should you place a Stack Navigator inside each Tab rather than sharing one Stack across all Tabs?",
+    "shortExplanation": "Nesting a Stack per Tab gives each tab its own independent back history and smooth native header transitions, matching iOS and Android platform conventions.",
+    "estimatedMinutes": 5,
+    "order": 36,
+    "tags": [
+      "navigation",
+      "tabs",
+      "stack"
+    ]
+  },
+  {
+    "id": "rn-q-037",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-android-ios-diff",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "How should your app handle the Android hardware/gesture back button cleanly?",
+    "shortExplanation": "Navigation libraries handle popping stack screens automatically. For custom modals or unsaved-form confirmations, subscribe to `BackHandler` (`hardwareBackPress`) and return `true` when intercepting.",
+    "estimatedMinutes": 5,
+    "order": 37,
+    "tags": [
+      "android",
+      "backhandler"
+    ]
+  },
+  {
+    "id": "rn-q-038",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-platform-specific",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `Platform.select()` with `.ios.js` / `.android.js` / `.web.js` file extensions.",
+    "shortExplanation": "Use `Platform.select()` for small inline tweaks (a padding value or shadow style). Use platform file extensions when the entire component or module implementation diverges meaningfully (keeping imports clean).",
+    "estimatedMinutes": 5,
+    "order": 38,
+    "tags": [
+      "platform",
+      "architecture"
+    ]
+  },
+  {
+    "id": "rn-q-039",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-permissions",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "What are the best practices when requesting runtime permissions (camera, location, notifications)?",
+    "shortExplanation": "Request permissions **in context** right before the feature needs them (not all at launch), explain clearly why they are needed, and handle permanently denied states with a button linking to OS Settings.",
+    "estimatedMinutes": 5,
+    "order": 39,
+    "tags": [
+      "permissions",
+      "ux"
+    ]
+  },
+  {
+    "id": "rn-q-040",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-debugging",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "Why can a React Native app feel fast in iOS Simulator but lag noticeably on a mid-range Android phone?",
+    "shortExplanation": "Desktop CPUs run the JS thread far faster than mobile ARM cores, and dev mode disables optimizations while adding DevTools overhead. Always profile JS/UI FPS on real mid-range Android release builds.",
+    "estimatedMinutes": 5,
+    "order": 40,
+    "tags": [
+      "debugging",
+      "android",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-041",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-textinput",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "How do you chain keyboard \"Next\" focus cleanly between two `TextInput` fields?",
+    "shortExplanation": "Set `returnKeyType=\"next\"` and `blurOnSubmit={false}` on the first input, hold a ref to the second input, and call `secondRef.current?.focus()` inside `onSubmitEditing`.",
+    "estimatedMinutes": 5,
+    "order": 41,
+    "tags": [
+      "textinput",
+      "forms",
+      "ux"
+    ]
+  },
+  {
+    "id": "rn-q-042",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-images",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "Why can displaying full-resolution 4000×3000 camera images inside small 80×80 avatar thumbnails cause crashes on Android?",
+    "shortExplanation": "Native image decoders allocate uncompressed bitmaps in RAM (`4000×3000×4 ≈ 48MB` per image!), quickly triggering Out-Of-Memory (OOM) kills. Resize thumbnails server-side or downsample during load.",
+    "estimatedMinutes": 5,
+    "order": 42,
+    "tags": [
+      "images",
+      "memory",
+      "android"
+    ]
+  },
+  {
+    "id": "rn-q-043",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-deep-linking",
+    "type": "multiple-choice",
+    "difficulty": "intermediate",
+    "prompt": "What should you pass through navigation route params to keep deep links and state restoration reliable?",
+    "shortExplanation": "Pass small, serializable primitive IDs or slugs and fetch full entity data inside the destination screen.",
+    "estimatedMinutes": 5,
+    "order": 43,
+    "options": [
+      {
+        "id": "a",
+        "text": "Full class instances and callback functions.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "Small serializable identifiers (IDs or slugs).",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Entire Redux store snapshots.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "JSX elements for the header.",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "navigation",
+      "deep-linking"
+    ]
+  },
+  {
+    "id": "rn-q-044",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What is the difference between `flex: 1` and `flexGrow: 1` in React Native (Yoga)?",
+    "shortExplanation": "In React Native, `flex: 1` is shorthand for `flexGrow: 1, flexShrink: 1, flexBasis: 0` (dividing space equally regardless of content size). `flexGrow: 1` alone keeps `flexBasis: \"auto\"` and only grows into leftover space.",
+    "estimatedMinutes": 5,
+    "order": 44,
+    "tags": [
+      "flexbox",
+      "yoga"
+    ]
+  },
+  {
+    "id": "rn-q-045",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-view-text",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does nesting a `<Text>` inside another `<Text>` behave differently from nesting `<View>` inside `<Text>`?",
+    "shortExplanation": "Nested `<Text>` elements flow inline and inherit font styles from the parent `<Text>`. Nesting `<View>` inside `<Text>` has limited/inconsistent layout support across platforms and is generally avoided for complex layouts.",
+    "estimatedMinutes": 5,
+    "order": 45,
+    "tags": [
+      "text",
+      "layout"
+    ]
+  },
+  {
+    "id": "rn-q-046",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-pressable",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "How do you provide native-feeling ripple feedback on Android while keeping subtle opacity feedback on iOS with `Pressable`?",
+    "shortExplanation": "Pass `android_ripple={{ color: ... }}` and use the `style={({ pressed }) => [...]}` callback to dim opacity on iOS.",
+    "estimatedMinutes": 5,
+    "order": 46,
+    "tags": [
+      "pressable",
+      "android",
+      "ios"
+    ]
+  },
+  {
+    "id": "rn-q-047",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-forms-validation",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What accessibility props should custom interactive controls in React Native include?",
+    "shortExplanation": "Set `accessibilityRole` (`\"button\"`, `\"link\"`, `\"switch\"`), `accessibilityLabel` (especially for icon-only buttons), and `accessibilityState` (`{ disabled, selected, checked }`).",
+    "estimatedMinutes": 5,
+    "order": 47,
+    "tags": [
+      "accessibility",
+      "ui"
+    ]
+  },
+  {
+    "id": "rn-q-048",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-android-ios-diff",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "Why do `lineHeight` and font rendering heights sometimes look slightly taller or clipped on Android?",
+    "shortExplanation": "Android applies extra default font padding (`includeFontPadding: true`) and tighter ascent/descent metrics. Setting `includeFontPadding: false` and explicit `lineHeight` improves visual consistency.",
+    "estimatedMinutes": 5,
+    "order": 48,
+    "tags": [
+      "android",
+      "typography"
+    ]
+  },
+  {
+    "id": "rn-q-049",
+    "technologyId": "react-native",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What does `extraData` do on a `FlatList`?",
+    "shortExplanation": "`FlatList` is a `PureComponent`—it only re-renders items when `data` reference changes. Pass external selection/filter state via `extraData` so rows update when non-`data` state changes.",
+    "estimatedMinutes": 5,
+    "order": 49,
+    "tags": [
+      "flatlist",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rn-q-050",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-threads",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "Why does a pure `Animated.timing` with `useNativeDriver: true` stay smooth even if the JS thread is briefly busy?",
+    "shortExplanation": "The animation configuration is serialized once to the native side, where the UI thread drives transform/opacity frames independently of JS thread execution.",
+    "estimatedMinutes": 5,
+    "order": 50,
+    "tags": [
+      "threads",
+      "animations"
+    ]
+  },
+  {
+    "id": "rn-q-051",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-hermes",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How does Hermes improve React Native app startup time (TTI) and memory usage?",
+    "shortExplanation": "Hermes compiles JavaScript into compact bytecode **ahead of time (AOT)** during the build instead of parsing and JIT-compiling raw JS at launch, shrinking app memory footprint and accelerating Time to Interactive.",
+    "estimatedMinutes": 7,
+    "order": 51,
+    "tags": [
+      "hermes",
+      "startup-time"
+    ]
+  },
+  {
+    "id": "rn-q-052",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-storage",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare `AsyncStorage` and `MMKV` for frequently accessed local data.",
+    "shortExplanation": "`AsyncStorage` is asynchronous and JSON-bridge/native-call based (slower for high-frequency reads). `MMKV` uses memory-mapped files accessed synchronously via **JSI**, delivering orders-of-magnitude faster reads/writes.",
+    "estimatedMinutes": 7,
+    "order": 52,
+    "tags": [
+      "mmkv",
+      "async-storage",
+      "jsi"
+    ]
+  },
+  {
+    "id": "rn-q-053",
+    "technologyId": "react-native",
+    "categoryId": "system-design",
+    "topicId": "rn-offline-handling",
+    "type": "architecture",
+    "difficulty": "senior",
+    "prompt": "Design an atomic content-update cache for a React Native app consuming remote JSON from GitHub.",
+    "shortExplanation": "1. Load valid cached snapshot immediately. 2. Fetch `manifest.json` in background with timeout. 3. Compare `contentVersion` and skip download if unchanged. 4. Download all files, verify SHA-256 checksums and schema. 5. Commit atomically under a single versioned cache key so interrupted updates never mix old and new data.",
+    "estimatedMinutes": 7,
+    "order": 53,
+    "tags": [
+      "offline",
+      "caching",
+      "architecture"
+    ]
+  },
+  {
+    "id": "rn-q-054",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Passing `renderItem={({ item }) => <Row item={item} onPress={() => nav(item.id)} />}` slows down `FlatList` scrolling. How do you optimize it?",
+    "shortExplanation": "Wrap `Row` in `React.memo`, memoize `renderItem` with `useCallback`, pass stable callbacks (accepting `id` inside `Row` instead of creating inline arrow closures per row), and avoid inline style objects.",
+    "estimatedMinutes": 7,
+    "order": 54,
+    "tags": [
+      "flatlist",
+      "performance",
+      "memo"
+    ]
+  },
+  {
+    "id": "rn-q-055",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-bridge-jsi",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What is a JSI `HostObject`?",
+    "shortExplanation": "A C++ object exposed directly into the JavaScript runtime via JSI, allowing JS code to read properties and call native methods synchronously with zero JSON serialization.",
+    "estimatedMinutes": 7,
+    "order": 55,
+    "tags": [
+      "jsi",
+      "c++",
+      "internals"
+    ]
+  },
+  {
+    "id": "rn-q-056",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-turbo-modules",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What role does Codegen play in TurboModules and Fabric?",
+    "shortExplanation": "Codegen reads typed JavaScript/TypeScript specs at build time and automatically generates matching C++/Objective-C/Java boilerplate interfaces, eliminating manual type-mismatch bugs across JS and native.",
+    "estimatedMinutes": 7,
+    "order": 56,
+    "tags": [
+      "codegen",
+      "turbo-modules",
+      "fabric"
+    ]
+  },
+  {
+    "id": "rn-q-057",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-release-builds",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What are the benefits and risks of enabling ProGuard/R8 minification in Android release builds?",
+    "shortExplanation": "It shrinks APK/AAB size and strips unused bytecode. Risks include stripping native classes accessed only via reflection—requiring explicit keep rules and full testing of release builds before shipping.",
+    "estimatedMinutes": 7,
+    "order": 57,
+    "tags": [
+      "android",
+      "release",
+      "proguard"
+    ]
+  },
+  {
+    "id": "rn-q-058",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-release-builds",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What types of changes can be delivered via Over-The-Air (OTA) updates vs requiring a new App Store / Play Store binary?",
+    "shortExplanation": "OTA updates can ship JavaScript, JSX, and bundled static assets. Any change touching native dependencies, Swift/Kotlin/C++ code, permissions, or `app.json` native config requires a fresh store build.",
+    "estimatedMinutes": 7,
+    "order": 58,
+    "tags": [
+      "ota",
+      "release",
+      "expo"
+    ]
+  },
+  {
+    "id": "rn-q-059",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-native-modules",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How does Expo’s \"try Expo Go first, custom dev build when needed\" workflow affect architecture decisions?",
+    "shortExplanation": "Prefer pure JS and SDK-included `expo-*` modules to keep iteration instant in Expo Go across Android and iOS. Only introduce custom native modules or non-Expo native SDKs when a capability genuinely requires native code.",
+    "estimatedMinutes": 7,
+    "order": 59,
+    "tags": [
+      "expo",
+      "architecture"
+    ]
+  },
+  {
+    "id": "rn-q-060",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What does `removeClippedSubviews` do in `FlatList`, and what caveat applies?",
+    "shortExplanation": "It detaches off-screen child native views from the platform view hierarchy to save memory and draw calls. On complex nested clipping/animation setups it can occasionally cause visual glitches—test on both platforms before enabling globally.",
+    "estimatedMinutes": 7,
+    "order": 60,
+    "tags": [
+      "flatlist",
+      "memory",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-061",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-debugging",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "A production crash only occurs in release builds (never in debug mode). How do you investigate?",
+    "shortExplanation": "1. Verify Hermes/R8/minification differences by testing a local release build. 2. Check symbolicated stack traces in Sentry/Crashlytics (with matching source maps). 3. Inspect native logs (`adb logcat` / Xcode) for OOM kills or missing ProGuard keep rules.",
+    "estimatedMinutes": 7,
+    "order": 61,
+    "tags": [
+      "debugging",
+      "release",
+      "crashes"
+    ]
+  },
+  {
+    "id": "rn-q-062",
+    "technologyId": "react-native",
+    "categoryId": "system-design",
+    "topicId": "rn-offline-handling",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "How do you handle duplicate mutations (e.g., submitting an order twice) when retrying queued offline requests?",
+    "shortExplanation": "Attach a client-generated **idempotency key** (UUID) to every queued write request so the server deduplicates retries safely if the first response timed out after succeeding.",
+    "estimatedMinutes": 7,
+    "order": 62,
+    "tags": [
+      "offline",
+      "reliability",
+      "system-design"
+    ]
+  },
+  {
+    "id": "rn-q-063",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-threads",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "Why does React Native have a dedicated Yoga layout thread (or synchronous C++ layout in Fabric)?",
+    "shortExplanation": "Computing Flexbox measurements in C++ via Yoga off the UI main thread keeps frame rendering responsive while converting CSS-like flex rules into exact platform coordinates.",
+    "estimatedMinutes": 7,
+    "order": 63,
+    "tags": [
+      "yoga",
+      "threads",
+      "layout"
+    ]
+  },
+  {
+    "id": "rn-q-064",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-images",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "Why do modern React Native apps often adopt `expo-image` over the core `<Image>` component?",
+    "shortExplanation": "`expo-image` wraps mature native image loaders (SDWebImage on iOS, Glide on Android), adding disk/memory caching controls, smooth crossfade transitions, blurhash placeholders, and better memory efficiency.",
+    "estimatedMinutes": 7,
+    "order": 64,
+    "tags": [
+      "images",
+      "expo-image",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-065",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-navigation",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "What is the advantage of `react-native-screens` under stack and tab navigators?",
+    "shortExplanation": "It backs routes with true native view controllers/fragments (`UIViewController` / `Fragment`) instead of JS `<View>` hierarchies, cutting memory consumption and giving native gesture animations.",
+    "estimatedMinutes": 7,
+    "order": 65,
+    "tags": [
+      "navigation",
+      "native-screens"
+    ]
+  },
+  {
+    "id": "rn-q-066",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-android-ios-diff",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What causes memory leaks inside a React Native screen using `DeviceEventEmitter`, `AppState`, or `Dimensions` listeners?",
+    "shortExplanation": "Forgetting to call `.remove()` on the returned subscription inside the `useEffect` cleanup keeps the listener and its closed-over component tree retained after navigation pops.",
+    "estimatedMinutes": 7,
+    "order": 66,
+    "tags": [
+      "memory-leak",
+      "cleanup"
+    ]
+  },
+  {
+    "id": "rn-q-067",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-bridge-jsi",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "Why can’t you pass a large 10MB binary array efficiently across the legacy React Native Bridge?",
+    "shortExplanation": "The legacy Bridge required serializing everything into UTF-8 JSON strings across threads (doubling memory and stalling parsing). JSI allows sharing direct binary buffers (`ArrayBuffer`) with zero copying.",
+    "estimatedMinutes": 7,
+    "order": 67,
+    "tags": [
+      "bridge",
+      "jsi",
+      "memory"
+    ]
+  },
+  {
+    "id": "rn-q-068",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Why does a child with `flex: 1` inside a parent without a bounded height (`ScrollView` or `height: auto`) collapse to 0px?",
+    "shortExplanation": "`flex: 1` distributes **available space** from a bounded parent. Inside an unbounded scroll container, available height is undefined, so the child collapses to its intrinsic content or 0px.",
+    "estimatedMinutes": 7,
+    "order": 68,
+    "tags": [
+      "flexbox",
+      "layout",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rn-q-069",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How does `InteractionManager.runAfterInteractions()` help navigation transitions feel smoother?",
+    "shortExplanation": "It defers non-urgent work (heavy parsing, analytics, secondary fetches) until active screen transition animations finish, avoiding dropped frames during navigation.",
+    "estimatedMinutes": 7,
+    "order": 69,
+    "tags": [
+      "performance",
+      "navigation"
+    ]
+  },
+  {
+    "id": "rn-q-070",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-storage",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What key trade-off distinguishes client cache storage (AsyncStorage) from relational storage (SQLite)?",
+    "shortExplanation": "Key-value caches excel at loading/saving complete documents simply with low overhead. SQLite excels at filtering, sorting, joining, and paginating large structured datasets without loading the entire blob into JS memory.",
+    "estimatedMinutes": 7,
+    "order": 70,
+    "tags": [
+      "storage",
+      "sqlite",
+      "async-storage"
+    ]
+  },
+  {
+    "id": "rn-q-071",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-fabric",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What is view flattening in Fabric and how does it improve rendering performance?",
+    "shortExplanation": "Many nested `<View>` wrappers exist solely for Flexbox layout and draw nothing visually. Fabric collapses redundant layout-only nodes when building the host view hierarchy, cutting native view count, memory, and measure cost.",
+    "estimatedMinutes": 9,
+    "order": 71,
+    "tags": [
+      "fabric",
+      "view-flattening",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-072",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-fabric",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why does Fabric’s immutable Shadow Tree enable safe multi-threaded rendering in React Native?",
+    "shortExplanation": "Because Shadow Nodes are immutable once committed, the JS thread can construct a new tree while the UI thread safely reads the previous committed tree with zero lock contention or torn layout reads.",
+    "estimatedMinutes": 9,
+    "order": 72,
+    "tags": [
+      "fabric",
+      "shadow-tree",
+      "concurrency"
+    ]
+  },
+  {
+    "id": "rn-q-073",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How do Reanimated worklets execute JavaScript animations on the UI thread at 60/120fps?",
+    "shortExplanation": "Reanimated compiles functions marked `\"worklet\"` into serializable AST/closures running inside a lightweight secondary JS runtime (Hermes) mounted on the **UI thread** via JSI—updating native views every frame without touching the main JS thread.",
+    "estimatedMinutes": 9,
+    "order": 73,
+    "tags": [
+      "reanimated",
+      "worklets",
+      "jsi"
+    ]
+  },
+  {
+    "id": "rn-q-074",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-hermes",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Explain why Hermes disables JIT compilation by default on mobile.",
+    "shortExplanation": "iOS restricts writable+executable memory pages for third-party JIT engines, and AOT bytecode compilation eliminates runtime parse/compile CPU spikes and reduces peak memory across both iOS and Android.",
+    "estimatedMinutes": 9,
+    "order": 74,
+    "tags": [
+      "hermes",
+      "ios",
+      "internals"
+    ]
+  },
+  {
+    "id": "rn-q-075",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-bridge-jsi",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "When is a synchronous JSI call actually harmful to performance?",
+    "shortExplanation": "Calling a slow blocking native operation (file I/O, heavy DB scan, synchronous network wait) directly through JSI blocks the JS thread entirely, freezing React updates and event handling. Keep slow native work asynchronous.",
+    "estimatedMinutes": 9,
+    "order": 75,
+    "tags": [
+      "jsi",
+      "threads",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-076",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "How does view **recycling** (FlashList / RecyclerListView) differ fundamentally from window **virtualization** (`FlatList`)?",
+    "shortExplanation": "`FlatList` unmounts off-screen rows and mounts fresh React/native instances as new items scroll in. Recycling keeps a small pool of mounted native views and simply rebinds new item data into them—cutting mount spikes dramatically on fast scrolls.",
+    "estimatedMinutes": 9,
+    "order": 76,
+    "tags": [
+      "flashlist",
+      "flatlist",
+      "recycling"
+    ]
+  },
+  {
+    "id": "rn-q-077",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-turbo-modules",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does Fabric support synchronous event dispatching vs legacy asynchronous events?",
+    "shortExplanation": "In Fabric, discrete high-priority native events (like press or focus) can invoke React synchronously through C++/JSI so layout and state respond within the same frame, avoiding classic laggy scroll-position jumps.",
+    "estimatedMinutes": 9,
+    "order": 77,
+    "tags": [
+      "fabric",
+      "events",
+      "jsi"
+    ]
+  },
+  {
+    "id": "rn-q-078",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-native-modules",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "When migrating a large React Native app from the Classic Architecture to the New Architecture, what are the top risks to audit first?",
+    "shortExplanation": "Audit all third-party native libraries for Fabric/TurboModule compatibility (avoiding interop-layer bugs), check custom native views and synchronous layout assumptions, verify Android Gradle/NDK and iOS CocoaPods versions, and benchmark startup/scroll metrics before and after.",
+    "estimatedMinutes": 9,
+    "order": 78,
+    "tags": [
+      "new-architecture",
+      "migration"
+    ]
+  },
+  {
+    "id": "rn-q-079",
+    "technologyId": "react-native",
+    "categoryId": "system-design",
+    "topicId": "rn-performance",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How would you architect a smooth 60fps infinite social feed with mixed video, images, and dynamic row heights?",
+    "shortExplanation": "Use recycled list items grouped by `getItemType`, prefetch/cache thumbnails at exact display dimensions, pause off-screen video players using viewability callbacks, defer non-critical work past scroll momentum, and avoid inline allocations inside row renders.",
+    "estimatedMinutes": 9,
+    "order": 79,
+    "tags": [
+      "system-design",
+      "feed",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-080",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-release-builds",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why must JavaScript source maps match the exact Hermes bytecode bundle version when debugging production errors?",
+    "shortExplanation": "Minification and Hermes bytecode compilation rename identifiers and collapse line offsets. Without the exact build’s source maps, crash reporters like Sentry cannot map minified bytecode frames back to readable source files and lines.",
+    "estimatedMinutes": 9,
+    "order": 80,
+    "tags": [
+      "source-maps",
+      "hermes",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rn-q-081",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-threads",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What happens when a JS thread task runs for 200ms while a user scrolls a native `FlatList`?",
+    "shortExplanation": "Scroll momentum itself stays smooth briefly because native `UIScrollView`/`RecyclerView` runs on the UI thread, but newly entering rows cannot render in time—producing blank white areas until the JS thread unblocks.",
+    "estimatedMinutes": 9,
+    "order": 81,
+    "tags": [
+      "threads",
+      "flatlist",
+      "performance"
+    ]
+  },
+  {
+    "id": "rn-q-082",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-offline-handling",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "Compare Last-Write-Wins (LWW) vs CRDT/operational conflict resolution for offline-first mobile apps.",
+    "shortExplanation": "LWW is simple (latest timestamp wins) and fine for preferences or drafts, though concurrent edits can overwrite each other. CRDTs or field-level merges prevent silent data loss on collaborative documents at higher complexity cost.",
+    "estimatedMinutes": 9,
+    "order": 82,
+    "tags": [
+      "offline",
+      "sync",
+      "system-design"
+    ]
+  },
+  {
+    "id": "rn-q-083",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-android-ios-diff",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "Why can Android background process kills silently wipe in-memory React state, and how should apps recover?",
+    "shortExplanation": "Under memory pressure, Android kills backgrounded app processes and later recreates them passing saved instance state. Persist critical navigation/draft state to local storage and rehydrate gracefully on cold resume.",
+    "estimatedMinutes": 9,
+    "order": 83,
+    "tags": [
+      "android",
+      "lifecycle",
+      "state"
+    ]
+  },
+  {
+    "id": "rn-q-084",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-native-modules",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does sharing C++ core business logic via JSI (TurboModules) help teams targeting iOS, Android, and desktop?",
+    "shortExplanation": "Compute-intensive algorithms (parsers, crypto, audio/image DSP) can be written once in portable C++, wrapped cleanly with JSI bindings, and called from JS on every platform with zero duplicate Swift/Kotlin reimplementation.",
+    "estimatedMinutes": 9,
+    "order": 84,
+    "tags": [
+      "c++",
+      "jsi",
+      "architecture"
+    ]
+  },
+  {
+    "id": "rn-q-085",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why can overusing `useMemo` across hundreds of tiny `FlatList` row components sometimes hurt performance?",
+    "shortExplanation": "Each `useMemo` hook allocates a closure, dependency array, and runs comparisons on every render. For cheap row calculations, the overhead can exceed the cost of recomputing, while increasing GC pressure during rapid scrolling.",
+    "estimatedMinutes": 9,
+    "order": 85,
+    "tags": [
+      "performance",
+      "flatlist",
+      "memoization"
+    ]
+  },
+  {
+    "id": "rn-q-086",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-fabric",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Explain how concurrent React transitions behave under Fabric compared to the legacy Paper renderer.",
+    "shortExplanation": "With Fabric’s immutable C++ shadow trees and synchronous mounting pipeline, React can prepare low-priority transitions off-screen without blocking urgent gesture or text-input updates on the UI thread.",
+    "estimatedMinutes": 9,
+    "order": 86,
+    "tags": [
+      "fabric",
+      "concurrent-rendering"
+    ]
+  },
+  {
+    "id": "rn-q-087",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-debugging",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What is the difference between an Android ANR (Application Not Responding) and a JS thread freeze?",
+    "shortExplanation": "An ANR occurs when the **native Android UI/main thread** is blocked for ~5 seconds (e.g., blocking native disk I/O or deadlock). A JS thread freeze stalls React updates and JS callbacks without always triggering an OS ANR dialog.",
+    "estimatedMinutes": 9,
+    "order": 87,
+    "tags": [
+      "android",
+      "anr",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rn-q-088",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-release-builds",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How do you reduce React Native Android APK/AAB download size systematically?",
+    "shortExplanation": "Enable AAB app bundles (ABI splitting), R8/ProGuard shrinking, Hermes bytecode, remove unused fonts/large assets, compress images to WebP, and audit dependency bloat with bundle visualizers.",
+    "estimatedMinutes": 9,
+    "order": 88,
+    "tags": [
+      "bundle-size",
+      "android",
+      "release"
+    ]
+  },
+  {
+    "id": "rn-q-089",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-navigation",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why is preserving navigation state across cold starts dangerous if stored blindly without schema versioning?",
+    "shortExplanation": "App updates frequently rename or remove routes/params. Restoring an outdated navigation state tree blindly can crash on missing screens—always validate restored routes or version the persisted key.",
+    "estimatedMinutes": 9,
+    "order": 89,
+    "tags": [
+      "navigation",
+      "persistence",
+      "versioning"
+    ]
+  },
+  {
+    "id": "rn-q-090",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "scenario-based",
+    "difficulty": "expert",
+    "prompt": "A React Native app takes 4.5 seconds to reach interactive state on low-end Android. Outline your top optimization levers.",
+    "shortExplanation": "1. Verify Hermes AOT bytecode is enabled. 2. Lazy-load non-critical screens and TurboModules. 3. Defer analytics/SDK initialization until after first frame. 4. Avoid large synchronous JSON reads at startup. 5. Profile native + JS startup traces with Perfetto/Flipper/DevTools.",
+    "estimatedMinutes": 9,
+    "order": 90,
+    "tags": [
+      "startup-time",
+      "hermes",
+      "performance"
+    ]
   }
 ]

@@ -15,7 +15,12 @@
     "bestPractices": [
       "Default to `const`, use `let` when reassignment is genuinely required, and avoid `var` in modern code."
     ],
-    "tags": ["var", "let", "const", "scope"],
+    "tags": [
+      "var",
+      "let",
+      "const",
+      "scope"
+    ],
     "estimatedMinutes": 4,
     "order": 1
   },
@@ -39,7 +44,12 @@
       }
     ],
     "expectedOutput": "undefined\nReferenceError: Cannot access 'b' before initialization",
-    "tags": ["hoisting", "tdz", "var", "let"],
+    "tags": [
+      "hoisting",
+      "tdz",
+      "var",
+      "let"
+    ],
     "estimatedMinutes": 4,
     "order": 2
   },
@@ -53,12 +63,31 @@
     "prompt": "How is `this` determined inside an arrow function?",
     "shortExplanation": "Arrow functions do not bind their own `this`; they inherit `this` lexically from their enclosing scope.",
     "options": [
-      { "id": "a", "text": "It is bound to the object left of the dot when called.", "isCorrect": false },
-      { "id": "b", "text": "It inherits `this` lexically from the enclosing scope where it was defined.", "isCorrect": true },
-      { "id": "c", "text": "It can be overridden dynamically using `.bind()`.", "isCorrect": false },
-      { "id": "d", "text": "It is always `undefined` even inside a class method.", "isCorrect": false }
+      {
+        "id": "a",
+        "text": "It is bound to the object left of the dot when called.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "It inherits `this` lexically from the enclosing scope where it was defined.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "It can be overridden dynamically using `.bind()`.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "It is always `undefined` even inside a class method.",
+        "isCorrect": false
+      }
     ],
-    "tags": ["this", "arrow-functions"],
+    "tags": [
+      "this",
+      "arrow-functions"
+    ],
     "estimatedMinutes": 3,
     "order": 3
   },
@@ -83,7 +112,13 @@
     "bestPractices": [
       "Prefer `for (let i = 0; i < 3; i++)` so JavaScript creates a fresh lexical binding per iteration."
     ],
-    "tags": ["closures", "loop", "var", "let", "setTimeout"],
+    "tags": [
+      "closures",
+      "loop",
+      "var",
+      "let",
+      "setTimeout"
+    ],
     "estimatedMinutes": 5,
     "order": 4
   },
@@ -97,7 +132,11 @@
     "prompt": "Compare `Promise.all` and `Promise.allSettled`. When should you choose each?",
     "shortExplanation": "`Promise.all` fails fast on the first rejection, while `Promise.allSettled` waits for every promise to finish and returns `{ status, value | reason }` for each.",
     "detailedExplanation": "Use `Promise.all` when all parallel requests are required to succeed together (for example, fetching a user profile and permissions before rendering a gated screen). Use `Promise.allSettled` when partial results are acceptable and you want to report individual failures (for example, refreshing several independent dashboard widgets).",
-    "tags": ["promises", "Promise.all", "Promise.allSettled"],
+    "tags": [
+      "promises",
+      "Promise.all",
+      "Promise.allSettled"
+    ],
     "estimatedMinutes": 5,
     "order": 5
   },
@@ -121,7 +160,12 @@
     "commonMistakes": [
       "Using sequential `await` inside loops when requests have no data dependency on each other."
     ],
-    "tags": ["async-await", "waterfall", "Promise.all", "performance"],
+    "tags": [
+      "async-await",
+      "waterfall",
+      "Promise.all",
+      "performance"
+    ],
     "estimatedMinutes": 5,
     "order": 6
   },
@@ -144,7 +188,12 @@
       }
     ],
     "detailedExplanation": "First, synchronous logs `start` and `end` execute. Next, the microtask queue holds `promise-1` and `microtask`. When `promise-1` runs, it enqueues `promise-2` behind `microtask`. After `microtask` finishes, `promise-2` runs. Only when the microtask queue is completely empty does the event loop invoke the `setTimeout` callback.",
-    "tags": ["event-loop", "microtasks", "queueMicrotask", "promises"],
+    "tags": [
+      "event-loop",
+      "microtasks",
+      "queueMicrotask",
+      "promises"
+    ],
     "estimatedMinutes": 6,
     "order": 7
   },
@@ -173,7 +222,12 @@
         "difficulty": "senior"
       }
     ],
-    "tags": ["throttle", "closures", "coding", "performance"],
+    "tags": [
+      "throttle",
+      "closures",
+      "coding",
+      "performance"
+    ],
     "estimatedMinutes": 8,
     "order": 8
   },
@@ -187,7 +241,12 @@
     "prompt": "Explain how JavaScript resolves a property lookup along the prototype chain and how ES6 `class` relates to it.",
     "shortExplanation": "When accessing `obj.prop`, JS checks `obj`'s own properties first, then walks `Object.getPrototypeOf(obj)` recursively until it finds the property or hits `null`. ES6 `class` is syntactic sugar over constructor functions and prototype linkage.",
     "detailedExplanation": "Methods declared in a `class` body are placed on `ClassName.prototype` rather than copied onto every instance, keeping memory usage low. `extends` links `Sub.prototype`'s prototype to `Super.prototype` (and `Sub`'s prototype to `Super` for static inheritance). Property shadowing occurs when you assign directly on the instance.",
-    "tags": ["prototypes", "classes", "lookup", "inheritance"],
+    "tags": [
+      "prototypes",
+      "classes",
+      "lookup",
+      "inheritance"
+    ],
     "estimatedMinutes": 6,
     "order": 9
   },
@@ -205,7 +264,12 @@
       "Extract minimal values needed by long-lived callbacks before creating the closure.",
       "Null out large temporary references once processed and verify with heap snapshots."
     ],
-    "tags": ["closures", "memory-leak", "v8", "garbage-collection"],
+    "tags": [
+      "closures",
+      "memory-leak",
+      "v8",
+      "garbage-collection"
+    ],
     "estimatedMinutes": 8,
     "order": 10
   },
@@ -219,7 +283,12 @@
     "prompt": "A browser app freezes completely despite wrapping heavy work in `Promise.resolve().then(...)` chunks. Why does this happen and how do you fix it?",
     "shortExplanation": "Chained Promises queue microtasks, and the event loop must drain the *entire* microtask queue before yielding to paint or handle input. Yield with macrotasks (`setTimeout`, `MessageChannel`, or `scheduler.yield()`) instead.",
     "detailedExplanation": "Microtasks execute at the end of the current turn before the browser runs layout/paint. So breaking a loop into Promise steps prevents stack overflow but never gives the compositor a frame. Scheduling each slice as a macrotask allows user events and rendering frames between slices.",
-    "tags": ["event-loop", "microtask-starvation", "responsiveness", "scheduling"],
+    "tags": [
+      "event-loop",
+      "microtask-starvation",
+      "responsiveness",
+      "scheduling"
+    ],
     "estimatedMinutes": 7,
     "order": 11
   },
@@ -240,8 +309,1913 @@
         "code": "async function runWithLimit(tasks, limit) {\n  const results = new Array(tasks.length);\n  let nextIndex = 0;\n\n  async function worker() {\n    while (nextIndex < tasks.length) {\n      const current = nextIndex;\n      nextIndex += 1;\n      results[current] = await tasks[current]();\n    }\n  }\n\n  const pool = Array.from({ length: Math.min(limit, tasks.length) }, worker);\n  await Promise.all(pool);\n  return results;\n}"
       }
     ],
-    "tags": ["promises", "concurrency", "async-pool", "architecture"],
+    "tags": [
+      "promises",
+      "concurrency",
+      "async-pool",
+      "architecture"
+    ],
     "estimatedMinutes": 10,
     "order": 12
+  },
+  {
+    "id": "js-q-013",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What are the 7 primitive data types in JavaScript?",
+    "shortExplanation": "`string`, `number`, `bigint`, `boolean`, `undefined`, `symbol`, and `null`. Every other value (arrays, functions, dates, plain objects) is an object.",
+    "estimatedMinutes": 4,
+    "order": 13,
+    "detailedExplanation": "Primitives are immutable and compared by value. Objects are mutable and compared by reference.",
+    "tags": [
+      "types",
+      "primitives"
+    ]
+  },
+  {
+    "id": "js-q-014",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does `typeof null` return in JavaScript, and how should you reliably check for `null`?",
+    "shortExplanation": "`typeof null` returns `\"object\"` due to a historical bug from JavaScript’s first implementation. Check explicitly with `value === null`.",
+    "estimatedMinutes": 4,
+    "order": 14,
+    "codeExamples": [
+      {
+        "id": "js-q-014-c",
+        "title": "typeof null quirk",
+        "language": "javascript",
+        "code": "console.log(typeof null);\nconsole.log(null === null);",
+        "expectedOutput": "object\ntrue"
+      }
+    ],
+    "expectedOutput": "object\ntrue",
+    "tags": [
+      "typeof",
+      "null"
+    ]
+  },
+  {
+    "id": "js-q-015",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-equality",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `==` and `===` in JavaScript?",
+    "shortExplanation": "`===` (strict equality) checks both value and type with no coercion. `==` (loose equality) applies type coercion rules before comparing.",
+    "estimatedMinutes": 4,
+    "order": 15,
+    "commonMistakes": [
+      "Relying on `==` and getting surprising results like `\"\" == 0` (`true`) or `null == undefined` (`true`)."
+    ],
+    "bestPractices": [
+      "Default to `===` and `!==` everywhere except intentional `x == null` checks."
+    ],
+    "tags": [
+      "equality",
+      "coercion"
+    ]
+  },
+  {
+    "id": "js-q-016",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-equality",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which expression evaluates to `true` in JavaScript?",
+    "shortExplanation": "`Object.is(NaN, NaN)` returns `true`, whereas `NaN === NaN` is `false`.",
+    "estimatedMinutes": 4,
+    "order": 16,
+    "options": [
+      {
+        "id": "a",
+        "text": "`NaN === NaN`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "`Object.is(NaN, NaN)`",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "`[] === []`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "`Object.is(-0, +0)`",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "Object.is",
+      "NaN",
+      "equality"
+    ]
+  },
+  {
+    "id": "js-q-017",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "List all falsy values in JavaScript.",
+    "shortExplanation": "There are exactly 8 falsy values: `false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, and `NaN`. Everything else—including `\"0\"`, `\"false\"`, `[]`, and `{}`—is truthy.",
+    "estimatedMinutes": 4,
+    "order": 17,
+    "tags": [
+      "falsy",
+      "truthy",
+      "coercion"
+    ]
+  },
+  {
+    "id": "js-q-018",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What is the output of `console.log(1 + \"2\", \"5\" - 2)`?",
+    "shortExplanation": "It logs `\"12\"` and `3`. The `+` operator performs string concatenation if either operand is a string, whereas `-` coerces both operands to numbers.",
+    "estimatedMinutes": 4,
+    "order": 18,
+    "codeExamples": [
+      {
+        "id": "js-q-018-c",
+        "title": "Operator coercion",
+        "language": "javascript",
+        "code": "console.log(1 + '2', '5' - 2);",
+        "expectedOutput": "12 3"
+      }
+    ],
+    "expectedOutput": "12 3",
+    "tags": [
+      "coercion",
+      "operators"
+    ]
+  },
+  {
+    "id": "js-q-019",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-variables",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `undefined` and `not defined` (`ReferenceError`)?",
+    "shortExplanation": "`undefined` means a variable is declared in scope but has not been assigned a value yet. `not defined` means no binding exists in the reachable scope chain, throwing a `ReferenceError`.",
+    "estimatedMinutes": 4,
+    "order": 19,
+    "tags": [
+      "undefined",
+      "variables"
+    ]
+  },
+  {
+    "id": "js-q-020",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-functions",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between a function declaration and a function expression?",
+    "shortExplanation": "Function declarations (`function foo() {}`) are hoisted with their body and callable before their line. Function expressions (`const foo = function() {}`) follow variable hoisting rules and are not callable before assignment.",
+    "estimatedMinutes": 4,
+    "order": 20,
+    "tags": [
+      "functions",
+      "hoisting"
+    ]
+  },
+  {
+    "id": "js-q-021",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-arrow-functions",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why cannot arrow functions be used as constructors with the `new` keyword?",
+    "shortExplanation": "Arrow functions do not have an internal `[[Construct]]` method or a `prototype` property, so calling `new (() => {})()` throws a `TypeError`.",
+    "estimatedMinutes": 4,
+    "order": 21,
+    "tags": [
+      "arrow-functions",
+      "constructors"
+    ]
+  },
+  {
+    "id": "js-q-022",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-destructuring",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does `const { a = 1, b = 2 } = { a: null, b: undefined }` produce?",
+    "shortExplanation": "`a` is `null` and `b` is `2`. Destructuring defaults only trigger when the value is strictly `undefined`, not `null`.",
+    "estimatedMinutes": 4,
+    "order": 22,
+    "codeExamples": [
+      {
+        "id": "js-q-022-c",
+        "title": "Destructuring defaults",
+        "language": "javascript",
+        "code": "const { a = 1, b = 2 } = { a: null, b: undefined };\nconsole.log(a, b);",
+        "expectedOutput": "null 2"
+      }
+    ],
+    "expectedOutput": "null 2",
+    "tags": [
+      "destructuring",
+      "defaults"
+    ]
+  },
+  {
+    "id": "js-q-023",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-spread-rest",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between the spread operator and the rest parameter syntax?",
+    "shortExplanation": "Both use `...`. **Spread** expands an iterable or object into individual items/properties. **Rest** collects multiple remaining elements/arguments into a single array or object.",
+    "estimatedMinutes": 4,
+    "order": 23,
+    "tags": [
+      "spread",
+      "rest",
+      "es6"
+    ]
+  },
+  {
+    "id": "js-q-024",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `forEach()` and `map()`?",
+    "shortExplanation": "`forEach()` executes a side-effect callback and always returns `undefined`. `map()` transforms each element and returns a new array of the same length.",
+    "estimatedMinutes": 4,
+    "order": 24,
+    "tags": [
+      "arrays",
+      "map",
+      "forEach"
+    ]
+  },
+  {
+    "id": "js-q-025",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "Compare `slice()` and `splice()` on JavaScript arrays.",
+    "shortExplanation": "`slice(start, end)` is non-mutating and returns a shallow copy of the subarray. `splice(start, deleteCount, ...items)` mutates the original array in place and returns the removed elements.",
+    "estimatedMinutes": 4,
+    "order": 25,
+    "tags": [
+      "arrays",
+      "slice",
+      "splice"
+    ]
+  },
+  {
+    "id": "js-q-026",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "When should you prefer `Map` over a plain JavaScript object?",
+    "shortExplanation": "Use `Map` when keys are non-strings (objects, numbers), when you need guaranteed insertion order with frequent additions/deletions, when you want `.size` directly, or to avoid prototype key collisions like `toString`.",
+    "estimatedMinutes": 4,
+    "order": 26,
+    "tags": [
+      "map",
+      "objects"
+    ]
+  },
+  {
+    "id": "js-q-027",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which built-in collection automatically enforces unique values?",
+    "shortExplanation": "`Set` stores unique values (using SameValueZero equality) and provides O(1) average `.has()` lookup.",
+    "estimatedMinutes": 4,
+    "order": 27,
+    "options": [
+      {
+        "id": "a",
+        "text": "`Array`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "`Set`",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "`Object`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "`WeakRef`",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "set",
+      "uniqueness"
+    ]
+  },
+  {
+    "id": "js-q-028",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-string-problems",
+    "type": "coding",
+    "difficulty": "beginner",
+    "prompt": "Write a function to check if a string is a palindrome ignoring case and non-alphanumeric characters.",
+    "shortExplanation": "Normalize with lowercase + regex strip, then compare characters from both ends using two pointers in O(n) time and O(n) normalized space (or O(1) extra space skipping inline).",
+    "estimatedMinutes": 4,
+    "order": 28,
+    "codeExamples": [
+      {
+        "id": "js-q-028-c",
+        "title": "Two-pointer palindrome check",
+        "language": "javascript",
+        "code": "function isPalindrome(str) {\n  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  let l = 0, r = clean.length - 1;\n  while (l < r) {\n    if (clean[l++] !== clean[r--]) return false;\n  }\n  return true;\n}\nconsole.log(isPalindrome(\"A man, a plan, a canal: Panama\"));",
+        "expectedOutput": "true"
+      }
+    ],
+    "expectedOutput": "true",
+    "tags": [
+      "strings",
+      "two-pointers"
+    ]
+  },
+  {
+    "id": "js-q-029",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "beginner",
+    "prompt": "Write a one-line function to remove duplicate primitive values from an array while preserving order.",
+    "shortExplanation": "Convert the array into a `Set` and spread it back into an array (`[...new Set(arr)]`) — O(n) time and O(n) space.",
+    "estimatedMinutes": 4,
+    "order": 29,
+    "codeExamples": [
+      {
+        "id": "js-q-029-c",
+        "title": "Deduplicate array",
+        "language": "javascript",
+        "code": "const unique = (arr) => [...new Set(arr)];\nconsole.log(unique([1, 2, 2, 3, 1]));",
+        "expectedOutput": "[ 1, 2, 3 ]"
+      }
+    ],
+    "tags": [
+      "arrays",
+      "set"
+    ]
+  },
+  {
+    "id": "js-q-030",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "beginner",
+    "prompt": "Write a function that reverses an array without mutating the original input.",
+    "shortExplanation": "Use `[...arr].reverse()` or `arr.toReversed()` (ES2023) to avoid mutating `arr` in place.",
+    "estimatedMinutes": 4,
+    "order": 30,
+    "codeExamples": [
+      {
+        "id": "js-q-030-c",
+        "title": "Non-mutating reverse",
+        "language": "javascript",
+        "code": "const reverseCopy = (arr) => [...arr].reverse();\nconsole.log(reverseCopy([1, 2, 3]));",
+        "expectedOutput": "[ 3, 2, 1 ]"
+      }
+    ],
+    "tags": [
+      "arrays",
+      "immutability"
+    ]
+  },
+  {
+    "id": "js-q-031",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-scope",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is variable shadowing in JavaScript?",
+    "shortExplanation": "Shadowing occurs when an inner scope declares a variable with the same name as an outer scope binding, hiding the outer variable inside the inner block/function.",
+    "estimatedMinutes": 4,
+    "order": 31,
+    "tags": [
+      "scope",
+      "shadowing"
+    ]
+  },
+  {
+    "id": "js-q-032",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does `console.log(0 || \"hi\", 0 ?? \"hi\")` output?",
+    "shortExplanation": "It outputs `\"hi\"` and `0`. `||` falls back on any falsy value (including `0`), while `??` only falls back on `null` or `undefined`.",
+    "estimatedMinutes": 4,
+    "order": 32,
+    "codeExamples": [
+      {
+        "id": "js-q-032-c",
+        "title": "|| vs ??",
+        "language": "javascript",
+        "code": "console.log(0 || \"hi\", 0 ?? \"hi\");",
+        "expectedOutput": "hi 0"
+      }
+    ],
+    "expectedOutput": "hi 0",
+    "tags": [
+      "nullish-coalescing",
+      "operators"
+    ]
+  },
+  {
+    "id": "js-q-033",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-tdz",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "What happens when a block declares `let x = 2` after referencing `x` while an outer `let x = 1` exists?",
+    "shortExplanation": "It throws a `ReferenceError`. The inner `let x` is hoisted to the top of the block in the TDZ, shadowing the outer `x` even before its initializer executes.",
+    "estimatedMinutes": 5,
+    "order": 33,
+    "codeExamples": [
+      {
+        "id": "js-q-033-c",
+        "title": "TDZ shadowing",
+        "language": "javascript",
+        "code": "let x = 1;\n{\n  console.log(x);\n  let x = 2;\n}",
+        "expectedOutput": "ReferenceError: Cannot access 'x' before initialization"
+      }
+    ],
+    "expectedOutput": "ReferenceError: Cannot access 'x' before initialization",
+    "tags": [
+      "tdz",
+      "scope"
+    ]
+  },
+  {
+    "id": "js-q-034",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-copying",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "What is the difference between a shallow copy and a deep copy?",
+    "shortExplanation": "A shallow copy duplicates only top-level properties; nested objects/arrays still share references. A deep copy recursively clones nested structures so mutations never leak between copies.",
+    "estimatedMinutes": 5,
+    "order": 34,
+    "tags": [
+      "shallow-copy",
+      "deep-copy"
+    ]
+  },
+  {
+    "id": "js-q-035",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-copying",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "What are the limitations of using `JSON.parse(JSON.stringify(obj))` for deep cloning, and what modern alternative exists?",
+    "shortExplanation": "It drops `undefined`, functions, and symbols; converts `Date` to ISO strings; loses `Map`/`Set`/RegExp; and throws on circular references or `BigInt`. Prefer `structuredClone(obj)` for most built-in types and circular references.",
+    "estimatedMinutes": 5,
+    "order": 35,
+    "tags": [
+      "deep-copy",
+      "structuredClone",
+      "json"
+    ]
+  },
+  {
+    "id": "js-q-036",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-this-keyword",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "Why does extracting a method (`const fn = user.greet; fn()`) lose `user` as `this`?",
+    "shortExplanation": "JavaScript determines regular function `this` from the **call site**, not where it was defined. Calling `fn()` without a receiver applies default binding (`undefined` in strict mode, global object otherwise).",
+    "estimatedMinutes": 5,
+    "order": 36,
+    "codeExamples": [
+      {
+        "id": "js-q-036-c",
+        "title": "Lost implicit this",
+        "language": "javascript",
+        "code": "\"use strict\";\nconst user = { name: \"Ada\", greet() { return this?.name; } };\nconst fn = user.greet;\nconsole.log(user.greet(), fn());",
+        "expectedOutput": "Ada undefined"
+      }
+    ],
+    "expectedOutput": "Ada undefined",
+    "tags": [
+      "this",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": "js-q-037",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-this-keyword",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `call`, `apply`, and `bind`.",
+    "shortExplanation": "`call(ctx, a, b)` invokes immediately with comma-separated arguments. `apply(ctx, [a, b])` invokes immediately with an argument array. `bind(ctx, a)` returns a new function with `this` (and optional leading args) permanently bound without invoking it immediately.",
+    "estimatedMinutes": 5,
+    "order": 37,
+    "tags": [
+      "call",
+      "apply",
+      "bind",
+      "this"
+    ]
+  },
+  {
+    "id": "js-q-038",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-functions",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What is a higher-order function? Give two practical examples.",
+    "shortExplanation": "A higher-order function either accepts a function as an argument, returns a function, or both. Examples: `Array.prototype.map`, `debounce(fn, delay)`, and middleware wrappers.",
+    "estimatedMinutes": 5,
+    "order": 38,
+    "tags": [
+      "hof",
+      "functional"
+    ]
+  },
+  {
+    "id": "js-q-039",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-currying",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Implement a `curry(fn)` utility that supports partial application until `fn.length` arguments are collected.",
+    "shortExplanation": "Return a function that accumulates arguments via closure; invoke `fn` once `args.length >= fn.length`, otherwise return another collector function.",
+    "estimatedMinutes": 5,
+    "order": 39,
+    "codeExamples": [
+      {
+        "id": "js-q-039-c",
+        "title": "Generic curry helper",
+        "language": "javascript",
+        "code": "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) return fn(...args);\n    return (...next) => curried(...args, ...next);\n  };\n}\nconst sum = (a, b, c) => a + b + c;\nconsole.log(curry(sum)(1)(2, 3));",
+        "expectedOutput": "6"
+      }
+    ],
+    "expectedOutput": "6",
+    "tags": [
+      "currying",
+      "closures"
+    ]
+  },
+  {
+    "id": "js-q-040",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "topicId": "js-memoization",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Implement a basic `memoize(fn)` helper using a `Map`.",
+    "shortExplanation": "Serialize arguments into a cache key (or use nested Maps for object references) and return cached values on hits. Time lookup is O(1) average per call.",
+    "estimatedMinutes": 5,
+    "order": 40,
+    "codeExamples": [
+      {
+        "id": "js-q-040-c",
+        "title": "Memoize with Map",
+        "language": "javascript",
+        "code": "function memoize(fn) {\n  const cache = new Map();\n  return function memoized(...args) {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn.apply(this, args);\n    cache.set(key, result);\n    return result;\n  };\n}"
+      }
+    ],
+    "commonMistakes": [
+      "`JSON.stringify` treats functions/undefined poorly and ignores object key order; for production caches consider LRU eviction to bound memory."
+    ],
+    "tags": [
+      "memoization",
+      "caching"
+    ]
+  },
+  {
+    "id": "js-q-041",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "topicId": "js-event-delegation",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What is event delegation and why does it improve performance on large dynamic lists?",
+    "shortExplanation": "Instead of attaching one event listener to every child element, attach a single listener to a common ancestor and inspect `event.target` (using `.closest()`) as events bubble up. It cuts memory usage and automatically supports dynamically added items.",
+    "estimatedMinutes": 5,
+    "order": 41,
+    "tags": [
+      "event-delegation",
+      "bubbling",
+      "performance"
+    ]
+  },
+  {
+    "id": "js-q-042",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-promise-combinators",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `Promise.race` and `Promise.any`.",
+    "shortExplanation": "`Promise.race` settles with the first promise to **settle** (fulfilled OR rejected). `Promise.any` fulfills with the first promise to **fulfill**, ignoring rejections unless every promise rejects (throwing `AggregateError`).",
+    "estimatedMinutes": 5,
+    "order": 42,
+    "tags": [
+      "Promise.race",
+      "Promise.any",
+      "promises"
+    ]
+  },
+  {
+    "id": "js-q-043",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-promise-combinators",
+    "type": "multiple-choice",
+    "difficulty": "intermediate",
+    "prompt": "What happens when you pass an empty array `[]` to `Promise.all([])` vs `Promise.any([])`?",
+    "shortExplanation": "`Promise.all([])` fulfills immediately with `[]`, whereas `Promise.any([])` rejects with an `AggregateError`.",
+    "estimatedMinutes": 5,
+    "order": 43,
+    "options": [
+      {
+        "id": "a",
+        "text": "Both fulfill immediately with `[]`.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "`Promise.all([])` fulfills with `[]`; `Promise.any([])` rejects with `AggregateError`.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Both stay pending forever.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "Both reject with `TypeError`.",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "Promise.all",
+      "Promise.any"
+    ]
+  },
+  {
+    "id": "js-q-044",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "js-error-handling",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does `try { setTimeout(() => { throw new Error(\"boom\"); }, 0); } catch (e) {}` fail to catch the error?",
+    "shortExplanation": "By the time the timer callback executes in a later macrotask turn, the `try/catch` block has already popped off the Call Stack. Put `try/catch` inside the callback or use Promises/async-await.",
+    "estimatedMinutes": 5,
+    "order": 44,
+    "tags": [
+      "error-handling",
+      "event-loop",
+      "debugging"
+    ]
+  },
+  {
+    "id": "js-q-045",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "js-error-handling",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "What does a function return if both `try` and `finally` contain a `return` statement?",
+    "shortExplanation": "The `return` value inside `finally` overrides the `return` value (and even uncaught exceptions) from `try` or `catch`.",
+    "estimatedMinutes": 5,
+    "order": 45,
+    "codeExamples": [
+      {
+        "id": "js-q-045-c",
+        "title": "try/finally return precedence",
+        "language": "javascript",
+        "code": "function demo() {\n  try { return \"try\"; } finally { return \"finally\"; }\n}\nconsole.log(demo());",
+        "expectedOutput": "finally"
+      }
+    ],
+    "expectedOutput": "finally",
+    "tags": [
+      "try-finally",
+      "errors"
+    ]
+  },
+  {
+    "id": "js-q-046",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-modules",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare ES Modules (ESM) and CommonJS (CJS).",
+    "shortExplanation": "ESM uses static `import`/`export` syntax enabling tree shaking and async loading, with **live read-only bindings**. CommonJS uses synchronous `require()`/`module.exports` with copied value snapshots at require time.",
+    "estimatedMinutes": 5,
+    "order": 46,
+    "tags": [
+      "esm",
+      "commonjs",
+      "modules"
+    ]
+  },
+  {
+    "id": "js-q-047",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-sorting-searching",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does `[10, 2, 1].sort()` produce `[1, 10, 2]` instead of `[1, 2, 10]`?",
+    "shortExplanation": "Without a comparator function, `Array.prototype.sort()` converts elements to UTF-16 strings and sorts lexicographically (`\"10\" < \"2\"`). Pass `(a, b) => a - b` for numeric sorting.",
+    "estimatedMinutes": 5,
+    "order": 47,
+    "codeExamples": [
+      {
+        "id": "js-q-047-c",
+        "title": "Numeric sort fix",
+        "language": "javascript",
+        "code": "console.log([10, 2, 1].sort());\nconsole.log([10, 2, 1].sort((a, b) => a - b));",
+        "expectedOutput": "[ 1, 10, 2 ]\n[ 1, 2, 10 ]"
+      }
+    ],
+    "expectedOutput": "[ 1, 10, 2 ]\n[ 1, 2, 10 ]",
+    "tags": [
+      "sorting",
+      "arrays"
+    ]
+  },
+  {
+    "id": "js-q-048",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-sorting-searching",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Implement binary search on a sorted numeric array and state its complexity.",
+    "shortExplanation": "Halve the search interval each iteration: O(log n) time, O(1) space.",
+    "estimatedMinutes": 5,
+    "order": 48,
+    "codeExamples": [
+      {
+        "id": "js-q-048-c",
+        "title": "Iterative binary search",
+        "language": "javascript",
+        "code": "function binarySearch(nums, target) {\n  let lo = 0, hi = nums.length - 1;\n  while (lo <= hi) {\n    const mid = lo + Math.floor((hi - lo) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}\nconsole.log(binarySearch([1, 3, 5, 7, 9], 7));",
+        "expectedOutput": "3"
+      }
+    ],
+    "expectedOutput": "3",
+    "tags": [
+      "binary-search",
+      "complexity"
+    ]
+  },
+  {
+    "id": "js-q-049",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a function `flatten(arr)` that deeply flattens nested arrays without using `Array.prototype.flat`.",
+    "shortExplanation": "Recursively accumulate non-array values; O(n) time where n is total elements, O(d) recursion depth space.",
+    "estimatedMinutes": 5,
+    "order": 49,
+    "codeExamples": [
+      {
+        "id": "js-q-049-c",
+        "title": "Recursive array flatten",
+        "language": "javascript",
+        "code": "function flatten(arr) {\n  const out = [];\n  for (const item of arr) {\n    if (Array.isArray(item)) out.push(...flatten(item));\n    else out.push(item);\n  }\n  return out;\n}\nconsole.log(flatten([1, [2, [3, 4], 5]]));",
+        "expectedOutput": "[ 1, 2, 3, 4, 5 ]"
+      }
+    ],
+    "tags": [
+      "arrays",
+      "recursion"
+    ]
+  },
+  {
+    "id": "js-q-050",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a function `chunk(arr, size)` that splits an array into groups of length `size`.",
+    "shortExplanation": "Advance by `size` using `slice(i, i + size)` — O(n) time and O(n) output space.",
+    "estimatedMinutes": 5,
+    "order": 50,
+    "codeExamples": [
+      {
+        "id": "js-q-050-c",
+        "title": "Array chunking",
+        "language": "javascript",
+        "code": "function chunk(arr, size) {\n  if (size <= 0) throw new Error(\"size must be positive\");\n  const result = [];\n  for (let i = 0; i < arr.length; i += size) {\n    result.push(arr.slice(i, i + size));\n  }\n  return result;\n}\nconsole.log(chunk([1, 2, 3, 4, 5], 2));",
+        "expectedOutput": "[ [ 1, 2 ], [ 3, 4 ], [ 5 ] ]"
+      }
+    ],
+    "tags": [
+      "arrays",
+      "chunk"
+    ]
+  },
+  {
+    "id": "js-q-051",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a function `groupBy(items, keyFn)` that groups array elements into an object by derived key.",
+    "shortExplanation": "Iterate once in O(n) time, initializing each bucket array lazily.",
+    "estimatedMinutes": 5,
+    "order": 51,
+    "codeExamples": [
+      {
+        "id": "js-q-051-c",
+        "title": "groupBy helper",
+        "language": "javascript",
+        "code": "function groupBy(items, keyFn) {\n  const groups = {};\n  for (const item of items) {\n    const key = keyFn(item);\n    if (!groups[key]) groups[key] = [];\n    groups[key].push(item);\n  }\n  return groups;\n}"
+      }
+    ],
+    "tags": [
+      "arrays",
+      "groupBy"
+    ]
+  },
+  {
+    "id": "js-q-052",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-string-problems",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a function to check if two strings are anagrams in O(n) time.",
+    "shortExplanation": "Count characters of the first string in a `Map`, then decrement using the second string; return `false` immediately if any count goes missing or below zero.",
+    "estimatedMinutes": 5,
+    "order": 52,
+    "codeExamples": [
+      {
+        "id": "js-q-052-c",
+        "title": "Anagram checker",
+        "language": "javascript",
+        "code": "function isAnagram(a, b) {\n  if (a.length !== b.length) return false;\n  const counts = new Map();\n  for (const ch of a) counts.set(ch, (counts.get(ch) ?? 0) + 1);\n  for (const ch of b) {\n    const next = (counts.get(ch) ?? 0) - 1;\n    if (next < 0) return false;\n    counts.set(ch, next);\n  }\n  return true;\n}\nconsole.log(isAnagram(\"listen\", \"silent\"));",
+        "expectedOutput": "true"
+      }
+    ],
+    "expectedOutput": "true",
+    "tags": [
+      "strings",
+      "anagram",
+      "map"
+    ]
+  },
+  {
+    "id": "js-q-053",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-string-problems",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Find the length of the longest substring without repeating characters in O(n) time.",
+    "shortExplanation": "Use a sliding window (`left`, `right`) and a `Map` tracking each character’s last seen index.",
+    "estimatedMinutes": 5,
+    "order": 53,
+    "codeExamples": [
+      {
+        "id": "js-q-053-c",
+        "title": "Sliding window unique substring",
+        "language": "javascript",
+        "code": "function lengthOfLongestSubstring(s) {\n  const seen = new Map();\n  let left = 0, best = 0;\n  for (let right = 0; right < s.length; right += 1) {\n    const ch = s[right];\n    if (seen.has(ch) && seen.get(ch) >= left) left = seen.get(ch) + 1;\n    seen.set(ch, right);\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}\nconsole.log(lengthOfLongestSubstring(\"abcabcbb\"));",
+        "expectedOutput": "3"
+      }
+    ],
+    "expectedOutput": "3",
+    "tags": [
+      "strings",
+      "sliding-window"
+    ]
+  },
+  {
+    "id": "js-q-054",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Polyfill `Array.prototype.myReduce` cleanly handling optional `initialValue`.",
+    "shortExplanation": "If `initialValue` is omitted, seed the accumulator with the first element and start at index 1; throw a `TypeError` on an empty array with no initial value.",
+    "estimatedMinutes": 5,
+    "order": 54,
+    "codeExamples": [
+      {
+        "id": "js-q-054-c",
+        "title": "Custom reduce",
+        "language": "javascript",
+        "code": "function myReduce(arr, cb, initial) {\n  let hasInit = arguments.length >= 3;\n  if (!hasInit && arr.length === 0) throw new TypeError(\"Reduce of empty array\");\n  let acc = hasInit ? initial : arr[0];\n  for (let i = hasInit ? 0 : 1; i < arr.length; i += 1) {\n    acc = cb(acc, arr[i], i, arr);\n  }\n  return acc;\n}"
+      }
+    ],
+    "tags": [
+      "polyfill",
+      "reduce",
+      "arrays"
+    ]
+  },
+  {
+    "id": "js-q-055",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-debouncing-throttling",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "When should you choose debouncing over throttling in a production web app?",
+    "shortExplanation": "Use **debounce** when you only care about the final state after events pause (search autocomplete, window resize recalculation). Use **throttle** when you need steady periodic updates during continuous activity (scroll progress indicator, drag tracking).",
+    "estimatedMinutes": 5,
+    "order": 55,
+    "tags": [
+      "debounce",
+      "throttle"
+    ]
+  },
+  {
+    "id": "js-q-056",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-call-stack",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What causes a `Maximum call stack size exceeded` error and how can you avoid it?",
+    "shortExplanation": "Unbounded recursion (missing or unreachable base case) exhausts the fixed-size Call Stack. Fix the base case, convert recursion to an iterative loop with an explicit stack, or chunk work asynchronously.",
+    "estimatedMinutes": 5,
+    "order": 56,
+    "tags": [
+      "call-stack",
+      "recursion"
+    ]
+  },
+  {
+    "id": "js-q-057",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "What is logged by `const a = [1, 2]; const b = a; b.push(3); console.log(a.length);`?",
+    "shortExplanation": "`3`. Assigning an array copies the reference, not the underlying elements, so both `a` and `b` point to the same array in memory.",
+    "estimatedMinutes": 5,
+    "order": 57,
+    "codeExamples": [
+      {
+        "id": "js-q-057-c",
+        "title": "Reference sharing",
+        "language": "javascript",
+        "code": "const a = [1, 2];\nconst b = a;\nb.push(3);\nconsole.log(a.length);",
+        "expectedOutput": "3"
+      }
+    ],
+    "expectedOutput": "3",
+    "tags": [
+      "references",
+      "arrays"
+    ]
+  },
+  {
+    "id": "js-q-058",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-async-await",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "What does an `async` function always return even if its body returns a primitive like `42`?",
+    "shortExplanation": "It always returns a `Promise` fulfilled with `42` (or rejected if an uncaught error is thrown inside the body).",
+    "estimatedMinutes": 5,
+    "order": 58,
+    "codeExamples": [
+      {
+        "id": "js-q-058-c",
+        "title": "async return value",
+        "language": "javascript",
+        "code": "async function f() { return 42; }\nconsole.log(f() instanceof Promise);",
+        "expectedOutput": "true"
+      }
+    ],
+    "expectedOutput": "true",
+    "tags": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": "js-q-059",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-error-handling",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "How should you preserve the original error when rethrowing a higher-level domain error?",
+    "shortExplanation": "Use the standard `cause` option: `throw new Error(\"Failed to load profile\", { cause: err })` so stack traces and root causes remain inspectable.",
+    "estimatedMinutes": 5,
+    "order": 59,
+    "tags": [
+      "errors",
+      "error-cause"
+    ]
+  },
+  {
+    "id": "js-q-060",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-destructuring",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Swap two variables `a` and `b` without introducing a temporary variable.",
+    "shortExplanation": "Use array destructuring: `[a, b] = [b, a];`.",
+    "estimatedMinutes": 5,
+    "order": 60,
+    "codeExamples": [
+      {
+        "id": "js-q-060-c",
+        "title": "Destructuring swap",
+        "language": "javascript",
+        "code": "let a = 1, b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);",
+        "expectedOutput": "2 1"
+      }
+    ],
+    "expectedOutput": "2 1",
+    "tags": [
+      "destructuring",
+      "swap"
+    ]
+  },
+  {
+    "id": "js-q-061",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-execution-context",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What happens during the creation phase vs execution phase of a JavaScript Execution Context?",
+    "shortExplanation": "In the **creation phase**, the engine creates the Lexical Environment, Variable Environment, and `this` binding—hoisting declarations before running code. In the **execution phase**, it evaluates expressions, assigns values, and invokes nested functions.",
+    "estimatedMinutes": 7,
+    "order": 61,
+    "tags": [
+      "execution-context",
+      "hoisting"
+    ]
+  },
+  {
+    "id": "js-q-062",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-microtasks-macrotasks",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "Why do browsers typically render frames between macrotasks rather than between microtasks?",
+    "shortExplanation": "Microtasks represent urgent continuation work for the current turn (like resolved Promises) and must drain completely before layout/paint so the DOM is observed in a consistent state.",
+    "estimatedMinutes": 7,
+    "order": 62,
+    "tags": [
+      "microtasks",
+      "rendering",
+      "event-loop"
+    ]
+  },
+  {
+    "id": "js-q-063",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-generators-iterators",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How do the Iterable and Iterator protocols work in JavaScript?",
+    "shortExplanation": "An **iterable** implements `[Symbol.iterator]()`, returning an **iterator**. An iterator exposes `.next()`, returning `{ value, done }`. `for...of`, spread (`...`), and destructuring all consume this protocol.",
+    "estimatedMinutes": 7,
+    "order": 63,
+    "tags": [
+      "iterators",
+      "symbols",
+      "generators"
+    ]
+  },
+  {
+    "id": "js-q-064",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-generators-iterators",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Write a generator function `range(start, end, step)` that yields numbers lazily without allocating an array.",
+    "shortExplanation": "Use `function*` and `yield` in a loop — O(1) memory regardless of range size.",
+    "estimatedMinutes": 7,
+    "order": 64,
+    "codeExamples": [
+      {
+        "id": "js-q-064-c",
+        "title": "Lazy range generator",
+        "language": "javascript",
+        "code": "function* range(start, end, step = 1) {\n  for (let i = start; i <= end; i += step) yield i;\n}\nconsole.log([...range(1, 7, 2)]);",
+        "expectedOutput": "[ 1, 3, 5, 7 ]"
+      }
+    ],
+    "tags": [
+      "generators",
+      "lazy"
+    ]
+  },
+  {
+    "id": "js-q-065",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "topicId": "js-memory-management",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare `Map` vs `WeakMap` and explain a real-world use case for `WeakMap`.",
+    "shortExplanation": "`Map` holds strong references to keys, preventing GC until manually deleted. `WeakMap` requires object keys, holds weak references so GC can reclaim unreachable keys automatically, and is ideal for storing private metadata tied to DOM nodes or objects.",
+    "estimatedMinutes": 7,
+    "order": 65,
+    "tags": [
+      "weakmap",
+      "map",
+      "gc"
+    ]
+  },
+  {
+    "id": "js-q-066",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "topicId": "js-memory-management",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "Explain how mark-and-sweep garbage collection decides which objects to free.",
+    "shortExplanation": "Starting from GC roots (globals, active call stack frames, live closures), the collector marks every reachable object via references. Any unmarked object is unreachable and eligible to be swept and reclaimed.",
+    "estimatedMinutes": 7,
+    "order": 66,
+    "tags": [
+      "gc",
+      "mark-and-sweep",
+      "memory"
+    ]
+  },
+  {
+    "id": "js-q-067",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-object-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement `deepEqual(a, b)` for plain objects, arrays, and primitives.",
+    "shortExplanation": "Handle `Object.is` first, reject nulls/mismatched types, compare array lengths or object key sets, and recurse on every property.",
+    "estimatedMinutes": 7,
+    "order": 67,
+    "codeExamples": [
+      {
+        "id": "js-q-067-c",
+        "title": "Deep equality check",
+        "language": "javascript",
+        "code": "function deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (!a || !b || typeof a !== \"object\" || typeof b !== \"object\") return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  const keysA = Object.keys(a), keysB = Object.keys(b);\n  if (keysA.length !== keysB.length) return false;\n  return keysA.every((k) => Object.hasOwn(b, k) && deepEqual(a[k], b[k]));\n}"
+      }
+    ],
+    "tags": [
+      "objects",
+      "deep-equal",
+      "recursion"
+    ]
+  },
+  {
+    "id": "js-q-068",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-object-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Write a `flattenObject(obj, prefix)` function converting nested objects to dot-notation keys.",
+    "shortExplanation": "Traverse recursively building `${prefix}.${key}` keys until hitting a primitive or array leaf.",
+    "estimatedMinutes": 7,
+    "order": 68,
+    "codeExamples": [
+      {
+        "id": "js-q-068-c",
+        "title": "Flatten object keys",
+        "language": "javascript",
+        "code": "function flattenObject(obj, prefix = \"\", out = {}) {\n  for (const [key, val] of Object.entries(obj)) {\n    const nextKey = prefix ? `${prefix}.${key}` : key;\n    if (val && typeof val === \"object\" && !Array.isArray(val)) {\n      flattenObject(val, nextKey, out);\n    } else {\n      out[nextKey] = val;\n    }\n  }\n  return out;\n}"
+      }
+    ],
+    "tags": [
+      "objects",
+      "recursion"
+    ]
+  },
+  {
+    "id": "js-q-069",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-object-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a safe `get(obj, path, fallback)` utility supporting dot-separated paths.",
+    "shortExplanation": "Split the path and walk keys safely, returning `fallback` whenever an intermediate segment is nullish or missing.",
+    "estimatedMinutes": 7,
+    "order": 69,
+    "codeExamples": [
+      {
+        "id": "js-q-069-c",
+        "title": "Safe dot-path getter",
+        "language": "javascript",
+        "code": "function get(obj, path, fallback) {\n  const parts = path.split(\".\");\n  let curr = obj;\n  for (const key of parts) {\n    if (curr == null || !(key in Object(curr))) return fallback;\n    curr = curr[key];\n  }\n  return curr === undefined ? fallback : curr;\n}"
+      }
+    ],
+    "tags": [
+      "objects",
+      "utility"
+    ]
+  },
+  {
+    "id": "js-q-070",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-async-coding",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement your own `promiseAll(promises)` function preserving input order and failing fast on rejection.",
+    "shortExplanation": "Wrap each element with `Promise.resolve()`, store fulfilled values at index `i`, resolve once `completed === total`, and reject immediately on first error.",
+    "estimatedMinutes": 7,
+    "order": 70,
+    "codeExamples": [
+      {
+        "id": "js-q-070-c",
+        "title": "Custom Promise.all",
+        "language": "javascript",
+        "code": "function promiseAll(items) {\n  return new Promise((resolve, reject) => {\n    if (items.length === 0) return resolve([]);\n    const results = new Array(items.length);\n    let remaining = items.length;\n    items.forEach((item, i) => {\n      Promise.resolve(item).then((val) => {\n        results[i] = val;\n        remaining -= 1;\n        if (remaining === 0) resolve(results);\n      }, reject);\n    });\n  });\n}"
+      }
+    ],
+    "tags": [
+      "promises",
+      "polyfill"
+    ]
+  },
+  {
+    "id": "js-q-071",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-async-coding",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Write a `retry(fn, retries, delayMs)` helper with exponential backoff.",
+    "shortExplanation": "Loop up to `retries + 1` attempts; on failure sleep `delayMs * 2 ** attempt` before retrying, rethrowing the last error once exhausted.",
+    "estimatedMinutes": 7,
+    "order": 71,
+    "codeExamples": [
+      {
+        "id": "js-q-071-c",
+        "title": "Exponential backoff retry",
+        "language": "javascript",
+        "code": "const sleep = (ms) => new Promise((r) => setTimeout(r, ms));\nasync function retry(fn, retries = 3, delayMs = 200) {\n  let lastErr;\n  for (let attempt = 0; attempt <= retries; attempt += 1) {\n    try { return await fn(); }\n    catch (err) {\n      lastErr = err;\n      if (attempt < retries) await sleep(delayMs * 2 ** attempt);\n    }\n  }\n  throw lastErr;\n}"
+      }
+    ],
+    "tags": [
+      "retry",
+      "async",
+      "backoff"
+    ]
+  },
+  {
+    "id": "js-q-072",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-debouncing-throttling",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Enhance a `debounce` function with a `.cancel()` method to prevent leaked callbacks on unmount.",
+    "shortExplanation": "Attach `cancel()` directly to the returned debounced wrapper to invoke `clearTimeout(timerId)`.",
+    "estimatedMinutes": 7,
+    "order": 72,
+    "codeExamples": [
+      {
+        "id": "js-q-072-c",
+        "title": "Cancellable debounce",
+        "language": "javascript",
+        "code": "function debounce(fn, delay) {\n  let timerId = null;\n  function debounced(...args) {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn.apply(this, args), delay);\n  }\n  debounced.cancel = () => clearTimeout(timerId);\n  return debounced;\n}"
+      }
+    ],
+    "tags": [
+      "debounce",
+      "cleanup"
+    ]
+  },
+  {
+    "id": "js-q-073",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-modules",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What is tree shaking and why does it work reliably with ES Modules but not CommonJS?",
+    "shortExplanation": "Tree shaking removes unused exported code at bundle time. ESM `import`/`export` bindings are static and analyzable without running code, whereas CommonJS `require()` can be dynamic and conditional.",
+    "estimatedMinutes": 7,
+    "order": 73,
+    "tags": [
+      "tree-shaking",
+      "esm",
+      "bundling"
+    ]
+  },
+  {
+    "id": "js-q-074",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-prototypes",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Why does `obj.hasOwnProperty(\"foo\")` sometimes throw, and what modern API fixes it?",
+    "shortExplanation": "Objects created with `Object.create(null)` do not inherit from `Object.prototype`, and user objects can override `hasOwnProperty`. Use `Object.hasOwn(obj, \"foo\")` instead.",
+    "estimatedMinutes": 7,
+    "order": 74,
+    "tags": [
+      "prototypes",
+      "Object.hasOwn"
+    ]
+  },
+  {
+    "id": "js-q-075",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-prototypes",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Explain how `Object.create(proto)` differs from calling `new Constructor()`.",
+    "shortExplanation": "`Object.create(proto)` creates a plain object whose internal `[[Prototype]]` is `proto` without running any constructor function. `new Constructor()` creates that object, runs the constructor body with `this` bound to it, and returns the instance.",
+    "estimatedMinutes": 7,
+    "order": 75,
+    "tags": [
+      "prototypes",
+      "Object.create"
+    ]
+  },
+  {
+    "id": "js-q-076",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-object-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement `deepMerge(target, source)` without mutating either input.",
+    "shortExplanation": "Copy `target` shallowly, then for each own key in `source`, recursively merge plain objects and replace primitives/arrays.",
+    "estimatedMinutes": 7,
+    "order": 76,
+    "codeExamples": [
+      {
+        "id": "js-q-076-c",
+        "title": "Immutable deepMerge",
+        "language": "javascript",
+        "code": "const isPlain = (v) => v && typeof v === \"object\" && !Array.isArray(v);\nfunction deepMerge(target, source) {\n  const out = { ...target };\n  for (const [k, v] of Object.entries(source)) {\n    out[k] = isPlain(v) && isPlain(out[k]) ? deepMerge(out[k], v) : v;\n  }\n  return out;\n}"
+      }
+    ],
+    "tags": [
+      "objects",
+      "deep-merge"
+    ]
+  },
+  {
+    "id": "js-q-077",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a `once(fn)` utility ensuring a function executes at most once and caches its first result.",
+    "shortExplanation": "Track `called` and `result` inside a closure so subsequent invocations return `result` without re-running `fn`.",
+    "estimatedMinutes": 7,
+    "order": 77,
+    "codeExamples": [
+      {
+        "id": "js-q-077-c",
+        "title": "once wrapper",
+        "language": "javascript",
+        "code": "function once(fn) {\n  let called = false;\n  let result;\n  return function (...args) {\n    if (!called) { called = true; result = fn.apply(this, args); }\n    return result;\n  };\n}"
+      }
+    ],
+    "tags": [
+      "closures",
+      "once"
+    ]
+  },
+  {
+    "id": "js-q-078",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a `pipe(...fns)` helper for left-to-right function composition.",
+    "shortExplanation": "Use `fns.reduce((val, fn) => fn(val), input)` to thread output cleanly through each stage.",
+    "estimatedMinutes": 7,
+    "order": 78,
+    "codeExamples": [
+      {
+        "id": "js-q-078-c",
+        "title": "Left-to-right pipe",
+        "language": "javascript",
+        "code": "const pipe = (...fns) => (x) => fns.reduce((v, fn) => fn(v), x);\nconst inc = (x) => x + 1;\nconst dbl = (x) => x * 2;\nconsole.log(pipe(inc, dbl)(5));",
+        "expectedOutput": "12"
+      }
+    ],
+    "expectedOutput": "12",
+    "tags": [
+      "composition",
+      "functional"
+    ]
+  },
+  {
+    "id": "js-q-079",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-async-await",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "What is the bug with `items.forEach(async (item) => { await save(item); })`?",
+    "shortExplanation": "`forEach` ignores the Promises returned by its callback and returns `undefined`, so subsequent code runs before saves finish and rejections become unhandled. Use `for...of` (sequential) or `await Promise.all(items.map(...))` (parallel).",
+    "estimatedMinutes": 7,
+    "order": 79,
+    "tags": [
+      "async-await",
+      "forEach",
+      "debugging"
+    ]
+  },
+  {
+    "id": "js-q-080",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "topicId": "js-event-delegation",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "In an event delegation handler on a `<ul>`, clicking a `<span>` inside an `<li>` makes `event.target` the `<span>` instead of the `<li>`. How do you handle it cleanly?",
+    "shortExplanation": "Use `const item = event.target.closest(\"li\");` and verify `item && event.currentTarget.contains(item)`.",
+    "estimatedMinutes": 7,
+    "order": 80,
+    "tags": [
+      "event-delegation",
+      "closest"
+    ]
+  },
+  {
+    "id": "js-q-081",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What are Symbols and why are they useful for non-colliding object keys?",
+    "shortExplanation": "`Symbol(\"desc\")` always produces a unique primitive value, so adding a Symbol-keyed property never collides with string keys from third-party code or shows up in `Object.keys()` / `JSON.stringify()`.",
+    "estimatedMinutes": 7,
+    "order": 81,
+    "tags": [
+      "symbols",
+      "objects"
+    ]
+  },
+  {
+    "id": "js-q-082",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-modules",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How do ES Modules handle circular dependencies differently from CommonJS?",
+    "shortExplanation": "Because ESM exports are live bindings hoisted before module evaluation, references resolve once assigned (avoiding stale empty-object copies seen in CJS), though accessing a `const`/`let` export before its declaration still hits the TDZ.",
+    "estimatedMinutes": 7,
+    "order": 82,
+    "tags": [
+      "modules",
+      "circular-dependencies"
+    ]
+  },
+  {
+    "id": "js-q-083",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-promises",
+    "type": "output-based",
+    "difficulty": "senior",
+    "prompt": "What happens when you return a value inside a `.catch()` block in a Promise chain?",
+    "shortExplanation": "Returning a normal value converts the rejected chain back into a **fulfilled** Promise carrying that value, so downstream `.then()` handlers execute.",
+    "estimatedMinutes": 7,
+    "order": 83,
+    "codeExamples": [
+      {
+        "id": "js-q-083-c",
+        "title": "Recovering in catch",
+        "language": "javascript",
+        "code": "Promise.reject(\"err\")\n  .catch(() => \"fallback\")\n  .then((v) => console.log(\"ok:\", v));",
+        "expectedOutput": "ok: fallback"
+      }
+    ],
+    "expectedOutput": "ok: fallback",
+    "tags": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": "js-q-084",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "topicId": "js-memory-management",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "Your single-page app slows down after users open and close a modal 50 times. How do you diagnose a memory leak?",
+    "shortExplanation": "Take two Chrome DevTools Heap Snapshots (before opening and after opening/closing + GC), switch to **Comparison**, and inspect growing retained sizes or detached DOM nodes—then check unremoved `window`/`document` listeners, timers, or global caches.",
+    "estimatedMinutes": 7,
+    "order": 84,
+    "tags": [
+      "memory-leak",
+      "profiling",
+      "devtools"
+    ]
+  },
+  {
+    "id": "js-q-085",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-object-problems",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement an EventEmitter class supporting `on`, `off`, and `emit`.",
+    "shortExplanation": "Store listeners in a `Map<event, Set<fn>>` for O(1) add/remove and safe duplicate handling.",
+    "estimatedMinutes": 7,
+    "order": 85,
+    "codeExamples": [
+      {
+        "id": "js-q-085-c",
+        "title": "Minimal EventEmitter",
+        "language": "javascript",
+        "code": "class EventEmitter {\n  #events = new Map();\n  on(name, fn) {\n    if (!this.#events.has(name)) this.#events.set(name, new Set());\n    this.#events.get(name).add(fn);\n    return () => this.off(name, fn);\n  }\n  off(name, fn) { this.#events.get(name)?.delete(fn); }\n  emit(name, ...args) { this.#events.get(name)?.forEach((fn) => fn(...args)); }\n}"
+      }
+    ],
+    "tags": [
+      "design-patterns",
+      "event-emitter"
+    ]
+  },
+  {
+    "id": "js-q-086",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-async-coding",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Implement an LRU (Least Recently Used) Cache with O(1) `get` and `put` operations in JavaScript.",
+    "shortExplanation": "Leverage `Map` insertion order: on `get`, delete and re-insert to mark most recently used; on `put` overflow, evict `this.cache.keys().next().value`.",
+    "estimatedMinutes": 9,
+    "order": 86,
+    "codeExamples": [
+      {
+        "id": "js-q-086-c",
+        "title": "O(1) LRU Cache",
+        "language": "javascript",
+        "code": "class LRUCache {\n  constructor(capacity) { this.capacity = capacity; this.cache = new Map(); }\n  get(key) {\n    if (!this.cache.has(key)) return -1;\n    const val = this.cache.get(key);\n    this.cache.delete(key);\n    this.cache.set(key, val);\n    return val;\n  }\n  put(key, val) {\n    if (this.cache.has(key)) this.cache.delete(key);\n    this.cache.set(key, val);\n    if (this.cache.size > this.capacity) {\n      this.cache.delete(this.cache.keys().next().value);\n    }\n  }\n}"
+      }
+    ],
+    "tags": [
+      "lru-cache",
+      "map",
+      "complexity"
+    ]
+  },
+  {
+    "id": "js-q-087",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-event-loop",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "Compare the browser Event Loop with Node.js `process.nextTick` vs microtasks.",
+    "shortExplanation": "In Node.js, `process.nextTick` callbacks live in a separate queue drained **before** Promise microtasks after every phase transition, meaning recursive `nextTick` calls can starve both Promises and I/O.",
+    "estimatedMinutes": 9,
+    "order": 87,
+    "tags": [
+      "event-loop",
+      "nodejs",
+      "microtasks"
+    ]
+  },
+  {
+    "id": "js-q-088",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-memory-management",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How do V8 hidden classes (shapes) and inline caches speed up property access, and what patterns de-optimize them?",
+    "shortExplanation": "V8 assigns objects with identical property insertion orders the same hidden class so offsets are cached directly. Adding/deleting properties dynamically in varying orders creates shape transitions that turn monomorphic accesses megamorphic and slower.",
+    "estimatedMinutes": 9,
+    "order": 88,
+    "tags": [
+      "v8",
+      "performance",
+      "hidden-classes"
+    ]
+  },
+  {
+    "id": "js-q-089",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-async-coding",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "Design an async request deduplicator so concurrent identical GET requests share a single in-flight Promise.",
+    "shortExplanation": "Store active promises in a `Map<key, Promise>`, return the existing promise on hit, and delete the key inside `.finally()` once settled.",
+    "estimatedMinutes": 9,
+    "order": 89,
+    "codeExamples": [
+      {
+        "id": "js-q-089-c",
+        "title": "In-flight request deduplicator",
+        "language": "javascript",
+        "code": "function createDeduplicator(fetcher) {\n  const inFlight = new Map();\n  return (key) => {\n    if (inFlight.has(key)) return inFlight.get(key);\n    const promise = fetcher(key).finally(() => inFlight.delete(key));\n    inFlight.set(key, promise);\n    return promise;\n  };\n}"
+      }
+    ],
+    "tags": [
+      "async",
+      "caching",
+      "architecture"
+    ]
+  },
+  {
+    "id": "js-q-090",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-generators-iterators",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does `async`/`await` map conceptually to generators and a Promise runner?",
+    "shortExplanation": "Each `await` acts like a `yield` pausing the function frame until the yielded Promise settles, at which point a runner resumes the generator via `.next(value)` or `.throw(error)`.",
+    "estimatedMinutes": 9,
+    "order": 90,
+    "tags": [
+      "async-await",
+      "generators",
+      "internals"
+    ]
+  },
+  {
+    "id": "js-q-091",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-prototypes",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What is the difference between `Object.freeze`, `Object.seal`, and `Object.preventExtensions`?",
+    "shortExplanation": "`preventExtensions` blocks adding new properties. `seal` also marks existing properties non-configurable (no delete/reconfigure) while allowing value writes. `freeze` additionally marks data properties read-only (shallowly).",
+    "estimatedMinutes": 9,
+    "order": 91,
+    "tags": [
+      "immutability",
+      "objects",
+      "internals"
+    ]
+  },
+  {
+    "id": "js-q-092",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-async-coding",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Implement `debounce` supporting both `leading` and `trailing` options.",
+    "shortExplanation": "Track `timerId` and whether a call occurred during cooldown so the leading edge fires immediately when idle and trailing fires once the quiet period elapses.",
+    "estimatedMinutes": 9,
+    "order": 92,
+    "tags": [
+      "debounce",
+      "leading",
+      "trailing"
+    ]
+  },
+  {
+    "id": "js-q-093",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-this-keyword",
+    "type": "output-based",
+    "difficulty": "expert",
+    "prompt": "Can you override `this` on a function returned by `.bind()` using `.call()` or a second `.bind()`?",
+    "shortExplanation": "No. A bound function permanently locks `this`—subsequent `.call()`, `.apply()`, or `.bind()` calls cannot rebind it (only `new` can supersede bound `this`).",
+    "estimatedMinutes": 9,
+    "order": 93,
+    "codeExamples": [
+      {
+        "id": "js-q-093-c",
+        "title": "Hard binding immutability",
+        "language": "javascript",
+        "code": "function who() { return this.name; }\nconst b1 = who.bind({ name: \"A\" });\nconst b2 = b1.bind({ name: \"B\" });\nconsole.log(b2(), b1.call({ name: \"C\" }));",
+        "expectedOutput": "A A"
+      }
+    ],
+    "expectedOutput": "A A",
+    "tags": [
+      "bind",
+      "this"
+    ]
+  },
+  {
+    "id": "js-q-094",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-copying",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "How do you safely deep-clone an object that contains circular references without using `structuredClone`?",
+    "shortExplanation": "Pass a `WeakMap` tracking `original -> clone` mappings; if an object is already in the map, return the cached clone reference immediately instead of recursing infinitely.",
+    "estimatedMinutes": 9,
+    "order": 94,
+    "codeExamples": [
+      {
+        "id": "js-q-094-c",
+        "title": "Cycle-safe deep clone",
+        "language": "javascript",
+        "code": "function deepClone(value, seen = new WeakMap()) {\n  if (value === null || typeof value !== \"object\") return value;\n  if (seen.has(value)) return seen.get(value);\n  const clone = Array.isArray(value) ? [] : {};\n  seen.set(value, clone);\n  for (const key of Reflect.ownKeys(value)) {\n    clone[key] = deepClone(value[key], seen);\n  }\n  return clone;\n}"
+      }
+    ],
+    "tags": [
+      "deep-clone",
+      "weakmap",
+      "recursion"
+    ]
+  },
+  {
+    "id": "js-q-095",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-array-problems",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Implement `flatMap` using `reduce` and compare its complexity to `.map().flat(1)`.",
+    "shortExplanation": "Single-pass O(n + m) time where m is total flattened elements, avoiding the intermediate array allocated by `.map().flat(1)`.",
+    "estimatedMinutes": 9,
+    "order": 95,
+    "codeExamples": [
+      {
+        "id": "js-q-095-c",
+        "title": "Single-pass flatMap",
+        "language": "javascript",
+        "code": "const myFlatMap = (arr, fn) => arr.reduce((acc, item, i) => acc.concat(fn(item, i, arr)), []);"
+      }
+    ],
+    "tags": [
+      "arrays",
+      "flatMap",
+      "complexity"
+    ]
+  },
+  {
+    "id": "js-q-096",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "topicId": "js-memory-management",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What is the difference between `WeakRef` / `FinalizationRegistry` and `WeakMap`, and why should `WeakRef` be used sparingly?",
+    "shortExplanation": "`WeakMap` only allows key lookup without exposing GC timing. `WeakRef` lets you observe when an object was collected, making behavior nondeterministic across engines and risking subtle bugs if business logic depends on GC timing.",
+    "estimatedMinutes": 9,
+    "order": 96,
+    "tags": [
+      "weakref",
+      "gc",
+      "memory"
+    ]
+  },
+  {
+    "id": "js-q-097",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-microtasks-macrotasks",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does `MessageChannel` compare to `setTimeout(fn, 0)` for scheduling zero-delay macrotasks?",
+    "shortExplanation": "Browsers clamp nested `setTimeout(..., 0)` calls to ~4ms minimum delay per the HTML spec. `MessageChannel` posts a macrotask without that nested timer clamping, which is why schedulers like React use it for cooperative time-slicing.",
+    "estimatedMinutes": 9,
+    "order": 97,
+    "tags": [
+      "event-loop",
+      "scheduling",
+      "message-channel"
+    ]
+  },
+  {
+    "id": "js-q-098",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-promises",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Implement a `promiseAllSettled` polyfill matching native output shape `{ status, value | reason }`.",
+    "shortExplanation": "Map every item with `.then(value => ({ status: \"fulfilled\", value }), reason => ({ status: \"rejected\", reason }))` and pass to `Promise.all`.",
+    "estimatedMinutes": 9,
+    "order": 98,
+    "codeExamples": [
+      {
+        "id": "js-q-098-c",
+        "title": "Promise.allSettled polyfill",
+        "language": "javascript",
+        "code": "function promiseAllSettled(items) {\n  return Promise.all(\n    items.map((item) =>\n      Promise.resolve(item).then(\n        (value) => ({ status: \"fulfilled\", value }),\n        (reason) => ({ status: \"rejected\", reason })\n      )\n    )\n  );\n}"
+      }
+    ],
+    "tags": [
+      "promises",
+      "polyfill"
+    ]
+  },
+  {
+    "id": "js-q-099",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-closures",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Design a simple reactive `Signal` (or observable value) using closures with `get`, `set`, and `subscribe`.",
+    "shortExplanation": "Encapsulate `value` and a `Set` of listener callbacks inside the closure; notify listeners only when `!Object.is(value, next)`.",
+    "estimatedMinutes": 9,
+    "order": 99,
+    "codeExamples": [
+      {
+        "id": "js-q-099-c",
+        "title": "Minimal reactive signal",
+        "language": "javascript",
+        "code": "function createSignal(initial) {\n  let value = initial;\n  const subs = new Set();\n  return {\n    get: () => value,\n    set(next) {\n      if (Object.is(value, next)) return;\n      value = next;\n      subs.forEach((fn) => fn(value));\n    },\n    subscribe(fn) { subs.add(fn); return () => subs.delete(fn); },\n  };\n}"
+      }
+    ],
+    "tags": [
+      "closures",
+      "reactivity",
+      "design-patterns"
+    ]
+  },
+  {
+    "id": "js-q-100",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "topicId": "js-memoization",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How would you memoize a function that accepts **object** arguments without leaking memory or using `JSON.stringify`?",
+    "shortExplanation": "Use a nested **trie** backed by `WeakMap` for object arguments and `Map` for primitives, storing the cached result at a leaf sentinel symbol so collected object arguments automatically free their cache branches.",
+    "estimatedMinutes": 9,
+    "order": 100,
+    "tags": [
+      "memoization",
+      "weakmap",
+      "trie",
+      "architecture"
+    ]
   }
 ]

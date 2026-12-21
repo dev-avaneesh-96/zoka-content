@@ -9,7 +9,11 @@
     "prompt": "What is the key difference between props and state in React?",
     "shortExplanation": "Props are read-only inputs passed from a parent component; state is mutable data managed internally by a component that triggers re-renders when updated.",
     "detailedExplanation": "A component cannot modify its own props—only the parent can pass new props. By contrast, a component owns its state and updates it via `useState` or `useReducer`. Lifting state up allows sibling components to share a single source of truth via props.",
-    "tags": ["props", "state", "fundamentals"],
+    "tags": [
+      "props",
+      "state",
+      "fundamentals"
+    ],
     "estimatedMinutes": 4,
     "order": 1
   },
@@ -23,12 +27,31 @@
     "prompt": "Why does React require component names to start with a capital letter when used in JSX?",
     "shortExplanation": "JSX treats lowercase tags as built-in host elements (like `div` or `span`) and capitalized tags as JavaScript component references.",
     "options": [
-      { "id": "a", "text": "It is only a stylistic ESLint convention.", "isCorrect": false },
-      { "id": "b", "text": "JSX compiles lowercase names to string host tag names and capitalized names to variable references.", "isCorrect": true },
-      { "id": "c", "text": "Capitalized functions run faster in the JavaScript engine.", "isCorrect": false },
-      { "id": "d", "text": "Lowercase functions cannot return JSX.", "isCorrect": false }
+      {
+        "id": "a",
+        "text": "It is only a stylistic ESLint convention.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "JSX compiles lowercase names to string host tag names and capitalized names to variable references.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Capitalized functions run faster in the JavaScript engine.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "Lowercase functions cannot return JSX.",
+        "isCorrect": false
+      }
     ],
-    "tags": ["jsx", "components"],
+    "tags": [
+      "jsx",
+      "components"
+    ],
     "estimatedMinutes": 3,
     "order": 2
   },
@@ -42,7 +65,11 @@
     "prompt": "Why should you avoid using array indices as `key` props in dynamic lists?",
     "shortExplanation": "When items are inserted, removed, or reordered, array indices change for existing items, causing React to mismatch component state and DOM nodes.",
     "detailedExplanation": "Using an index key tells React that item #0 is always the same component instance even if a new item is prepended. This leads to wrong input values, misplaced focus, and unnecessary updates. Prefer stable, unique IDs from your data.",
-    "tags": ["keys", "lists", "reconciliation"],
+    "tags": [
+      "keys",
+      "lists",
+      "reconciliation"
+    ],
     "estimatedMinutes": 4,
     "order": 3
   },
@@ -63,7 +90,11 @@
         "code": "useEffect(() => {\n  let ignore = false;\n  fetchUser(userId).then((data) => {\n    if (!ignore) setUser(data);\n  });\n  return () => {\n    ignore = true;\n  };\n}, [userId]);"
       }
     ],
-    "tags": ["useEffect", "race-condition", "cleanup"],
+    "tags": [
+      "useEffect",
+      "race-condition",
+      "cleanup"
+    ],
     "estimatedMinutes": 6,
     "order": 4
   },
@@ -77,7 +108,11 @@
     "prompt": "Why must React Hooks be called only at the top level of a component or custom hook, never inside loops or conditionals?",
     "shortExplanation": "React stores hook state in an ordered linked list attached to the component's Fiber node and identifies each hook by its call position across renders.",
     "detailedExplanation": "If a hook is skipped conditionally, every subsequent hook call shifts index and reads the wrong state or effect slot. Calling hooks unconditionally guarantees identical traversal order on every render.",
-    "tags": ["hooks", "rules-of-hooks", "fiber"],
+    "tags": [
+      "hooks",
+      "rules-of-hooks",
+      "fiber"
+    ],
     "estimatedMinutes": 5,
     "order": 5
   },
@@ -91,7 +126,11 @@
     "prompt": "What is the difference between the render phase and the commit phase in React?",
     "shortExplanation": "During the render phase, React calls your components and computes tree changes purely in memory. During the commit phase, React applies those changes to the host DOM/native view tree and runs layout/effects.",
     "detailedExplanation": "Because the render phase can be interrupted or restarted in concurrent rendering, component bodies must stay pure (no side effects). The commit phase is synchronous so the user never sees a half-updated screen.",
-    "tags": ["rendering", "commit-phase", "virtual-dom"],
+    "tags": [
+      "rendering",
+      "commit-phase",
+      "virtual-dom"
+    ],
     "estimatedMinutes": 5,
     "order": 6
   },
@@ -111,7 +150,12 @@
       "Measure first with React DevTools Profiler.",
       "Prefer structural fixes (state colocation, composition via `children`) before adding memo hooks."
     ],
-    "tags": ["useMemo", "useCallback", "performance", "memoization"],
+    "tags": [
+      "useMemo",
+      "useCallback",
+      "performance",
+      "memoization"
+    ],
     "estimatedMinutes": 6,
     "order": 7
   },
@@ -132,7 +176,11 @@
         "code": "function handleClick() {\n  setCount(count + 1);\n  setCount(count + 1);\n  setCount(count + 1);\n}\n\n// Fix:\nfunction handleIncrementThree() {\n  setCount((c) => c + 1);\n  setCount((c) => c + 1);\n  setCount((c) => c + 1);\n}"
       }
     ],
-    "tags": ["state-batching", "closures", "useState"],
+    "tags": [
+      "state-batching",
+      "closures",
+      "useState"
+    ],
     "estimatedMinutes": 5,
     "order": 8
   },
@@ -146,7 +194,12 @@
     "prompt": "How does passing a heavy subtree via the `children` prop prevent unnecessary re-renders when wrapper state changes?",
     "shortExplanation": "Elements passed via `children` are created in the *parent* scope above the stateful wrapper, so their object references stay unchanged when only the wrapper re-renders.",
     "detailedExplanation": "During reconciliation, when React sees the exact same element reference (`prevChild === nextChild`), it bails out of re-rendering that subtree automatically—no `React.memo` required.",
-    "tags": ["composition", "children", "re-render", "performance"],
+    "tags": [
+      "composition",
+      "children",
+      "re-render",
+      "performance"
+    ],
     "estimatedMinutes": 6,
     "order": 9
   },
@@ -160,7 +213,12 @@
     "prompt": "Explain how React Fiber enables interruptible concurrent rendering compared to the legacy stack reconciler.",
     "shortExplanation": "The legacy stack reconciler walked the tree recursively on the JS call stack and could not pause until finished. Fiber models each component as a heap-allocated node linked by `child`, `sibling`, and `return` pointers, allowing work to be yielded between units and prioritized by lanes.",
     "detailedExplanation": "Fiber maintains a `current` tree (what is on screen) and a `workInProgress` tree (double buffering). Low-priority updates such as transitions can be paused or discarded if a higher-priority update like typing arrives, then committed atomically once ready.",
-    "tags": ["fiber", "concurrent-rendering", "reconciliation", "internals"],
+    "tags": [
+      "fiber",
+      "concurrent-rendering",
+      "reconciliation",
+      "internals"
+    ],
     "estimatedMinutes": 10,
     "order": 10
   },
@@ -173,7 +231,12 @@
     "difficulty": "expert",
     "prompt": "Why does calling an external store subscription inside `useEffect` risk 'tearing' in concurrent React, and how does `useSyncExternalStore` solve it?",
     "shortExplanation": "During an interrupted concurrent render, an external mutable store can change mid-render so two components see different versions of the same data (tearing). `useSyncExternalStore` forces synchronous consistency checks and restarts rendering if the snapshot changed.",
-    "tags": ["useSyncExternalStore", "tearing", "concurrency", "hooks"],
+    "tags": [
+      "useSyncExternalStore",
+      "tearing",
+      "concurrency",
+      "hooks"
+    ],
     "estimatedMinutes": 8,
     "order": 11
   },
@@ -187,8 +250,1406 @@
     "prompt": "A search page updates an input and simultaneously filters 20,000 rows, making typing sluggish. How would you architect the update using concurrent React primitives?",
     "shortExplanation": "Keep the text input update urgent, wrap the expensive list update in `useTransition` / `startTransition` (or `useDeferredValue`), and combine with list virtualization so only visible rows mount.",
     "detailedExplanation": "React prioritizes the keystroke render immediately while preparing the filtered list in the background. If the user keeps typing, the stale list render is abandoned. Virtualization ensures the commit phase stays cheap regardless of dataset size.",
-    "tags": ["useTransition", "useDeferredValue", "virtualization", "performance"],
+    "tags": [
+      "useTransition",
+      "useDeferredValue",
+      "virtualization",
+      "performance"
+    ],
     "estimatedMinutes": 8,
     "order": 12
+  },
+  {
+    "id": "react-q-013",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-jsx",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is JSX and does the browser understand it directly?",
+    "shortExplanation": "JSX is a syntax extension that lets you write HTML-like markup inside JavaScript. Browsers do not execute JSX directly—compilers like Babel/SWC transform it into React runtime calls (`jsx()` / `createElement()`).",
+    "estimatedMinutes": 4,
+    "order": 13,
+    "tags": [
+      "jsx"
+    ]
+  },
+  {
+    "id": "react-q-014",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-jsx",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why do React components return a Fragment (`<>...</>`) instead of wrapping siblings in an extra `<div>`?",
+    "shortExplanation": "A component must return a single root element. Fragments group siblings without adding unnecessary DOM nodes that can break CSS Flexbox/Grid layouts or table markup.",
+    "estimatedMinutes": 4,
+    "order": 14,
+    "tags": [
+      "fragments",
+      "jsx"
+    ]
+  },
+  {
+    "id": "react-q-015",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-conditional-rendering",
+    "type": "debugging",
+    "difficulty": "beginner",
+    "prompt": "What is the bug in `{items.length && <List items={items} />}` when `items` is empty?",
+    "shortExplanation": "In JavaScript, `0 && <List />` evaluates to `0`, which React literally renders on screen as text `\"0\"`. Fix it with `{items.length > 0 && <List items={items} />}` or a ternary.",
+    "estimatedMinutes": 4,
+    "order": 15,
+    "codeExamples": [
+      {
+        "id": "react-q-015-c",
+        "title": "Safe conditional render",
+        "language": "jsx",
+        "code": "{items.length > 0 ? <List items={items} /> : null}"
+      }
+    ],
+    "tags": [
+      "conditional",
+      "jsx",
+      "debugging"
+    ]
+  },
+  {
+    "id": "react-q-016",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why should you never mutate React state directly (e.g., `items.push(x); setItems(items)`)?",
+    "shortExplanation": "React compares state references with `Object.is`. Mutating the same array keeps the identical reference, so React bails out and skips re-rendering.",
+    "estimatedMinutes": 4,
+    "order": 16,
+    "tags": [
+      "useState",
+      "immutability"
+    ]
+  },
+  {
+    "id": "react-q-017",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "How do you pass a lazy initial value to `useState` so an expensive computation runs only on mount?",
+    "shortExplanation": "Pass a **function reference** `useState(() => compute())`, not the invoked result `useState(compute())`.",
+    "estimatedMinutes": 4,
+    "order": 17,
+    "options": [
+      {
+        "id": "a",
+        "text": "`useState(compute())`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "`useState(() => compute())`",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "`useState(useMemo(compute))`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "`useState(compute.call(null))`",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "useState",
+      "lazy-init"
+    ]
+  },
+  {
+    "id": "react-q-018",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-lifting-state",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What does \"lifting state up\" mean in React?",
+    "shortExplanation": "When two sibling components need to read or update the same data, move that state to their nearest common parent and pass the value and updater down as props.",
+    "estimatedMinutes": 4,
+    "order": 18,
+    "tags": [
+      "state",
+      "data-flow"
+    ]
+  },
+  {
+    "id": "react-q-019",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-events",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is React’s `SyntheticEvent`?",
+    "shortExplanation": "A cross-browser wrapper around the browser’s native DOM event providing a consistent API (`event.preventDefault()`, `event.stopPropagation()`, `event.target`).",
+    "estimatedMinutes": 4,
+    "order": 19,
+    "tags": [
+      "events",
+      "synthetic-events"
+    ]
+  },
+  {
+    "id": "react-q-020",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "Compare controlled and uncontrolled form inputs in React.",
+    "shortExplanation": "A **controlled** input has its value driven by React state via `value` + `onChange`. An **uncontrolled** input stores its value in the DOM itself and is read on demand via a `ref` or `FormData`.",
+    "estimatedMinutes": 4,
+    "order": 20,
+    "tags": [
+      "forms",
+      "controlled",
+      "uncontrolled"
+    ]
+  },
+  {
+    "id": "react-q-021",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-lists-keys",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Where must the `key` prop be placed when rendering a list of components?",
+    "shortExplanation": "On the outermost element returned directly inside the `.map()` callback—not on a nested child inside the component.",
+    "estimatedMinutes": 4,
+    "order": 21,
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside the child component’s root `<div>`.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "Directly on the outermost element returned inside `.map()`.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "On the parent `<ul>` container.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "Keys are only required for `<input>` elements.",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "keys",
+      "lists"
+    ]
+  },
+  {
+    "id": "react-q-022",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-props-state",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is unidirectional (one-way) data flow in React?",
+    "shortExplanation": "Data flows strictly downward from parent to child via props; children communicate upward by invoking callback props passed from parents, keeping state updates traceable.",
+    "estimatedMinutes": 4,
+    "order": 22,
+    "tags": [
+      "data-flow",
+      "props"
+    ]
+  },
+  {
+    "id": "react-q-023",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-lifecycle",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "How do `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount` map to `useEffect`?",
+    "shortExplanation": "`useEffect(fn, [])` runs once after mount; `useEffect(fn, [dep])` runs after mount and whenever `dep` changes; returning a cleanup function from `useEffect` runs before re-running and on unmount.",
+    "estimatedMinutes": 4,
+    "order": 23,
+    "tags": [
+      "lifecycle",
+      "useEffect"
+    ]
+  },
+  {
+    "id": "react-q-024",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-components",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between a React Element and a React Component?",
+    "shortExplanation": "A **Component** is a function or class that accepts props and returns UI. An **Element** is the lightweight plain JS object returned by calling JSX/components describing what to render.",
+    "estimatedMinutes": 4,
+    "order": 24,
+    "tags": [
+      "elements",
+      "components"
+    ]
+  },
+  {
+    "id": "react-q-025",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-effect",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What happens when you omit the dependency array entirely from `useEffect(fn)`?",
+    "shortExplanation": "The effect runs after **every** render (initial mount and every subsequent update).",
+    "estimatedMinutes": 4,
+    "order": 25,
+    "tags": [
+      "useEffect",
+      "dependencies"
+    ]
+  },
+  {
+    "id": "react-q-026",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "coding",
+    "difficulty": "beginner",
+    "prompt": "How do you immutably update one object’s `done` flag inside an array of todos in React state?",
+    "shortExplanation": "Use `.map()` to return a new array, copying only the matching item with spread syntax.",
+    "estimatedMinutes": 4,
+    "order": 26,
+    "codeExamples": [
+      {
+        "id": "react-q-026-c",
+        "title": "Immutable array item toggle",
+        "language": "jsx",
+        "code": "setTodos((prev) =>\n  prev.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo))\n);"
+      }
+    ],
+    "tags": [
+      "useState",
+      "immutability"
+    ]
+  },
+  {
+    "id": "react-q-027",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-composition",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why does React prefer composition over class inheritance?",
+    "shortExplanation": "Composition via props and `children` lets you combine arbitrary UI pieces flexibly without brittle class hierarchies.",
+    "estimatedMinutes": 4,
+    "order": 27,
+    "tags": [
+      "composition",
+      "architecture"
+    ]
+  },
+  {
+    "id": "react-q-028",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-ref",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "When should you use `useRef` instead of `useState`?",
+    "shortExplanation": "Use `useRef` when you need to persist a mutable value across renders (DOM node, timer ID, previous value) **without** triggering a re-render when it changes.",
+    "estimatedMinutes": 4,
+    "order": 28,
+    "tags": [
+      "useRef",
+      "useState"
+    ]
+  },
+  {
+    "id": "react-q-029",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "debugging",
+    "difficulty": "beginner",
+    "prompt": "What causes the warning \"A component is changing an uncontrolled input to be controlled\"?",
+    "shortExplanation": "The input’s `value` started as `undefined` (uncontrolled) and later became a string (controlled). Initialize state to `\"\"` instead of `undefined`.",
+    "estimatedMinutes": 4,
+    "order": 29,
+    "tags": [
+      "forms",
+      "debugging"
+    ]
+  },
+  {
+    "id": "react-q-030",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-events",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "Why should you write `onClick={handleDelete}` instead of `onClick={handleDelete(id)}`?",
+    "shortExplanation": "Writing `handleDelete(id)` invokes the function **immediately during render** rather than when clicked. Pass a callback: `onClick={() => handleDelete(id)}`.",
+    "estimatedMinutes": 4,
+    "order": 30,
+    "tags": [
+      "events",
+      "jsx"
+    ]
+  },
+  {
+    "id": "react-q-031",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-context",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What problem does the React Context API solve?",
+    "shortExplanation": "It lets you pass data deeply through the component tree without manually threading props through every intermediate layer (prop drilling).",
+    "estimatedMinutes": 5,
+    "order": 31,
+    "tags": [
+      "context",
+      "prop-drilling"
+    ]
+  },
+  {
+    "id": "react-q-032",
+    "technologyId": "react",
+    "categoryId": "programming-logic",
+    "topicId": "react-use-reducer",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "When is `useReducer` a better choice than multiple `useState` calls?",
+    "shortExplanation": "When state has complex interrelated transitions, the next state depends heavily on the previous state, or you want named actions centralized in a pure, testable reducer function.",
+    "estimatedMinutes": 5,
+    "order": 32,
+    "tags": [
+      "useReducer",
+      "useState"
+    ]
+  },
+  {
+    "id": "react-q-033",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-custom-hooks",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a reusable `useDebounce(value, delay)` custom hook that returns a debounced value.",
+    "shortExplanation": "Store `debounced` in state, update it inside a `setTimeout` in `useEffect`, and clear the timer on cleanup.",
+    "estimatedMinutes": 5,
+    "order": 33,
+    "codeExamples": [
+      {
+        "id": "react-q-033-c",
+        "title": "useDebounce custom hook",
+        "language": "jsx",
+        "code": "function useDebounce(value, delay) {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(id);\n  }, [value, delay]);\n  return debounced;\n}"
+      }
+    ],
+    "tags": [
+      "custom-hooks",
+      "debounce"
+    ]
+  },
+  {
+    "id": "react-q-034",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-memo",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "How does `React.memo` decide whether to skip re-rendering a wrapped component?",
+    "shortExplanation": "It performs a **shallow comparison** of previous and next props using `Object.is`. If every prop is equal and internal state/context didn’t change, React reuses the previous render output.",
+    "estimatedMinutes": 5,
+    "order": 34,
+    "tags": [
+      "React.memo",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-035",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-use-memo-callback",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `useMemo` and `useCallback`.",
+    "shortExplanation": "`useMemo(() => compute(), deps)` caches the **computed return value**. `useCallback(fn, deps)` caches the **function reference** itself—equivalent to `useMemo(() => fn, deps)`.",
+    "estimatedMinutes": 5,
+    "order": 35,
+    "tags": [
+      "useMemo",
+      "useCallback"
+    ]
+  },
+  {
+    "id": "react-q-036",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-use-effect",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does putting an object literal `{ page: 1 }` created inside render into a `useEffect` dependency array cause an infinite loop?",
+    "shortExplanation": "Every render creates a brand new object reference, so `Object.is(prev, next)` is always `false`. Depend on primitive values (`page`), memoize the object, or move it inside the effect.",
+    "estimatedMinutes": 5,
+    "order": 36,
+    "tags": [
+      "useEffect",
+      "infinite-loop"
+    ]
+  },
+  {
+    "id": "react-q-037",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-use-effect",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "What is a stale closure in `useEffect` with `setInterval` and empty deps `[]`?",
+    "shortExplanation": "The interval callback captures the initial render’s `count` (`0`), so `setCount(count + 1)` keeps setting `1`. Fix it with a functional updater `setCount((c) => c + 1)`.",
+    "estimatedMinutes": 5,
+    "order": 37,
+    "codeExamples": [
+      {
+        "id": "react-q-037-c",
+        "title": "Fixing stale closure in interval",
+        "language": "jsx",
+        "code": "useEffect(() => {\n  const id = setInterval(() => setCount((c) => c + 1), 1000);\n  return () => clearInterval(id);\n}, []);"
+      }
+    ],
+    "tags": [
+      "stale-closure",
+      "useEffect"
+    ]
+  },
+  {
+    "id": "react-q-038",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-code-splitting",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "How do `React.lazy` and `Suspense` reduce initial JavaScript bundle size?",
+    "shortExplanation": "`React.lazy(() => import(\"./HeavyChart\"))` splits the component into a separate chunk loaded on demand when first rendered; `<Suspense fallback={...}>` displays fallback UI while the chunk downloads.",
+    "estimatedMinutes": 5,
+    "order": 38,
+    "tags": [
+      "lazy",
+      "suspense",
+      "code-splitting"
+    ]
+  },
+  {
+    "id": "react-q-039",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-portals",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What is a React Portal (`createPortal`) and how does event bubbling behave through it?",
+    "shortExplanation": "A portal renders a child into a different DOM node (such as `document.body`) to escape parent `overflow: hidden` or stacking contexts. **React synthetic events still bubble up through the React component tree**, not just the DOM tree.",
+    "estimatedMinutes": 5,
+    "order": 39,
+    "tags": [
+      "portals",
+      "events"
+    ]
+  },
+  {
+    "id": "react-q-040",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-ref",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a simple `usePrevious(value)` custom hook using `useRef` and `useEffect`.",
+    "shortExplanation": "Update `ref.current` inside `useEffect` (which runs after render) so returning `ref.current` during render always gives the previous value.",
+    "estimatedMinutes": 5,
+    "order": 40,
+    "codeExamples": [
+      {
+        "id": "react-q-040-c",
+        "title": "usePrevious hook",
+        "language": "jsx",
+        "code": "function usePrevious(value) {\n  const ref = useRef(undefined);\n  useEffect(() => {\n    ref.current = value;\n  }, [value]);\n  return ref.current;\n}"
+      }
+    ],
+    "tags": [
+      "useRef",
+      "custom-hooks"
+    ]
+  },
+  {
+    "id": "react-q-041",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-lists-keys",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "How can changing a component’s `key` prop intentionally reset its internal state?",
+    "shortExplanation": "Passing `key={selectedUserId}` to `<ProfileEditor />` tells React it is a brand new component instance when the user changes, cleanly unmounting old state and initializing fresh state without `useEffect`.",
+    "estimatedMinutes": 5,
+    "order": 41,
+    "tags": [
+      "keys",
+      "state-reset"
+    ]
+  },
+  {
+    "id": "react-q-042",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-use-effect",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `useEffect` and `useLayoutEffect`.",
+    "shortExplanation": "`useEffect` runs asynchronously after the browser paints (non-blocking). `useLayoutEffect` runs synchronously after DOM mutations but **before** paint—useful for measuring DOM layout to prevent visual flicker.",
+    "estimatedMinutes": 5,
+    "order": 42,
+    "tags": [
+      "useEffect",
+      "useLayoutEffect"
+    ]
+  },
+  {
+    "id": "react-q-043",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-virtual-dom",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "Is the Virtual DOM always faster than direct DOM manipulation?",
+    "shortExplanation": "No. Direct surgical DOM updates are faster for tiny targeted changes. The Virtual DOM trades slight diffing overhead for a declarative programming model and predictable batching across complex apps.",
+    "estimatedMinutes": 5,
+    "order": 43,
+    "tags": [
+      "virtual-dom",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-044",
+    "technologyId": "react",
+    "categoryId": "real-world-scenarios",
+    "topicId": "react-data-fetching",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "Why is React StrictMode running `useEffect` twice in development, and should you disable it?",
+    "shortExplanation": "StrictMode intentionally mounts, unmounts, and remounts components in development to surface missing cleanup logic (unclosed sockets, uncancelled fetches, leaked timers). Fix the cleanup rather than disabling StrictMode.",
+    "estimatedMinutes": 5,
+    "order": 44,
+    "tags": [
+      "strict-mode",
+      "useEffect"
+    ]
+  },
+  {
+    "id": "react-q-045",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-custom-hooks",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "If two components use the same custom hook, do they share state?",
+    "shortExplanation": "No. Custom hooks share **stateful logic**, not state itself. Each component calling the hook gets its own completely isolated state slots.",
+    "estimatedMinutes": 5,
+    "order": 45,
+    "tags": [
+      "custom-hooks",
+      "state"
+    ]
+  },
+  {
+    "id": "react-q-046",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "What is the difference between `useState(initial)` and `setState` when updating nested object state?",
+    "shortExplanation": "Unlike legacy class `this.setState` which shallowly merged updates, `useState` setter **replaces** the entire value. You must copy existing keys with `{ ...prev, theme: \"dark\" }`.",
+    "estimatedMinutes": 5,
+    "order": 46,
+    "tags": [
+      "useState",
+      "classes"
+    ]
+  },
+  {
+    "id": "react-q-047",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-composition",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "What is the Compound Component pattern in React?",
+    "shortExplanation": "A set of cooperating components (`<Tabs>`, `<Tabs.List>`, `<Tabs.Panel>`) that share implicit state via Context so callers compose markup declaratively without passing deeply nested props.",
+    "estimatedMinutes": 5,
+    "order": 47,
+    "tags": [
+      "compound-components",
+      "composition"
+    ]
+  },
+  {
+    "id": "react-q-048",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "multiple-choice",
+    "difficulty": "intermediate",
+    "prompt": "Why do large multi-field forms sometimes suffer input lag with controlled React state at the top level?",
+    "shortExplanation": "Every keystroke updates top-level state, re-rendering all sibling inputs unless state is colocated, memoized, or moved to uncontrolled refs.",
+    "estimatedMinutes": 5,
+    "order": 48,
+    "options": [
+      {
+        "id": "a",
+        "text": "Controlled inputs bypass the browser event loop.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "Every keystroke triggers a re-render of the owning component and its un-memoized children.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "HTML `<input>` cannot hold more than 100 characters in state.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "React disables batching on text inputs.",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "forms",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-049",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-conditional-rendering",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "How does moving a conditional check inside vs outside a component affect its state?",
+    "shortExplanation": "Unmounting a component when a condition flips destroys its local state and runs effect cleanups. Keeping it mounted in the same tree position preserves state.",
+    "estimatedMinutes": 5,
+    "order": 49,
+    "tags": [
+      "conditional",
+      "state"
+    ]
+  },
+  {
+    "id": "react-q-050",
+    "technologyId": "react",
+    "categoryId": "best-practices",
+    "topicId": "react-use-effect",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "Give two examples of logic that should **not** be placed inside `useEffect`.",
+    "shortExplanation": "(1) Transforming/filtering props or state for rendering (compute during render instead). (2) Handling user events like submitting a form or analytics clicks triggered by a button (put directly inside the event handler).",
+    "estimatedMinutes": 5,
+    "order": 50,
+    "tags": [
+      "useEffect",
+      "best-practices"
+    ]
+  },
+  {
+    "id": "react-q-051",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-batching",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What changed with automatic batching in React 18+ compared to React 17?",
+    "shortExplanation": "React 17 only batched state updates inside React synthetic event handlers. React 18+ automatically batches updates inside Promises, `setTimeout`, native event listeners, and React events alike.",
+    "estimatedMinutes": 7,
+    "order": 51,
+    "tags": [
+      "batching",
+      "react-18"
+    ]
+  },
+  {
+    "id": "react-q-052",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-use-context",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "A single `AppContext` holds `{ user, theme, notifications }`. Whenever a notification arrives, the entire app re-renders. How do you fix it?",
+    "shortExplanation": "Split Context into separate focused providers (`AuthContext`, `ThemeContext`, `NotificationsContext`), memoize each provider value, and optionally split state and dispatch contexts.",
+    "estimatedMinutes": 7,
+    "order": 52,
+    "tags": [
+      "context",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-053",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-error-boundaries",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What errors do React Error Boundaries catch—and what errors do they **not** catch?",
+    "shortExplanation": "They catch errors during rendering, lifecycle methods, and constructors in child trees. They do **not** catch errors inside event handlers, asynchronous callbacks (`setTimeout`/Promises), or SSR.",
+    "estimatedMinutes": 7,
+    "order": 53,
+    "tags": [
+      "error-boundaries",
+      "debugging"
+    ]
+  },
+  {
+    "id": "react-q-054",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-error-boundaries",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a minimal class-based Error Boundary component with fallback UI.",
+    "shortExplanation": "Define `static getDerivedStateFromError()` to update fallback state and `componentDidCatch()` for logging.",
+    "estimatedMinutes": 7,
+    "order": 54,
+    "codeExamples": [
+      {
+        "id": "react-q-054-c",
+        "title": "Minimal ErrorBoundary",
+        "language": "jsx",
+        "code": "class ErrorBoundary extends React.Component {\n  state = { hasError: false };\n  static getDerivedStateFromError() { return { hasError: true }; }\n  componentDidCatch(error, info) { logError(error, info); }\n  render() {\n    return this.state.hasError ? this.props.fallback : this.props.children;\n  }\n}"
+      }
+    ],
+    "tags": [
+      "error-boundaries",
+      "classes"
+    ]
+  },
+  {
+    "id": "react-q-055",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-state-management",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "When should you choose server-state caching (e.g., TanStack Query) over storing API responses in Redux or Context?",
+    "shortExplanation": "Server state is asynchronously fetched, shared, and potentially stale. Dedicated server-state libraries handle deduplication, retries, caching, and background invalidation without cluttering client UI stores.",
+    "estimatedMinutes": 7,
+    "order": 55,
+    "tags": [
+      "state-management",
+      "server-state"
+    ]
+  },
+  {
+    "id": "react-q-056",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-performance",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "A modal toggle state lives in `<Dashboard />`, causing a heavy chart component inside `<Dashboard />` to re-render whenever the modal opens. What is the simplest fix without `React.memo`?",
+    "shortExplanation": "Colocate the modal state inside a smaller `<ModalTrigger />` wrapper component (push state down) so `<Dashboard />` and the chart never re-render when the modal toggles.",
+    "estimatedMinutes": 7,
+    "order": 56,
+    "tags": [
+      "state-colocation",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-057",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-memo",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Why does `<MemoizedChart data={items.filter(active)} />` still re-render every time its parent renders?",
+    "shortExplanation": "`.filter()` allocates a **new array reference** on every render, breaking `React.memo`’s shallow `Object.is` check. Wrap the derived array in `useMemo`.",
+    "estimatedMinutes": 7,
+    "order": 57,
+    "tags": [
+      "React.memo",
+      "useMemo"
+    ]
+  },
+  {
+    "id": "react-q-058",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-reconciliation",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Why should you never define a component function inside another component’s render body?",
+    "shortExplanation": "Every render creates a brand new function reference, so React sees a different component type and **unmounts and remounts** the entire subtree—destroying DOM focus and local state.",
+    "estimatedMinutes": 7,
+    "order": 58,
+    "tags": [
+      "reconciliation",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-059",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-suspense",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What is the difference between a single outer `<Suspense>` boundary and granular per-section `<Suspense>` boundaries?",
+    "shortExplanation": "A single boundary holds back the entire page until the slowest async child resolves. Granular boundaries reveal fast sections immediately and stream slower sections independently.",
+    "estimatedMinutes": 7,
+    "order": 59,
+    "tags": [
+      "suspense",
+      "ux"
+    ]
+  },
+  {
+    "id": "react-q-060",
+    "technologyId": "react",
+    "categoryId": "programming-logic",
+    "topicId": "react-use-reducer",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a clean `useToggle` hook or reducer pattern that supports `toggle`, `on`, and `off` actions safely.",
+    "shortExplanation": "Use a pure reducer with explicit action types so updates stay predictable and dispatch stays referentially stable.",
+    "estimatedMinutes": 7,
+    "order": 60,
+    "codeExamples": [
+      {
+        "id": "react-q-060-c",
+        "title": "Stable toggle reducer",
+        "language": "jsx",
+        "code": "function toggleReducer(state, action) {\n  if (action === \"on\") return true;\n  if (action === \"off\") return false;\n  return !state;\n}"
+      }
+    ],
+    "tags": [
+      "useReducer",
+      "patterns"
+    ]
+  },
+  {
+    "id": "react-q-061",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-custom-hooks",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "Why is returning a stable `dispatch` from `useReducer` useful in Context providers?",
+    "shortExplanation": "React guarantees `dispatch` keeps the same identity across every render, so consumers that only dispatch actions do not re-render when state changes (if split into a separate DispatchContext).",
+    "estimatedMinutes": 7,
+    "order": 61,
+    "tags": [
+      "useReducer",
+      "context",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-062",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-data-fetching",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "How do you avoid network waterfalls when a parent fetches user data and only then renders a child that fetches user posts?",
+    "shortExplanation": "Start both fetches in parallel at the parent or route loader level (`Promise.all`) instead of waiting for the parent component to finish rendering before kicking off child requests.",
+    "estimatedMinutes": 7,
+    "order": 62,
+    "tags": [
+      "data-fetching",
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "react-q-063",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-batching",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "When might you deliberately opt out of automatic batching with `flushSync`?",
+    "shortExplanation": "Only when you must read updated DOM measurements synchronously immediately after a state change (for example, scrolling to a newly appended chat message before paint). Overusing `flushSync` hurts performance.",
+    "estimatedMinutes": 7,
+    "order": 63,
+    "tags": [
+      "flushSync",
+      "batching"
+    ]
+  },
+  {
+    "id": "react-q-064",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-performance",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How does list virtualization (windowing) dramatically improve large table performance?",
+    "shortExplanation": "Instead of mounting 10,000 DOM nodes, virtualization renders only the visible viewport rows plus a small overscan buffer, keeping DOM size and commit time roughly constant.",
+    "estimatedMinutes": 7,
+    "order": 64,
+    "tags": [
+      "virtualization",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-065",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-ref",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "How do you forward a ref from a parent to a child DOM input in modern React (React 19 vs React 18)?",
+    "shortExplanation": "In React 19, function components accept `ref` directly as a regular prop. In React 18 and earlier, wrap the child with `React.forwardRef((props, ref) => ...)`.",
+    "estimatedMinutes": 7,
+    "order": 65,
+    "tags": [
+      "ref",
+      "forwardRef",
+      "react-19"
+    ]
+  },
+  {
+    "id": "react-q-066",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-composition",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare Render Props vs Custom Hooks for sharing reusable logic.",
+    "shortExplanation": "Render props share behavior via JSX nesting (useful for library control over rendering slots, e.g., virtualizers). Custom hooks share stateful logic flatly without wrapper nesting or callback hell.",
+    "estimatedMinutes": 7,
+    "order": 66,
+    "tags": [
+      "render-props",
+      "custom-hooks"
+    ]
+  },
+  {
+    "id": "react-q-067",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-hooks",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What is the difference between `useRef` and a module-level variable inside a component file?",
+    "shortExplanation": "A module-level variable is **shared across every mounted instance** of the component. A `useRef` object is scoped uniquely to each component instance and garbage collected on unmount.",
+    "estimatedMinutes": 7,
+    "order": 67,
+    "tags": [
+      "useRef",
+      "memory"
+    ]
+  },
+  {
+    "id": "react-q-068",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-data-fetching",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Why does React warn \"Can’t perform a React state update on an unmounted component\" in older versions, and why is aborting fetches still essential?",
+    "shortExplanation": "Although modern React removed the warning itself, uncancelled fetches still waste bandwidth, keep closures/memory alive briefly, and can trigger unintended side effects or outdated callbacks.",
+    "estimatedMinutes": 7,
+    "order": 68,
+    "tags": [
+      "useEffect",
+      "cleanup"
+    ]
+  },
+  {
+    "id": "react-q-069",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How should accessible form errors be wired to screen readers in React?",
+    "shortExplanation": "Associate labels with `htmlFor`/`id`, attach `aria-invalid={Boolean(error)}`, and link error messages with `aria-describedby` (using `useId()` for collision-free IDs).",
+    "estimatedMinutes": 7,
+    "order": 69,
+    "tags": [
+      "accessibility",
+      "forms",
+      "useId"
+    ]
+  },
+  {
+    "id": "react-q-070",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-code-splitting",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "Where is the highest-value boundary for code splitting in most React web apps?",
+    "shortExplanation": "At the **route level** and around heavy rarely-opened components (charts, rich text editors, PDF viewers, modals), avoiding excessive tiny chunks that hurt HTTP/waterfall overhead.",
+    "estimatedMinutes": 7,
+    "order": 70,
+    "tags": [
+      "code-splitting",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-071",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-reconciliation",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What are React Fiber \"lanes\" and how do they improve priority scheduling over a single numeric priority?",
+    "shortExplanation": "Lanes use bitmasks to group updates of varying urgency (sync user input, transitions, offscreen). Bitwise operations let React merge, compare, and skip low-priority batches cheaply without losing high-priority updates.",
+    "estimatedMinutes": 9,
+    "order": 71,
+    "tags": [
+      "fiber",
+      "lanes",
+      "scheduler"
+    ]
+  },
+  {
+    "id": "react-q-072",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-reconciliation",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Explain double buffering in React Fiber (`current` vs `workInProgress` trees).",
+    "shortExplanation": "React renders updates into a separate `workInProgress` Fiber tree linked to the on-screen `current` tree via `.alternate` pointers. Once finished, React swaps `root.current = workInProgress` atomically, minimizing GC churn and preventing half-rendered frames.",
+    "estimatedMinutes": 9,
+    "order": 72,
+    "tags": [
+      "fiber",
+      "double-buffering"
+    ]
+  },
+  {
+    "id": "react-q-073",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-performance",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "Compare `useTransition` and `useDeferredValue` for keeping typing responsive.",
+    "shortExplanation": "Use `useTransition` when **you own the state setter** causing the expensive update (`startTransition(() => setQuery(v))`). Use `useDeferredValue(propValue)` when you **receive a value from props** and want to defer rendering the expensive child subtree.",
+    "estimatedMinutes": 9,
+    "order": 73,
+    "tags": [
+      "useTransition",
+      "useDeferredValue"
+    ]
+  },
+  {
+    "id": "react-q-074",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-suspense",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does React Suspense know when an async resource is still loading?",
+    "shortExplanation": "Under the hood (used by React frameworks/data libraries and `use()`), a suspending component interrupts rendering by throwing a Promise (thenable). React catches it at the nearest `<Suspense>` boundary, shows the fallback, and retries rendering once the Promise settles.",
+    "estimatedMinutes": 9,
+    "order": 74,
+    "tags": [
+      "suspense",
+      "internals"
+    ]
+  },
+  {
+    "id": "react-q-075",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-state-management",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How would you design a lightweight external store that integrates safely with concurrent React?",
+    "shortExplanation": "Expose `getSnapshot()`, `subscribe(listener)`, and immutable state updates, then consume it via `useSyncExternalStore(subscribe, getSnapshot)` to guarantee tear-free reads during concurrent renders.",
+    "estimatedMinutes": 9,
+    "order": 75,
+    "tags": [
+      "useSyncExternalStore",
+      "architecture"
+    ]
+  },
+  {
+    "id": "react-q-076",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-hooks",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why does React re-render a component even when `setState(sameValue)` is called once after a state change (bailout edge case)?",
+    "shortExplanation": "If the component previously changed state, React may eagerly re-run that single component once to verify the bailed-out result matches (`Object.is`), while skipping its child subtree and commit phase.",
+    "estimatedMinutes": 9,
+    "order": 76,
+    "tags": [
+      "bailout",
+      "useState",
+      "internals"
+    ]
+  },
+  {
+    "id": "react-q-077",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-use-memo-callback",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What problem does the React Compiler aim to solve relative to manual `useMemo`, `useCallback`, and `React.memo`?",
+    "shortExplanation": "It statically analyzes pure component/hook JavaScript at build time to automatically insert fine-grained memoization, eliminating manual dependency array bugs and boilerplate.",
+    "estimatedMinutes": 9,
+    "order": 77,
+    "tags": [
+      "react-compiler",
+      "memoization"
+    ]
+  },
+  {
+    "id": "react-q-078",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-use-effect",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why can using `useEffect` for event-specific logic cause subtle bugs under React 18+ transitions or StrictMode?",
+    "shortExplanation": "Effects describe synchronization with **state**, not one-off user events. Re-rendering, dependency changes, or StrictMode double-mounting can re-fire the effect unexpectedly (e.g., double-sending an analytics event or POST request).",
+    "estimatedMinutes": 9,
+    "order": 78,
+    "tags": [
+      "useEffect",
+      "architecture"
+    ]
+  },
+  {
+    "id": "react-q-079",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-composition",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How does the \"Slot Pattern\" reduce coupling and re-renders in complex layout shells?",
+    "shortExplanation": "Passing pre-built elements via named props (`header={<Header />}`, `sidebar={<Sidebar />}`) keeps their creation in the parent scope, letting layout shells resize or update local drawer state without re-rendering slot contents.",
+    "estimatedMinutes": 9,
+    "order": 79,
+    "tags": [
+      "slots",
+      "composition",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-080",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-rendering",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Explain what happens during React’s Commit Phase sub-phases (Before Mutation, Mutation, Layout).",
+    "shortExplanation": "1. **Before Mutation**: reads previous DOM state (e.g., `getSnapshotBeforeUpdate`). 2. **Mutation**: inserts/updates/deletes host nodes. 3. **Layout**: attaches refs and runs `useLayoutEffect` synchronously before browser paint. Passive `useEffect` runs asynchronously after paint.",
+    "estimatedMinutes": 9,
+    "order": 80,
+    "tags": [
+      "commit-phase",
+      "internals"
+    ]
+  },
+  {
+    "id": "react-q-081",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-use-ref",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "Why is reading or writing `ref.current` directly during render unsafe in concurrent React?",
+    "shortExplanation": "Because React can pause, restart, or discard render work in concurrent mode, mutating `ref.current` inside render breaks purity and causes stale/inconsistent values between renders. Mutate refs only in effects or event handlers (except lazy init).",
+    "estimatedMinutes": 9,
+    "order": 81,
+    "tags": [
+      "useRef",
+      "concurrency"
+    ]
+  },
+  {
+    "id": "react-q-082",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-performance",
+    "type": "scenario-based",
+    "difficulty": "expert",
+    "prompt": "A React dashboard has sluggish interaction-to-next-paint (INP). Walk through your diagnosis and optimization order.",
+    "shortExplanation": "1. Record an Interaction trace in Performance panel + React DevTools Profiler. 2. Identify long JS tasks blocking main thread. 3. Check unnecessary re-renders, heavy derived calculations, and un-virtualized lists. 4. Wrap non-urgent state updates in `startTransition`. 5. Memoize hot subtrees only where profiling confirms gain.",
+    "estimatedMinutes": 9,
+    "order": 82,
+    "tags": [
+      "inp",
+      "profiling",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-083",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-virtual-dom",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Why are React elements immutable objects with a `$$typeof: Symbol.for(\"react.element\")` tag?",
+    "shortExplanation": "Immutability makes diffing predictable and safe across concurrent renders. The `$$typeof` Symbol prevents JSON-injection XSS attacks because raw JSON parsed from an API cannot contain a JS Symbol.",
+    "estimatedMinutes": 9,
+    "order": 83,
+    "tags": [
+      "security",
+      "elements",
+      "internals"
+    ]
+  },
+  {
+    "id": "react-q-084",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-data-fetching",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "Compare \"Render-as-You-Fetch\" against \"Fetch-on-Render\" and \"Fetch-then-Render\".",
+    "shortExplanation": "**Fetch-on-Render** starts requests inside `useEffect` after mount (causing waterfalls). **Fetch-then-Render** blocks rendering until all data finishes. **Render-as-You-Fetch** kicks off requests immediately on navigation and lets Suspense render incrementally as data arrives.",
+    "estimatedMinutes": 9,
+    "order": 84,
+    "tags": [
+      "data-fetching",
+      "suspense",
+      "architecture"
+    ]
+  },
+  {
+    "id": "react-q-085",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-context",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "Why can passing a fresh array/object literal to `Context.Provider value={{ a, b }}` defeat `React.memo` deep inside the tree?",
+    "shortExplanation": "Even memoized components always re-render when a Context they consume receives a new reference (`Object.is` fails). Memoizing the provider `value` with `useMemo` prevents spurious context broadcasts.",
+    "estimatedMinutes": 9,
+    "order": 85,
+    "tags": [
+      "context",
+      "React.memo",
+      "performance"
+    ]
+  },
+  {
+    "id": "react-q-086",
+    "technologyId": "react",
+    "categoryId": "programming-logic",
+    "topicId": "react-custom-hooks",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "How do you avoid recreating an event callback passed to a long-lived `useEffect` subscription without forcing the effect to resubscribe?",
+    "shortExplanation": "Store the latest callback inside a `ref` updated in an effect (the \"latest ref\" / `useEffectEvent` pattern) and invoke `callbackRef.current(...)` inside the subscription listener.",
+    "estimatedMinutes": 9,
+    "order": 86,
+    "codeExamples": [
+      {
+        "id": "react-q-086-c",
+        "title": "Latest ref pattern",
+        "language": "jsx",
+        "code": "function useLatest(fn) {\n  const ref = useRef(fn);\n  useEffect(() => { ref.current = fn; });\n  return ref;\n}"
+      }
+    ],
+    "tags": [
+      "hooks",
+      "subscriptions",
+      "patterns"
+    ]
+  },
+  {
+    "id": "react-q-087",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-lists-keys",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What happens internally during reconciliation when a list item’s position changes while preserving its `key`?",
+    "shortExplanation": "React matches the old Fiber node by `key`, reuses its instance/state/DOM node, and emits a minimal **Placement** (move) flag instead of destroying and recreating the subtree.",
+    "estimatedMinutes": 9,
+    "order": 87,
+    "tags": [
+      "reconciliation",
+      "keys",
+      "fiber"
+    ]
+  },
+  {
+    "id": "react-q-088",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-error-boundaries",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How would you design resilient error recovery across a multi-widget React dashboard?",
+    "shortExplanation": "Place granular Error Boundaries around independent widgets so one widget failure shows a localized retry card without crashing navigation or sibling widgets, paired with a top-level boundary for catastrophic failures.",
+    "estimatedMinutes": 9,
+    "order": 88,
+    "tags": [
+      "error-boundaries",
+      "resilience"
+    ]
+  },
+  {
+    "id": "react-q-089",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-memo",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "When can a custom comparator `(prev, next) => boolean` in `React.memo` introduce subtle bugs?",
+    "shortExplanation": "If the comparator skips checking a callback prop that closes over updated state, the memoized child may hold a stale closure and act on outdated values when clicked.",
+    "estimatedMinutes": 9,
+    "order": 89,
+    "tags": [
+      "React.memo",
+      "stale-closure"
+    ]
+  },
+  {
+    "id": "react-q-090",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-suspense",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does streaming SSR (`renderToPipeableStream`) improve Time to First Byte (TTFB) and Largest Contentful Paint (LCP)?",
+    "shortExplanation": "The server sends the shell HTML immediately while slow `<Suspense>` boundaries keep fetching in parallel, streaming resolved HTML chunks and inline hydration scripts as each boundary completes instead of blocking the entire response.",
+    "estimatedMinutes": 9,
+    "order": 90,
+    "tags": [
+      "ssr",
+      "streaming",
+      "suspense"
+    ]
   }
 ]

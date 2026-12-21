@@ -23,7 +23,10 @@
       }
     ],
     "estimatedMinutes": 8,
-    "relatedTopicIds": ["react-components", "react-rendering"],
+    "relatedTopicIds": [
+      "react-components",
+      "react-rendering"
+    ],
     "order": 1
   },
   {
@@ -49,7 +52,10 @@
       }
     ],
     "estimatedMinutes": 12,
-    "relatedTopicIds": ["react-virtual-dom", "react-performance"],
+    "relatedTopicIds": [
+      "react-virtual-dom",
+      "react-performance"
+    ],
     "order": 2
   },
   {
@@ -68,7 +74,130 @@
       }
     ],
     "estimatedMinutes": 10,
-    "relatedTopicIds": ["react-hooks"],
+    "relatedTopicIds": [
+      "react-hooks"
+    ],
     "order": 3
+  },
+  {
+    "id": "lc-react-hooks-guide",
+    "topicId": "react-hooks",
+    "technologyId": "react",
+    "title": "React Hooks Complete Guide",
+    "shortExplanation": "Hooks let function components manage state, synchronize with external systems, store refs, and share reusable logic cleanly.",
+    "detailedExplanation": "Always follow the two Rules of Hooks: call Hooks only at the top level (never inside loops, conditions, or nested functions) and only from React components or custom Hooks. React relies on deterministic call order to link each Hook slot to its Fiber node across renders. Choose `useState` for simple values, `useReducer` for complex coupled transitions, `useRef` for non-visual mutable values, and `useEffect` strictly for external synchronization.",
+    "commonMistakes": [
+      "Calling hooks conditionally.",
+      "Using `useEffect` to compute derived values that can be calculated during render."
+    ],
+    "bestPractices": [
+      "Extract cohesive domain logic into custom hooks prefixed with `use`."
+    ],
+    "estimatedMinutes": 16,
+    "relatedTopicIds": [
+      "react-use-state",
+      "react-use-effect",
+      "react-use-reducer",
+      "react-custom-hooks"
+    ],
+    "order": 4
+  },
+  {
+    "id": "lc-react-rendering-perf-guide",
+    "topicId": "react-performance",
+    "technologyId": "react",
+    "title": "React Rendering and Performance Guide",
+    "shortExplanation": "Fast React apps minimize unnecessary work through state colocation, composition, transitions, and virtualization—measured with profiling first.",
+    "detailedExplanation": "A re-render does **not** mean the DOM changes—it means React calls your component function to compare elements. Optimize in order: (1) colocate state near consumers, (2) push state down or pass heavy trees as `children`, (3) virtualize long lists, (4) use `useTransition` for expensive non-urgent updates, and (5) apply `React.memo`/`useMemo`/`useCallback` where profiling shows real cost.",
+    "bestPractices": [
+      "Profile production builds with React DevTools before adding memoization everywhere."
+    ],
+    "estimatedMinutes": 15,
+    "relatedTopicIds": [
+      "react-memo",
+      "react-use-memo-callback",
+      "react-batching"
+    ],
+    "order": 5
+  },
+  {
+    "id": "lc-react-architecture-guide",
+    "topicId": "react-composition",
+    "technologyId": "react",
+    "title": "Component Architecture and Composition",
+    "shortExplanation": "Well-structured React apps favor small, single-responsibility components connected through composition and clear data boundaries.",
+    "detailedExplanation": "Avoid prop soup (components with 20 boolean flags). Compose primitives using `children` and named slots, or use compound components sharing state via Context. Keep business logic and API orchestration out of purely presentational components.",
+    "estimatedMinutes": 14,
+    "relatedTopicIds": [
+      "react-lifting-state",
+      "react-state-management",
+      "react-custom-hooks"
+    ],
+    "order": 6
+  },
+  {
+    "id": "lc-react-data-fetching-guide",
+    "topicId": "react-data-fetching",
+    "technologyId": "react",
+    "title": "Data Fetching Patterns in React",
+    "shortExplanation": "Reliable client data fetching handles loading, empty, error, cancellation, race conditions, and cache invalidation cleanly.",
+    "detailedExplanation": "When fetching inside `useEffect`, always clean up using `AbortController` or an `ignore` flag so out-of-order responses never overwrite newer state. For production apps, server-state libraries (like TanStack Query) handle caching, deduplication, retries, and background refetching automatically.",
+    "codeExamples": [
+      {
+        "id": "react-guide-fetch-1",
+        "title": "Cancellable fetch hook pattern",
+        "language": "jsx",
+        "code": "function useTopic(id) {\n  const [state, setState] = useState({ data: null, loading: true, error: null });\n  useEffect(() => {\n    const controller = new AbortController();\n    fetch(`/api/topics/${id}`, { signal: controller.signal })\n      .then((r) => r.json())\n      .then((data) => setState({ data, loading: false, error: null }))\n      .catch((error) => {\n        if (error.name !== \"AbortError\") setState({ data: null, loading: false, error });\n      });\n    return () => controller.abort();\n  }, [id]);\n  return state;\n}"
+      }
+    ],
+    "estimatedMinutes": 14,
+    "relatedTopicIds": [
+      "react-use-effect",
+      "react-suspense"
+    ],
+    "order": 7
+  },
+  {
+    "id": "lc-react-forms-guide",
+    "topicId": "react-forms",
+    "technologyId": "react",
+    "title": "Forms: Controlled vs Uncontrolled Components",
+    "shortExplanation": "Controlled inputs keep form values in React state on every keystroke; uncontrolled inputs rely on DOM refs or FormData on submit.",
+    "detailedExplanation": "Use **controlled** components when you need live validation, input masking, or conditional fields reacting immediately to input. Use **uncontrolled** inputs (or libraries like React Hook Form) for large forms where per-keystroke re-renders degrade responsiveness.",
+    "estimatedMinutes": 10,
+    "relatedTopicIds": [
+      "react-use-state",
+      "react-use-ref"
+    ],
+    "order": 8
+  },
+  {
+    "id": "lc-react-context-guide",
+    "topicId": "react-use-context",
+    "technologyId": "react",
+    "title": "Context API and State Management Trade-offs",
+    "shortExplanation": "Context eliminates prop drilling for low-frequency global values (theme, locale, auth), but every consumer re-renders when the provider value reference changes.",
+    "detailedExplanation": "Split fast-changing values from slow-changing values into separate contexts, memoize the provider `value` object, and reach for dedicated external stores (Zustand, Redux Toolkit) when fine-grained selector subscriptions are needed.",
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "react-state-management",
+      "react-use-reducer"
+    ],
+    "order": 9
+  },
+  {
+    "id": "lc-react-interview-prep",
+    "topicId": "react-error-boundaries",
+    "technologyId": "react",
+    "title": "React Production Debugging and Interview Prep",
+    "shortExplanation": "Prepare for real-world React interviews by mastering stale closures, effect loops, error boundaries, hydration mismatches, and profiler workflows.",
+    "detailedExplanation": "Be ready to trace why a component re-rendered, fix infinite `useEffect` loops caused by unstable object dependencies, explain key-mismatch bugs in lists, and describe how Error Boundaries isolate runtime failures to a fallback UI without crashing the entire tree.",
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "react-reconciliation",
+      "react-use-effect",
+      "react-performance"
+    ],
+    "order": 10
   }
 ]

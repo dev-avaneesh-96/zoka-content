@@ -7,9 +7,18 @@
     "summary": "How inner functions retain lexical access to outer scope variables after the outer call returns.",
     "difficulty": "intermediate",
     "estimatedMinutes": 15,
-    "tags": ["closures", "lexical-scope", "functions", "memory"],
+    "tags": [
+      "closures",
+      "lexical-scope",
+      "functions",
+      "memory"
+    ],
     "order": 1,
-    "relatedTopicIds": ["js-scope", "js-hoisting", "js-debouncing-throttling"]
+    "relatedTopicIds": [
+      "js-scope",
+      "js-hoisting",
+      "js-debouncing-throttling"
+    ]
   },
   {
     "id": "js-hoisting",
@@ -19,9 +28,18 @@
     "summary": "Creation-phase binding behavior for var, let, const, function declarations, and the Temporal Dead Zone.",
     "difficulty": "beginner",
     "estimatedMinutes": 10,
-    "tags": ["hoisting", "tdz", "var", "let", "const"],
+    "tags": [
+      "hoisting",
+      "tdz",
+      "var",
+      "let",
+      "const"
+    ],
     "order": 2,
-    "relatedTopicIds": ["js-scope", "js-closures"]
+    "relatedTopicIds": [
+      "js-scope",
+      "js-closures"
+    ]
   },
   {
     "id": "js-event-loop",
@@ -31,9 +49,17 @@
     "summary": "Call stack, Web APIs, microtask queue, macrotask queue, and rendering ticks in JavaScript runtimes.",
     "difficulty": "senior",
     "estimatedMinutes": 20,
-    "tags": ["event-loop", "microtasks", "macrotasks", "concurrency"],
+    "tags": [
+      "event-loop",
+      "microtasks",
+      "macrotasks",
+      "concurrency"
+    ],
     "order": 3,
-    "relatedTopicIds": ["js-promises", "js-async-await"]
+    "relatedTopicIds": [
+      "js-promises",
+      "js-async-await"
+    ]
   },
   {
     "id": "js-promises",
@@ -43,9 +69,17 @@
     "summary": "State machine semantics, chaining, error propagation, and combinators like Promise.all and Promise.allSettled.",
     "difficulty": "intermediate",
     "estimatedMinutes": 18,
-    "tags": ["promises", "async", "error-handling", "combinators"],
+    "tags": [
+      "promises",
+      "async",
+      "error-handling",
+      "combinators"
+    ],
     "order": 4,
-    "relatedTopicIds": ["js-async-await", "js-event-loop"]
+    "relatedTopicIds": [
+      "js-async-await",
+      "js-event-loop"
+    ]
   },
   {
     "id": "js-async-await",
@@ -55,9 +89,16 @@
     "summary": "Syntactic abstraction over Promises, sequential vs parallel awaits, and structured error handling.",
     "difficulty": "intermediate",
     "estimatedMinutes": 15,
-    "tags": ["async-await", "promises", "concurrency"],
+    "tags": [
+      "async-await",
+      "promises",
+      "concurrency"
+    ],
     "order": 5,
-    "relatedTopicIds": ["js-promises", "js-event-loop"]
+    "relatedTopicIds": [
+      "js-promises",
+      "js-event-loop"
+    ]
   },
   {
     "id": "js-this-keyword",
@@ -67,9 +108,18 @@
     "summary": "Call-site binding rules: default, implicit, explicit (call/apply/bind), new, and lexical arrow functions.",
     "difficulty": "intermediate",
     "estimatedMinutes": 14,
-    "tags": ["this", "bind", "call", "apply", "arrow-functions"],
+    "tags": [
+      "this",
+      "bind",
+      "call",
+      "apply",
+      "arrow-functions"
+    ],
     "order": 6,
-    "relatedTopicIds": ["js-prototypes", "js-scope"]
+    "relatedTopicIds": [
+      "js-prototypes",
+      "js-scope"
+    ]
   },
   {
     "id": "js-prototypes",
@@ -79,9 +129,16 @@
     "summary": "Prototype chains, property lookup delegation, Object.create, and how ES6 classes map to prototypes.",
     "difficulty": "senior",
     "estimatedMinutes": 18,
-    "tags": ["prototypes", "inheritance", "classes", "object-model"],
+    "tags": [
+      "prototypes",
+      "inheritance",
+      "classes",
+      "object-model"
+    ],
     "order": 7,
-    "relatedTopicIds": ["js-this-keyword"]
+    "relatedTopicIds": [
+      "js-this-keyword"
+    ]
   },
   {
     "id": "js-scope",
@@ -91,9 +148,17 @@
     "summary": "Global, function, block, and lexical scope chains, plus shadowing and module encapsulation.",
     "difficulty": "beginner",
     "estimatedMinutes": 10,
-    "tags": ["scope", "lexical-scope", "block-scope", "variables"],
+    "tags": [
+      "scope",
+      "lexical-scope",
+      "block-scope",
+      "variables"
+    ],
     "order": 8,
-    "relatedTopicIds": ["js-hoisting", "js-closures"]
+    "relatedTopicIds": [
+      "js-hoisting",
+      "js-closures"
+    ]
   },
   {
     "id": "js-debouncing-throttling",
@@ -103,8 +168,497 @@
     "summary": "Rate-limiting high-frequency events using closures and timers for responsive search, scroll, and resize handlers.",
     "difficulty": "intermediate",
     "estimatedMinutes": 15,
-    "tags": ["debounce", "throttle", "performance", "timers"],
+    "tags": [
+      "debounce",
+      "throttle",
+      "performance",
+      "timers"
+    ],
     "order": 9,
-    "relatedTopicIds": ["js-closures", "js-event-loop"]
+    "relatedTopicIds": [
+      "js-closures",
+      "js-event-loop"
+    ]
+  },
+  {
+    "id": "js-variables",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Variables and Declarations",
+    "summary": "Binding semantics of var, let, and const, reassignment rules, and lexical vs global bindings.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 8,
+    "tags": [
+      "variables",
+      "var",
+      "let",
+      "const"
+    ],
+    "order": 10,
+    "relatedTopicIds": [
+      "js-scope",
+      "js-hoisting"
+    ]
+  },
+  {
+    "id": "js-data-types",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Data Types and Type Coercion",
+    "summary": "Primitives vs objects, typeof quirks, implicit vs explicit coercion, and truthy/falsy rules.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "types",
+      "coercion",
+      "primitives"
+    ],
+    "order": 11,
+    "relatedTopicIds": [
+      "js-equality"
+    ]
+  },
+  {
+    "id": "js-equality",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Equality and Comparison",
+    "summary": "Abstract (==) vs strict (===) equality, Object.is edge cases (NaN, -0/+0), and reference comparison.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "equality",
+      "strict-equality",
+      "Object.is"
+    ],
+    "order": 12,
+    "relatedTopicIds": [
+      "js-data-types"
+    ]
+  },
+  {
+    "id": "js-tdz",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Temporal Dead Zone",
+    "summary": "Why let/const bindings exist before initialization and throw ReferenceError on early access.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 8,
+    "tags": [
+      "tdz",
+      "hoisting",
+      "let",
+      "const"
+    ],
+    "order": 13,
+    "relatedTopicIds": [
+      "js-hoisting",
+      "js-scope"
+    ]
+  },
+  {
+    "id": "js-functions",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Functions and Higher-Order Functions",
+    "summary": "Declarations, expressions, default/rest parameters, first-class functions, and callbacks.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "functions",
+      "hof",
+      "callbacks"
+    ],
+    "order": 14,
+    "relatedTopicIds": [
+      "js-arrow-functions",
+      "js-closures"
+    ]
+  },
+  {
+    "id": "js-arrow-functions",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Arrow Functions",
+    "summary": "Lexical this and arguments, implicit returns, and why arrow functions cannot be constructed with new.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "arrow-functions",
+      "this",
+      "es6"
+    ],
+    "order": 15,
+    "relatedTopicIds": [
+      "js-this-keyword",
+      "js-functions"
+    ]
+  },
+  {
+    "id": "js-objects-arrays",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Objects and Arrays",
+    "summary": "Property descriptors, iteration methods, immutability patterns, Map, and Set.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 14,
+    "tags": [
+      "objects",
+      "arrays",
+      "map",
+      "set"
+    ],
+    "order": 16,
+    "relatedTopicIds": [
+      "js-destructuring",
+      "js-copying"
+    ]
+  },
+  {
+    "id": "js-destructuring",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Destructuring",
+    "summary": "Array and object destructuring, defaults, renaming, rest patterns, and nested extraction.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 8,
+    "tags": [
+      "destructuring",
+      "es6"
+    ],
+    "order": 17,
+    "relatedTopicIds": [
+      "js-spread-rest",
+      "js-objects-arrays"
+    ]
+  },
+  {
+    "id": "js-spread-rest",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Spread and Rest Operators",
+    "summary": "Collecting variadic arguments and shallow-cloning/merging arrays and objects cleanly.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 8,
+    "tags": [
+      "spread",
+      "rest",
+      "es6"
+    ],
+    "order": 18,
+    "relatedTopicIds": [
+      "js-destructuring",
+      "js-copying"
+    ]
+  },
+  {
+    "id": "js-copying",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Shallow and Deep Copying",
+    "summary": "Reference sharing, Object.assign/spread shallow clones, structuredClone, and circular reference pitfalls.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "shallow-copy",
+      "deep-copy",
+      "structuredClone"
+    ],
+    "order": 19,
+    "relatedTopicIds": [
+      "js-objects-arrays",
+      "js-spread-rest"
+    ]
+  },
+  {
+    "id": "js-execution-context",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "title": "Execution Context",
+    "summary": "Global vs function execution contexts, creation vs execution phases, and variable/lexical environments.",
+    "difficulty": "senior",
+    "estimatedMinutes": 15,
+    "tags": [
+      "execution-context",
+      "internals"
+    ],
+    "order": 20,
+    "relatedTopicIds": [
+      "js-call-stack",
+      "js-hoisting"
+    ]
+  },
+  {
+    "id": "js-call-stack",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "title": "Call Stack",
+    "summary": "LIFO frame management, recursion depth, stack overflow errors, and async stack traces.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "tags": [
+      "call-stack",
+      "recursion"
+    ],
+    "order": 21,
+    "relatedTopicIds": [
+      "js-execution-context",
+      "js-event-loop"
+    ]
+  },
+  {
+    "id": "js-microtasks-macrotasks",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "title": "Microtasks and Macrotasks",
+    "summary": "Priority scheduling between Promise jobs, queueMicrotask, timers, and browser rendering frames.",
+    "difficulty": "senior",
+    "estimatedMinutes": 14,
+    "tags": [
+      "microtasks",
+      "macrotasks",
+      "scheduling"
+    ],
+    "order": 22,
+    "relatedTopicIds": [
+      "js-event-loop",
+      "js-promises"
+    ]
+  },
+  {
+    "id": "js-promise-combinators",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "title": "Promise Combinators",
+    "summary": "Behavioral differences between Promise.all, allSettled, race, and any.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "promises",
+      "combinators"
+    ],
+    "order": 23,
+    "relatedTopicIds": [
+      "js-promises",
+      "js-async-await"
+    ]
+  },
+  {
+    "id": "js-error-handling",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "title": "Error Handling",
+    "summary": "try/catch/finally, custom Error subclasses, async rejection handling, and cause chaining.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "errors",
+      "try-catch",
+      "debugging"
+    ],
+    "order": 24,
+    "relatedTopicIds": [
+      "js-async-await",
+      "js-promises"
+    ]
+  },
+  {
+    "id": "js-generators-iterators",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "title": "Generators and Iterators",
+    "summary": "Iterable/iterator protocols, Symbol.iterator, generator yield semantics, and lazy sequences.",
+    "difficulty": "senior",
+    "estimatedMinutes": 15,
+    "tags": [
+      "generators",
+      "iterators",
+      "symbols"
+    ],
+    "order": 25,
+    "relatedTopicIds": [
+      "js-async-await"
+    ]
+  },
+  {
+    "id": "js-modules",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "ES Modules and CommonJS",
+    "summary": "Static ES module graphs, live bindings, tree shaking, dynamic import(), and CJS vs ESM differences.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "modules",
+      "esm",
+      "commonjs"
+    ],
+    "order": 26,
+    "relatedTopicIds": [
+      "js-scope"
+    ]
+  },
+  {
+    "id": "js-memory-management",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "title": "Memory Management and Garbage Collection",
+    "summary": "Reachability, mark-and-sweep GC, WeakMap/WeakSet, detached DOM nodes, and common leak sources.",
+    "difficulty": "senior",
+    "estimatedMinutes": 16,
+    "tags": [
+      "memory",
+      "gc",
+      "weakmap",
+      "leaks"
+    ],
+    "order": 27,
+    "relatedTopicIds": [
+      "js-closures"
+    ]
+  },
+  {
+    "id": "js-currying",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "title": "Currying and Partial Application",
+    "summary": "Transforming multi-argument functions into unary chains for reusable composition.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "tags": [
+      "currying",
+      "functional"
+    ],
+    "order": 28,
+    "relatedTopicIds": [
+      "js-closures",
+      "js-functions"
+    ]
+  },
+  {
+    "id": "js-memoization",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "title": "Memoization",
+    "summary": "Caching pure function results using closures and Maps, cache keys, and eviction trade-offs.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "memoization",
+      "caching",
+      "performance"
+    ],
+    "order": 29,
+    "relatedTopicIds": [
+      "js-closures"
+    ]
+  },
+  {
+    "id": "js-event-delegation",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "title": "Event Delegation",
+    "summary": "Bubbling vs capturing phases, handling dynamic child elements via a single ancestor listener.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "tags": [
+      "events",
+      "delegation",
+      "dom"
+    ],
+    "order": 30,
+    "relatedTopicIds": [
+      "js-functions"
+    ]
+  },
+  {
+    "id": "js-array-problems",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "title": "Array Transformation Problems",
+    "summary": "Chunking, grouping, flattening, deduplication, and polyfilling map/filter/reduce.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 18,
+    "tags": [
+      "arrays",
+      "coding",
+      "algorithms"
+    ],
+    "order": 31,
+    "relatedTopicIds": [
+      "js-objects-arrays"
+    ]
+  },
+  {
+    "id": "js-object-problems",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "title": "Object Manipulation Problems",
+    "summary": "Deep equality, deep merge, dot-path getters, flattening nested objects, and frequency maps.",
+    "difficulty": "senior",
+    "estimatedMinutes": 18,
+    "tags": [
+      "objects",
+      "coding",
+      "recursion"
+    ],
+    "order": 32,
+    "relatedTopicIds": [
+      "js-copying"
+    ]
+  },
+  {
+    "id": "js-string-problems",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "title": "String Manipulation Problems",
+    "summary": "Anagrams, palindromes, character frequencies, longest unique substring, and URL slugging.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 14,
+    "tags": [
+      "strings",
+      "coding"
+    ],
+    "order": 33,
+    "relatedTopicIds": [
+      "js-array-problems"
+    ]
+  },
+  {
+    "id": "js-sorting-searching",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "title": "Sorting and Searching",
+    "summary": "Comparator pitfalls in Array.prototype.sort, binary search, and time/space complexity.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 16,
+    "tags": [
+      "sorting",
+      "binary-search",
+      "complexity"
+    ],
+    "order": 34,
+    "relatedTopicIds": [
+      "js-array-problems"
+    ]
+  },
+  {
+    "id": "js-async-coding",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "title": "Async Coding Problems",
+    "summary": "Implementing Promise.all, retry with backoff, timeout wrapper, and bounded concurrency pools.",
+    "difficulty": "expert",
+    "estimatedMinutes": 20,
+    "tags": [
+      "async",
+      "promises",
+      "coding"
+    ],
+    "order": 35,
+    "relatedTopicIds": [
+      "js-promises",
+      "js-promise-combinators"
+    ]
   }
 ]

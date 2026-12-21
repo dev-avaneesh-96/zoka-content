@@ -7,9 +7,16 @@
     "summary": "Reusable, composable UI functions that map props and state to React elements.",
     "difficulty": "beginner",
     "estimatedMinutes": 10,
-    "tags": ["components", "jsx", "composition"],
+    "tags": [
+      "components",
+      "jsx",
+      "composition"
+    ],
     "order": 1,
-    "relatedTopicIds": ["react-props-state", "react-rendering"]
+    "relatedTopicIds": [
+      "react-props-state",
+      "react-rendering"
+    ]
   },
   {
     "id": "react-props-state",
@@ -19,9 +26,16 @@
     "summary": "Read-only external inputs vs mutable component-owned state that triggers re-renders.",
     "difficulty": "beginner",
     "estimatedMinutes": 12,
-    "tags": ["props", "state", "data-flow"],
+    "tags": [
+      "props",
+      "state",
+      "data-flow"
+    ],
     "order": 2,
-    "relatedTopicIds": ["react-components", "react-rendering"]
+    "relatedTopicIds": [
+      "react-components",
+      "react-rendering"
+    ]
   },
   {
     "id": "react-virtual-dom",
@@ -31,9 +45,16 @@
     "summary": "Lightweight JS element trees describing desired UI before committing minimal host mutations.",
     "difficulty": "intermediate",
     "estimatedMinutes": 12,
-    "tags": ["virtual-dom", "elements", "internals"],
+    "tags": [
+      "virtual-dom",
+      "elements",
+      "internals"
+    ],
     "order": 3,
-    "relatedTopicIds": ["react-reconciliation", "react-rendering"]
+    "relatedTopicIds": [
+      "react-reconciliation",
+      "react-rendering"
+    ]
   },
   {
     "id": "react-reconciliation",
@@ -43,9 +64,17 @@
     "summary": "How React Fiber diffs previous and next element trees, handles keys, and schedules work.",
     "difficulty": "senior",
     "estimatedMinutes": 18,
-    "tags": ["reconciliation", "fiber", "keys", "diffing"],
+    "tags": [
+      "reconciliation",
+      "fiber",
+      "keys",
+      "diffing"
+    ],
     "order": 4,
-    "relatedTopicIds": ["react-virtual-dom", "react-performance"]
+    "relatedTopicIds": [
+      "react-virtual-dom",
+      "react-performance"
+    ]
   },
   {
     "id": "react-hooks",
@@ -55,9 +84,16 @@
     "summary": "Rules of Hooks, hook call-order storage on fibers, and reusable custom hook composition.",
     "difficulty": "intermediate",
     "estimatedMinutes": 15,
-    "tags": ["hooks", "rules-of-hooks", "custom-hooks"],
+    "tags": [
+      "hooks",
+      "rules-of-hooks",
+      "custom-hooks"
+    ],
     "order": 5,
-    "relatedTopicIds": ["react-use-effect", "react-use-memo-callback"]
+    "relatedTopicIds": [
+      "react-use-effect",
+      "react-use-memo-callback"
+    ]
   },
   {
     "id": "react-use-effect",
@@ -67,9 +103,17 @@
     "summary": "Synchronizing components with external systems, dependency arrays, and cleanup lifecycles.",
     "difficulty": "intermediate",
     "estimatedMinutes": 16,
-    "tags": ["useEffect", "side-effects", "cleanup", "dependencies"],
+    "tags": [
+      "useEffect",
+      "side-effects",
+      "cleanup",
+      "dependencies"
+    ],
     "order": 6,
-    "relatedTopicIds": ["react-hooks", "react-rendering"]
+    "relatedTopicIds": [
+      "react-hooks",
+      "react-rendering"
+    ]
   },
   {
     "id": "react-use-memo-callback",
@@ -79,9 +123,17 @@
     "summary": "Referential stability, memoized computations, and avoiding premature optimization traps.",
     "difficulty": "senior",
     "estimatedMinutes": 14,
-    "tags": ["useMemo", "useCallback", "memoization", "referential-equality"],
+    "tags": [
+      "useMemo",
+      "useCallback",
+      "memoization",
+      "referential-equality"
+    ],
     "order": 7,
-    "relatedTopicIds": ["react-performance", "react-rendering"]
+    "relatedTopicIds": [
+      "react-performance",
+      "react-rendering"
+    ]
   },
   {
     "id": "react-rendering",
@@ -91,9 +143,17 @@
     "summary": "Render phase vs commit phase, batching state updates, and why parents trigger child renders.",
     "difficulty": "intermediate",
     "estimatedMinutes": 15,
-    "tags": ["rendering", "commit-phase", "batching", "re-render"],
+    "tags": [
+      "rendering",
+      "commit-phase",
+      "batching",
+      "re-render"
+    ],
     "order": 8,
-    "relatedTopicIds": ["react-reconciliation", "react-performance"]
+    "relatedTopicIds": [
+      "react-reconciliation",
+      "react-performance"
+    ]
   },
   {
     "id": "react-performance",
@@ -103,8 +163,380 @@
     "summary": "State colocation, component memoization, transitions, virtualization, and profiling.",
     "difficulty": "senior",
     "estimatedMinutes": 20,
-    "tags": ["performance", "profiling", "transitions", "memo"],
+    "tags": [
+      "performance",
+      "profiling",
+      "transitions",
+      "memo"
+    ],
     "order": 9,
-    "relatedTopicIds": ["react-use-memo-callback", "react-reconciliation"]
+    "relatedTopicIds": [
+      "react-use-memo-callback",
+      "react-reconciliation"
+    ]
+  },
+  {
+    "id": "react-jsx",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "JSX",
+    "summary": "How JSX compiles to createElement/jsx runtime calls, expressions, fragments, and escaping.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "jsx",
+      "fundamentals"
+    ],
+    "order": 10,
+    "relatedTopicIds": [
+      "react-components"
+    ]
+  },
+  {
+    "id": "react-composition",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Component Composition",
+    "summary": "Composing UIs with children, render props, and compound components instead of inheritance.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "composition",
+      "children"
+    ],
+    "order": 11,
+    "relatedTopicIds": [
+      "react-components"
+    ]
+  },
+  {
+    "id": "react-conditional-rendering",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Conditional Rendering",
+    "summary": "Ternaries, logical && pitfalls (rendering 0), early returns, and switch helpers.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 8,
+    "tags": [
+      "conditional",
+      "jsx"
+    ],
+    "order": 12,
+    "relatedTopicIds": [
+      "react-jsx"
+    ]
+  },
+  {
+    "id": "react-lists-keys",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Lists and Keys",
+    "summary": "Rendering arrays with map(), key uniqueness, state preservation, and index-key pitfalls.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "lists",
+      "keys"
+    ],
+    "order": 13,
+    "relatedTopicIds": [
+      "react-reconciliation"
+    ]
+  },
+  {
+    "id": "react-events",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Event Handling",
+    "summary": "SyntheticEvent wrappers, handler naming, passing parameters, and stopping propagation.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "events",
+      "synthetic-events"
+    ],
+    "order": 14,
+    "relatedTopicIds": [
+      "react-props-state"
+    ]
+  },
+  {
+    "id": "react-forms",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "title": "Forms and Controlled Components",
+    "summary": "Controlled vs uncontrolled inputs, validation, FormData, and React 19 form actions.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "forms",
+      "controlled",
+      "uncontrolled"
+    ],
+    "order": 15,
+    "relatedTopicIds": [
+      "react-use-state"
+    ]
+  },
+  {
+    "id": "react-lifting-state",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Lifting State Up",
+    "summary": "Sharing synchronized state via the nearest common ancestor and unidirectional data flow.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "state",
+      "data-flow"
+    ],
+    "order": 16,
+    "relatedTopicIds": [
+      "react-props-state"
+    ]
+  },
+  {
+    "id": "react-use-state",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "useState",
+    "summary": "Snapshots, functional updaters, lazy initialization, and immutable object/array updates.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "useState",
+      "hooks"
+    ],
+    "order": 17,
+    "relatedTopicIds": [
+      "react-hooks",
+      "react-props-state"
+    ]
+  },
+  {
+    "id": "react-use-context",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "useContext and Context API",
+    "summary": "Avoiding prop drilling, splitting context providers, and re-render propagation trade-offs.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "context",
+      "useContext"
+    ],
+    "order": 18,
+    "relatedTopicIds": [
+      "react-state-management"
+    ]
+  },
+  {
+    "id": "react-use-ref",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "useRef",
+    "summary": "Mutable refs across renders without re-rendering, DOM refs, and storing interval IDs.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "tags": [
+      "useRef",
+      "hooks",
+      "dom"
+    ],
+    "order": 19,
+    "relatedTopicIds": [
+      "react-use-effect"
+    ]
+  },
+  {
+    "id": "react-use-reducer",
+    "technologyId": "react",
+    "categoryId": "programming-logic",
+    "title": "useReducer",
+    "summary": "Action-driven state machines, predictable transitions, and combining with Context.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "useReducer",
+      "state"
+    ],
+    "order": 20,
+    "relatedTopicIds": [
+      "react-use-state"
+    ]
+  },
+  {
+    "id": "react-custom-hooks",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Custom Hooks",
+    "summary": "Extracting reusable stateful logic, naming rules, and testing custom hooks.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "custom-hooks",
+      "reuse"
+    ],
+    "order": 21,
+    "relatedTopicIds": [
+      "react-hooks"
+    ]
+  },
+  {
+    "id": "react-lifecycle",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Component Lifecycle Concepts",
+    "summary": "Mapping mount, update, and unmount phases from legacy classes to modern function hooks.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "lifecycle",
+      "classes",
+      "hooks"
+    ],
+    "order": 22,
+    "relatedTopicIds": [
+      "react-use-effect"
+    ]
+  },
+  {
+    "id": "react-memo",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "title": "React.memo",
+    "summary": "Shallow prop comparison, when memoization helps, and custom equality comparators.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "tags": [
+      "memo",
+      "performance"
+    ],
+    "order": 23,
+    "relatedTopicIds": [
+      "react-use-memo-callback"
+    ]
+  },
+  {
+    "id": "react-batching",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "title": "State Update Batching",
+    "summary": "Automatic batching in React 18/19 across events, timeouts, promises, and native listeners.",
+    "difficulty": "senior",
+    "estimatedMinutes": 12,
+    "tags": [
+      "batching",
+      "rendering"
+    ],
+    "order": 24,
+    "relatedTopicIds": [
+      "react-use-state"
+    ]
+  },
+  {
+    "id": "react-code-splitting",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "title": "Lazy Loading and Code Splitting",
+    "summary": "React.lazy, dynamic import(), Suspense fallbacks, and route-level chunking.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "lazy",
+      "code-splitting",
+      "suspense"
+    ],
+    "order": 25,
+    "relatedTopicIds": [
+      "react-suspense"
+    ]
+  },
+  {
+    "id": "react-error-boundaries",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "title": "Error Boundaries",
+    "summary": "Catching render/lifecycle errors in subtrees, fallback UIs, and why classes remain needed.",
+    "difficulty": "senior",
+    "estimatedMinutes": 12,
+    "tags": [
+      "error-boundaries",
+      "debugging"
+    ],
+    "order": 26,
+    "relatedTopicIds": [
+      "react-lifecycle"
+    ]
+  },
+  {
+    "id": "react-portals",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "title": "Portals",
+    "summary": "Rendering modals, tooltips, and popovers outside parent DOM overflow/z-index while preserving React context.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "tags": [
+      "portals",
+      "modals"
+    ],
+    "order": 27,
+    "relatedTopicIds": [
+      "react-events"
+    ]
+  },
+  {
+    "id": "react-suspense",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "title": "Suspense Concepts",
+    "summary": "Declarative loading boundaries, streaming SSR, and avoiding nested spinner waterfalls.",
+    "difficulty": "senior",
+    "estimatedMinutes": 14,
+    "tags": [
+      "suspense",
+      "concurrent"
+    ],
+    "order": 28,
+    "relatedTopicIds": [
+      "react-code-splitting"
+    ]
+  },
+  {
+    "id": "react-data-fetching",
+    "technologyId": "react",
+    "categoryId": "real-world-scenarios",
+    "title": "Data Fetching Patterns",
+    "summary": "Race conditions, cancellation, stale-while-revalidate caching, and error/loading states.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 16,
+    "tags": [
+      "fetching",
+      "async",
+      "useEffect"
+    ],
+    "order": 29,
+    "relatedTopicIds": [
+      "react-use-effect"
+    ]
+  },
+  {
+    "id": "react-state-management",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "State Management Patterns",
+    "summary": "Local vs lifted vs Context vs external stores (Zustand/Redux) vs server-state caches.",
+    "difficulty": "senior",
+    "estimatedMinutes": 16,
+    "tags": [
+      "state-management",
+      "architecture"
+    ],
+    "order": 30,
+    "relatedTopicIds": [
+      "react-use-context",
+      "react-use-reducer"
+    ]
   }
 ]

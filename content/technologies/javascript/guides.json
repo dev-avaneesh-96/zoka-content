@@ -16,15 +16,24 @@
         "expectedOutput": "11\n11",
         "lineExplanations": [
           {
-            "lines": [1, 2],
+            "lines": [
+              1,
+              2
+            ],
             "explanation": "Declares `count` inside `createCounter`'s local lexical environment."
           },
           {
-            "lines": [4, 10],
+            "lines": [
+              4,
+              10
+            ],
             "explanation": "Returned methods close over `count`, keeping it alive and inaccessible from outside."
           },
           {
-            "lines": [13, 15],
+            "lines": [
+              13,
+              15
+            ],
             "explanation": "Even after `createCounter` returns, `increment()` mutates the retained `count` binding."
           }
         ]
@@ -47,7 +56,10 @@
       "Clean up timers or event listeners that retain closures when a view unmounts."
     ],
     "estimatedMinutes": 10,
-    "relatedTopicIds": ["js-scope", "js-debouncing-throttling"],
+    "relatedTopicIds": [
+      "js-scope",
+      "js-debouncing-throttling"
+    ],
     "order": 1
   },
   {
@@ -83,7 +95,10 @@
       "Never block the main thread with long synchronous loops."
     ],
     "estimatedMinutes": 12,
-    "relatedTopicIds": ["js-promises", "js-async-await"],
+    "relatedTopicIds": [
+      "js-promises",
+      "js-async-await"
+    ],
     "order": 2
   },
   {
@@ -106,7 +121,193 @@
       "Preserve `this` and arguments when wrapping methods."
     ],
     "estimatedMinutes": 8,
-    "relatedTopicIds": ["js-closures"],
+    "relatedTopicIds": [
+      "js-closures"
+    ],
     "order": 3
+  },
+  {
+    "id": "lc-js-execution-model",
+    "topicId": "js-execution-context",
+    "technologyId": "javascript",
+    "title": "JavaScript Execution Model Guide",
+    "shortExplanation": "Every script executes inside an Execution Context managed on a single Call Stack, progressing through a creation phase (hoisting/scope setup) and an execution phase.",
+    "detailedExplanation": "When JavaScript starts, it creates the Global Execution Context. Each function call pushes a new Function Execution Context onto the Call Stack. During the **creation phase**, the engine allocates Lexical and Variable Environments: function declarations are initialized with their bodies, `var` is initialized to `undefined`, and `let`/`const` remain uninitialized in the Temporal Dead Zone. During the **execution phase**, code runs line by line, assigning values and pushing nested calls onto the stack.",
+    "codeExamples": [
+      {
+        "id": "js-guide-exec-1",
+        "title": "Tracing stack frames",
+        "language": "javascript",
+        "code": "function multiply(a, b) {\n  return a * b;\n}\nfunction square(n) {\n  return multiply(n, n);\n}\nconsole.log(square(4));",
+        "expectedOutput": "16",
+        "lineExplanations": [
+          {
+            "lines": [
+              1,
+              3
+            ],
+            "explanation": "Creates `multiply` binding in the global lexical environment during creation phase."
+          },
+          {
+            "lines": [
+              4,
+              7
+            ],
+            "explanation": "`square(4)` pushes a frame, calls `multiply(4, 4)`, pops `multiply`, pops `square`, then logs `16`."
+          }
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Confusing call stack order (dynamic) with lexical scope order (static, based on declaration site)."
+    ],
+    "bestPractices": [
+      "Guard recursive functions with explicit base cases to avoid `RangeError: Maximum call stack size exceeded`."
+    ],
+    "estimatedMinutes": 14,
+    "relatedTopicIds": [
+      "js-call-stack",
+      "js-hoisting",
+      "js-tdz"
+    ],
+    "order": 4
+  },
+  {
+    "id": "lc-js-async-guide",
+    "topicId": "js-promises",
+    "technologyId": "javascript",
+    "title": "Asynchronous JavaScript Complete Guide",
+    "shortExplanation": "Promises and `async`/`await` model eventual values cleanly, while combinators and `AbortController` let you coordinate concurrent work safely.",
+    "detailedExplanation": "A Promise settles exactly once—from `pending` to either `fulfilled` or `rejected`. Chaining `.then()` creates a new Promise, propagating rejections forward until a `.catch()` handles them. `async`/`await` is built directly on Promises: awaiting pauses only the async function body, never the underlying thread. Choose `Promise.all` for all-or-nothing parallel work, `allSettled` when partial results matter, `race` for timeouts, and `any` for first success.",
+    "codeExamples": [
+      {
+        "id": "js-guide-async-1",
+        "title": "Timeout wrapper with Promise.race",
+        "language": "javascript",
+        "code": "function withTimeout(promise, ms) {\n  let id;\n  const timeout = new Promise((_, reject) => {\n    id = setTimeout(() => reject(new Error(`Timed out after ${ms}ms`)), ms);\n  });\n  return Promise.race([promise, timeout]).finally(() => clearTimeout(id));\n}"
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting to clear timeout timers after the main promise settles.",
+      "Writing sequential `await` calls for independent network requests."
+    ],
+    "bestPractices": [
+      "Always attach rejection handlers and propagate `AbortSignal` for cancellable fetches."
+    ],
+    "estimatedMinutes": 16,
+    "relatedTopicIds": [
+      "js-async-await",
+      "js-promise-combinators",
+      "js-event-loop"
+    ],
+    "order": 5
+  },
+  {
+    "id": "lc-js-scope-guide",
+    "topicId": "js-scope",
+    "technologyId": "javascript",
+    "title": "Scope, Hoisting, and Temporal Dead Zone Guide",
+    "shortExplanation": "Scope determines where bindings are visible; hoisting and the Temporal Dead Zone determine when bindings can safely be read.",
+    "detailedExplanation": "JavaScript has global, module, function, and block scopes. Inner scopes can read outer bindings and shadow outer names with the same identifier. `var` ignores block boundaries (`if`, `for`), whereas `let` and `const` strictly obey `{}` blocks. ES modules execute in strict mode and encapsulate top-level variables by default.",
+    "commonMistakes": [
+      "Expecting `const` to deeply freeze objects or arrays.",
+      "Accessing `let` variables before their declaration line inside a block that shadows an outer binding."
+    ],
+    "bestPractices": [
+      "Default to `const`, keep variable scopes narrow, and prefer ES modules over globals."
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "js-hoisting",
+      "js-tdz",
+      "js-closures"
+    ],
+    "order": 6
+  },
+  {
+    "id": "lc-js-coding-patterns",
+    "topicId": "js-array-problems",
+    "technologyId": "javascript",
+    "title": "JavaScript Coding Interview Patterns",
+    "shortExplanation": "Most practical JS interview problems reduce to five patterns: hash maps, two pointers, recursion, sliding windows, and closure-based state.",
+    "detailedExplanation": "Before coding, clarify input types, edge cases (empty array, null, negative numbers, duplicates), and mutation expectations. Use `Map`/`Set` for O(1) lookups instead of nested `includes()` loops (O(n²)). Always state time and space complexity after writing your solution.",
+    "codeExamples": [
+      {
+        "id": "js-guide-patterns-1",
+        "title": "Frequency counter with Map (O(n))",
+        "language": "javascript",
+        "code": "function countFrequency(items) {\n  const counts = new Map();\n  for (const item of items) {\n    counts.set(item, (counts.get(item) ?? 0) + 1);\n  }\n  return counts;\n}"
+      }
+    ],
+    "bestPractices": [
+      "Write non-mutating solutions unless in-place mutation is explicitly requested."
+    ],
+    "estimatedMinutes": 18,
+    "relatedTopicIds": [
+      "js-object-problems",
+      "js-string-problems",
+      "js-sorting-searching"
+    ],
+    "order": 7
+  },
+  {
+    "id": "lc-js-es6-reference",
+    "topicId": "js-destructuring",
+    "technologyId": "javascript",
+    "title": "ES6+ Practical Reference Guide",
+    "shortExplanation": "Modern JavaScript provides concise, safer syntax for extracting values, merging data, handling nullish defaults, and organizing modules.",
+    "detailedExplanation": "Prefer **nullish coalescing (`??`)** over `||` when `0`, `false`, or `\"\"` are valid values. Use **optional chaining (`?.`)** to guard deep property reads cleanly. Use **destructuring** with defaults in function parameters for readable option objects, and **spread (`...`)** for shallow immutable updates.",
+    "codeExamples": [
+      {
+        "id": "js-guide-es6-1",
+        "title": "Nullish coalescing vs logical OR",
+        "language": "javascript",
+        "code": "const count = 0;\nconsole.log(count || 10);\nconsole.log(count ?? 10);",
+        "expectedOutput": "10\n0"
+      }
+    ],
+    "estimatedMinutes": 10,
+    "relatedTopicIds": [
+      "js-spread-rest",
+      "js-modules",
+      "js-copying"
+    ],
+    "order": 8
+  },
+  {
+    "id": "lc-js-memory-guide",
+    "topicId": "js-memory-management",
+    "technologyId": "javascript",
+    "title": "Memory Management and Leak Prevention",
+    "shortExplanation": "Garbage collection reclaims objects that are no longer reachable from GC roots—leaks happen when code keeps unintended references alive.",
+    "detailedExplanation": "Modern engines use generational mark-and-sweep garbage collection. Short-lived objects are collected quickly in the young generation. Common leak sources include forgotten `setInterval` timers, unremoved event listeners, unbounded caches, accidental globals, and closures capturing large buffers.",
+    "bestPractices": [
+      "Use `WeakMap` for metadata keyed by object instances.",
+      "Clean up listeners and timers in teardown hooks."
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "js-closures",
+      "js-memoization"
+    ],
+    "order": 9
+  },
+  {
+    "id": "lc-js-prototypes-guide",
+    "topicId": "js-prototypes",
+    "technologyId": "javascript",
+    "title": "Prototypes, Inheritance, and `this`",
+    "shortExplanation": "JavaScript delegates shared behavior via prototype links rather than copying methods onto every object instance.",
+    "detailedExplanation": "When a method is invoked as `obj.method()`, `this` binds to `obj` (implicit binding). Extracting the method (`const fn = obj.method; fn()`) loses implicit binding. Arrow functions never bind their own `this`—they inherit it lexically from their enclosing scope. ES6 `class` syntax compiles to the same prototype chain semantics.",
+    "commonMistakes": [
+      "Using arrow functions for object methods that expect `this` to point to the object.",
+      "Mutating built-in prototypes like `Array.prototype` in production code."
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": [
+      "js-this-keyword",
+      "js-arrow-functions"
+    ],
+    "order": 10
   }
 ]

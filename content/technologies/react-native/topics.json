@@ -7,9 +7,18 @@
     "summary": "Overview of how JavaScript/React drives native iOS and Android views under both Classic and New Architecture.",
     "difficulty": "intermediate",
     "estimatedMinutes": 16,
-    "tags": ["architecture", "new-architecture", "native-views"],
+    "tags": [
+      "architecture",
+      "new-architecture",
+      "native-views"
+    ],
     "order": 1,
-    "relatedTopicIds": ["rn-threads", "rn-bridge-jsi", "rn-fabric", "rn-turbo-modules"]
+    "relatedTopicIds": [
+      "rn-threads",
+      "rn-bridge-jsi",
+      "rn-fabric",
+      "rn-turbo-modules"
+    ]
   },
   {
     "id": "rn-threads",
@@ -19,9 +28,17 @@
     "summary": "Responsibilities of the JS thread, UI/main thread, layout (Yoga) thread, and background native threads.",
     "difficulty": "intermediate",
     "estimatedMinutes": 14,
-    "tags": ["threads", "js-thread", "ui-thread", "yoga"],
+    "tags": [
+      "threads",
+      "js-thread",
+      "ui-thread",
+      "yoga"
+    ],
     "order": 2,
-    "relatedTopicIds": ["rn-architecture", "rn-performance"]
+    "relatedTopicIds": [
+      "rn-architecture",
+      "rn-performance"
+    ]
   },
   {
     "id": "rn-bridge-jsi",
@@ -31,9 +48,18 @@
     "summary": "Asynchronous JSON-serialized Bridge vs direct synchronous C++ JavaScript Interface (JSI) host bindings.",
     "difficulty": "senior",
     "estimatedMinutes": 18,
-    "tags": ["bridge", "jsi", "hermes", "serialization"],
+    "tags": [
+      "bridge",
+      "jsi",
+      "hermes",
+      "serialization"
+    ],
     "order": 3,
-    "relatedTopicIds": ["rn-architecture", "rn-turbo-modules", "rn-fabric"]
+    "relatedTopicIds": [
+      "rn-architecture",
+      "rn-turbo-modules",
+      "rn-fabric"
+    ]
   },
   {
     "id": "rn-fabric",
@@ -43,9 +69,17 @@
     "summary": "New synchronous C++ shadow tree renderer enabling concurrent React features and lower layout overhead.",
     "difficulty": "expert",
     "estimatedMinutes": 18,
-    "tags": ["fabric", "renderer", "shadow-tree", "new-architecture"],
+    "tags": [
+      "fabric",
+      "renderer",
+      "shadow-tree",
+      "new-architecture"
+    ],
     "order": 4,
-    "relatedTopicIds": ["rn-architecture", "rn-bridge-jsi"]
+    "relatedTopicIds": [
+      "rn-architecture",
+      "rn-bridge-jsi"
+    ]
   },
   {
     "id": "rn-turbo-modules",
@@ -55,9 +89,17 @@
     "summary": "Lazy-loaded native modules powered by JSI and Codegen type-safe contracts.",
     "difficulty": "senior",
     "estimatedMinutes": 15,
-    "tags": ["turbo-modules", "codegen", "jsi", "native-modules"],
+    "tags": [
+      "turbo-modules",
+      "codegen",
+      "jsi",
+      "native-modules"
+    ],
     "order": 5,
-    "relatedTopicIds": ["rn-native-modules", "rn-bridge-jsi"]
+    "relatedTopicIds": [
+      "rn-native-modules",
+      "rn-bridge-jsi"
+    ]
   },
   {
     "id": "rn-flexbox",
@@ -67,9 +109,16 @@
     "summary": "Yoga-powered layout engine defaults (`flexDirection: 'column'`), alignment, sizing, and responsive layouts.",
     "difficulty": "beginner",
     "estimatedMinutes": 12,
-    "tags": ["flexbox", "yoga", "layout", "ui"],
+    "tags": [
+      "flexbox",
+      "yoga",
+      "layout",
+      "ui"
+    ],
     "order": 6,
-    "relatedTopicIds": ["rn-performance"]
+    "relatedTopicIds": [
+      "rn-performance"
+    ]
   },
   {
     "id": "rn-flatlist-scrollview",
@@ -79,9 +128,16 @@
     "summary": "Eager rendering in ScrollView vs windowed virtualization and memory recycling in FlatList.",
     "difficulty": "beginner",
     "estimatedMinutes": 12,
-    "tags": ["flatlist", "scrollview", "virtualization", "lists"],
+    "tags": [
+      "flatlist",
+      "scrollview",
+      "virtualization",
+      "lists"
+    ],
     "order": 7,
-    "relatedTopicIds": ["rn-performance"]
+    "relatedTopicIds": [
+      "rn-performance"
+    ]
   },
   {
     "id": "rn-navigation",
@@ -91,9 +147,16 @@
     "summary": "Stack, tab, and modal navigation patterns, deep linking, native screens, and state preservation.",
     "difficulty": "intermediate",
     "estimatedMinutes": 15,
-    "tags": ["navigation", "expo-router", "deep-linking", "screens"],
+    "tags": [
+      "navigation",
+      "expo-router",
+      "deep-linking",
+      "screens"
+    ],
     "order": 8,
-    "relatedTopicIds": ["rn-architecture"]
+    "relatedTopicIds": [
+      "rn-architecture"
+    ]
   },
   {
     "id": "rn-native-modules",
@@ -103,9 +166,17 @@
     "summary": "When and how to drop into Swift/Kotlin/C++ for hardware APIs, SDKs, or compute-heavy paths.",
     "difficulty": "senior",
     "estimatedMinutes": 16,
-    "tags": ["native-modules", "swift", "kotlin", "interop"],
+    "tags": [
+      "native-modules",
+      "swift",
+      "kotlin",
+      "interop"
+    ],
     "order": 9,
-    "relatedTopicIds": ["rn-turbo-modules", "rn-bridge-jsi"]
+    "relatedTopicIds": [
+      "rn-turbo-modules",
+      "rn-bridge-jsi"
+    ]
   },
   {
     "id": "rn-performance",
@@ -115,8 +186,368 @@
     "summary": "Keeping JS and UI threads at 60/120fps, avoiding bridge/serialization spikes, optimizing lists, images, and animations.",
     "difficulty": "senior",
     "estimatedMinutes": 20,
-    "tags": ["performance", "fps", "reanimated", "profiling"],
+    "tags": [
+      "performance",
+      "fps",
+      "reanimated",
+      "profiling"
+    ],
     "order": 10,
-    "relatedTopicIds": ["rn-threads", "rn-flatlist-scrollview"]
+    "relatedTopicIds": [
+      "rn-threads",
+      "rn-flatlist-scrollview"
+    ]
+  },
+  {
+    "id": "rn-core-components",
+    "technologyId": "react-native",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Core Components",
+    "summary": "Mapping View, Text, Image, ScrollView, and TextInput to real native iOS and Android widgets.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "components",
+      "native-views"
+    ],
+    "order": 11,
+    "relatedTopicIds": [
+      "rn-architecture"
+    ]
+  },
+  {
+    "id": "rn-view-text",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "View and Text",
+    "summary": "Layout containers vs text nodes, nesting rules, truncation, selectable text, and font scaling.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "view",
+      "text",
+      "ui"
+    ],
+    "order": 12,
+    "relatedTopicIds": [
+      "rn-core-components"
+    ]
+  },
+  {
+    "id": "rn-images",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "Image and ImageBackground",
+    "summary": "Static vs remote images, resizeMode, caching, dimensions, and expo-image benefits.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "image",
+      "media",
+      "performance"
+    ],
+    "order": 13,
+    "relatedTopicIds": [
+      "rn-performance"
+    ]
+  },
+  {
+    "id": "rn-sectionlist",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "SectionList",
+    "summary": "Rendering grouped virtualized lists with sticky section headers and section keys.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "sectionlist",
+      "lists"
+    ],
+    "order": 14,
+    "relatedTopicIds": [
+      "rn-flatlist-scrollview"
+    ]
+  },
+  {
+    "id": "rn-textinput",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "TextInput and Forms",
+    "summary": "Keyboard types, KeyboardAvoidingView, submit focus chaining, and validation.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 14,
+    "tags": [
+      "textinput",
+      "forms",
+      "keyboard"
+    ],
+    "order": 15,
+    "relatedTopicIds": [
+      "rn-forms-validation"
+    ]
+  },
+  {
+    "id": "rn-pressable",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "Pressable and Touchables",
+    "summary": "Modern Pressable API, pressed state styles, hitSlop, Android ripple, and accessibility.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "pressable",
+      "touch"
+    ],
+    "order": 16,
+    "relatedTopicIds": [
+      "rn-core-components"
+    ]
+  },
+  {
+    "id": "rn-stylesheet",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "StyleSheet and Styling",
+    "summary": "StyleSheet.create, style arrays, hairlineWidth, platform shadows/elevation, and theming.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": [
+      "stylesheet",
+      "styling"
+    ],
+    "order": 17,
+    "relatedTopicIds": [
+      "rn-flexbox"
+    ]
+  },
+  {
+    "id": "rn-platform-specific",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Platform-Specific Code",
+    "summary": "Platform.OS, Platform.select, .ios.js/.android.js/.web.js file extensions, and safe areas.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": [
+      "platform",
+      "ios",
+      "android"
+    ],
+    "order": 18,
+    "relatedTopicIds": [
+      "rn-core-components"
+    ]
+  },
+  {
+    "id": "rn-nested-navigation",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Nested Navigation",
+    "summary": "Combining tabs, stacks, and modals cleanly without broken back behavior or duplicate headers.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "navigation",
+      "tabs",
+      "stack"
+    ],
+    "order": 19,
+    "relatedTopicIds": [
+      "rn-navigation"
+    ]
+  },
+  {
+    "id": "rn-deep-linking",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Deep Linking",
+    "summary": "URL schemes, universal links / app links, cold-start handling, and route mapping.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "deep-linking",
+      "urls"
+    ],
+    "order": 20,
+    "relatedTopicIds": [
+      "rn-navigation"
+    ]
+  },
+  {
+    "id": "rn-screen-lifecycle",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "Screen Lifecycle Considerations",
+    "summary": "Focus vs mount lifecycle, preserving tab state, and cleaning up listeners on blur.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "lifecycle",
+      "navigation"
+    ],
+    "order": 21,
+    "relatedTopicIds": [
+      "rn-navigation"
+    ]
+  },
+  {
+    "id": "rn-android-ios-diff",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "title": "Android and iOS Differences",
+    "summary": "Back button, safe areas, shadows vs elevation, keyboard behavior, and permissions.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "android",
+      "ios",
+      "cross-platform"
+    ],
+    "order": 22,
+    "relatedTopicIds": [
+      "rn-platform-specific"
+    ]
+  },
+  {
+    "id": "rn-permissions",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "title": "Permissions",
+    "summary": "Requesting camera, location, and notification permissions gracefully with denied/blocked states.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "permissions",
+      "native"
+    ],
+    "order": 23,
+    "relatedTopicIds": [
+      "rn-native-modules"
+    ]
+  },
+  {
+    "id": "rn-hermes",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "Hermes JavaScript Engine",
+    "summary": "Ahead-of-time bytecode compilation, lower startup time, memory footprint, and GC behavior.",
+    "difficulty": "senior",
+    "estimatedMinutes": 14,
+    "tags": [
+      "hermes",
+      "engine",
+      "performance"
+    ],
+    "order": 24,
+    "relatedTopicIds": [
+      "rn-bridge-jsi",
+      "rn-performance"
+    ]
+  },
+  {
+    "id": "rn-debugging",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "title": "Debugging Tools",
+    "summary": "React Native DevTools, Fast Refresh, native logcat/Xcode logs, and release crash diagnosis.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "debugging",
+      "devtools"
+    ],
+    "order": 25,
+    "relatedTopicIds": [
+      "rn-performance"
+    ]
+  },
+  {
+    "id": "rn-release-builds",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "title": "Release Builds and Distribution",
+    "summary": "ProGuard/R8, JS minification, Hermes bytecode, signing, OTA updates, and profiling release builds.",
+    "difficulty": "senior",
+    "estimatedMinutes": 16,
+    "tags": [
+      "release",
+      "builds",
+      "deployment"
+    ],
+    "order": 26,
+    "relatedTopicIds": [
+      "rn-hermes"
+    ]
+  },
+  {
+    "id": "rn-offline-handling",
+    "technologyId": "react-native",
+    "categoryId": "system-design",
+    "title": "Offline Handling and Caching",
+    "summary": "Detecting connectivity, stale-while-revalidate caching, retry queues, and graceful fallback UI.",
+    "difficulty": "senior",
+    "estimatedMinutes": 16,
+    "tags": [
+      "offline",
+      "caching",
+      "storage"
+    ],
+    "order": 27,
+    "relatedTopicIds": [
+      "rn-storage"
+    ]
+  },
+  {
+    "id": "rn-storage",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Local Storage Patterns",
+    "summary": "AsyncStorage vs SecureStore vs MMKV vs SQLite and choosing the right persistence layer.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": [
+      "storage",
+      "async-storage",
+      "mmkv"
+    ],
+    "order": 28,
+    "relatedTopicIds": [
+      "rn-offline-handling"
+    ]
+  },
+  {
+    "id": "rn-app-lifecycle",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "App Lifecycle and AppState",
+    "summary": "Handling active, background, and inactive transitions for sockets, timers, and data refresh.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "appstate",
+      "lifecycle"
+    ],
+    "order": 29,
+    "relatedTopicIds": [
+      "rn-threads"
+    ]
+  },
+  {
+    "id": "rn-forms-validation",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "title": "Forms and Validation",
+    "summary": "Keyboard dismissal, error display, scroll-to-error, and accessible mobile form design.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": [
+      "forms",
+      "validation",
+      "ux"
+    ],
+    "order": 30,
+    "relatedTopicIds": [
+      "rn-textinput"
+    ]
   }
 ]
