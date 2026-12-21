@@ -1,0 +1,86 @@
+[
+  {
+    "id": "fundamentals-and-concepts",
+    "title": "Fundamentals and Concepts",
+    "description": "Core language semantics, mental models, and foundational framework principles.",
+    "order": 1,
+    "icon": "book-open"
+  },
+  {
+    "id": "ui-and-layout",
+    "title": "UI and Layout",
+    "description": "Visual composition, Flexbox, layout engines, and responsive interface design.",
+    "order": 2,
+    "icon": "layers"
+  },
+  {
+    "id": "programming-logic",
+    "title": "Programming Logic",
+    "description": "Control flow, execution order, asynchronous reasoning, and state transitions.",
+    "order": 3,
+    "icon": "code"
+  },
+  {
+    "id": "coding-problems",
+    "title": "Coding Problems",
+    "description": "Hands-on implementation exercises and utility functions asked in interviews.",
+    "order": 4,
+    "icon": "code"
+  },
+  {
+    "id": "architecture-and-design-patterns",
+    "title": "Architecture and Design Patterns",
+    "description": "Structuring scalable applications, abstractions, and maintainable module boundaries.",
+    "order": 5,
+    "icon": "layers"
+  },
+  {
+    "id": "performance-optimization",
+    "title": "Performance Optimization",
+    "description": "Rendering efficiency, scheduling, batching, memoization, and runtime speed.",
+    "order": 6,
+    "icon": "sparkles"
+  },
+  {
+    "id": "memory-management",
+    "title": "Memory Management",
+    "description": "Retained references, garbage collection, cleanup discipline, and leak prevention.",
+    "order": 7,
+    "icon": "info"
+  },
+  {
+    "id": "debugging-and-troubleshooting",
+    "title": "Debugging and Troubleshooting",
+    "description": "Diagnosing subtle runtime bugs, stale closures, race conditions, and crashes.",
+    "order": 8,
+    "icon": "info"
+  },
+  {
+    "id": "framework-internals",
+    "title": "Framework Internals",
+    "description": "Deep dives into reconcilers, virtual DOM, engines, JSI, Fabric, and TurboModules.",
+    "order": 9,
+    "icon": "settings"
+  },
+  {
+    "id": "system-design",
+    "title": "System Design",
+    "description": "End-to-end client architecture, caching, offline sync, and scale trade-offs.",
+    "order": 10,
+    "icon": "monitor"
+  },
+  {
+    "id": "real-world-scenarios",
+    "title": "Real-world Scenarios",
+    "description": "Production trade-offs, migration strategies, and practical engineering judgment.",
+    "order": 11,
+    "icon": "compass"
+  },
+  {
+    "id": "best-practices",
+    "title": "Best Practices",
+    "description": "Idiomatic patterns, accessibility, maintainability, and defect prevention.",
+    "order": 12,
+    "icon": "check-circle"
+  }
+]

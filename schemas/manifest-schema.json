@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dev-avaneesh-96/zoka-content/main/schemas/manifest-schema.json",
+  "title": "Zoka Content Manifest Schema",
+  "description": "JSON Schema describing the root manifest.json index file.",
+  "type": "object",
+  "required": ["schemaVersion", "contentVersion", "lastUpdated", "categories", "technologies"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "contentVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "lastUpdated": { "type": "string", "format": "date-time" },
+    "categories": { "type": "string", "minLength": 1 },
+    "categoriesChecksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "technologies": { "type": "integer", "minimum": 0 },
+        "categories": { "type": "integer", "minimum": 0 },
+        "topics": { "type": "integer", "minimum": 0 },
+        "guides": { "type": "integer", "minimum": 0 },
+        "questions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "order", "files"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "shortName": { "type": "string" },
+          "order": { "type": "number" },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "topics": { "type": "integer", "minimum": 0 },
+              "guides": { "type": "integer", "minimum": 0 },
+              "questions": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "files": {
+            "type": "object",
+            "required": ["metadata", "topics", "guides", "questions"],
+            "properties": {
+              "metadata": { "type": "string", "minLength": 1 },
+              "topics": { "type": "string", "minLength": 1 },
+              "guides": { "type": "string", "minLength": 1 },
+              "questions": { "type": "string", "minLength": 1 }
+            }
+          },
+          "checksums": {
+            "type": "object",
+            "properties": {
+              "metadata": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "topics": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "guides": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "questions": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

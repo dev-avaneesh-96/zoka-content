@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "lastUpdated": "2026-12-21T18:11:00.723Z",
+  "categories": "content/categories.json",
+  "categoriesChecksum": "e6583511ba5cac251f4f182b919dd8f41e114d8e9722ff02916c1385a24582d7",
+  "stats": {
+    "technologies": 3,
+    "categories": 12,
+    "topics": 28,
+    "guides": 9,
+    "questions": 36
+  },
+  "technologies": [
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "shortName": "JS",
+      "order": 1,
+      "counts": {
+        "topics": 9,
+        "guides": 3,
+        "questions": 12
+      },
+      "files": {
+        "metadata": "content/technologies/javascript/technology.json",
+        "topics": "content/technologies/javascript/topics.json",
+        "guides": "content/technologies/javascript/guides.json",
+        "questions": "content/technologies/javascript/questions.json"
+      },
+      "checksums": {
+        "metadata": "d07cc533894370a3fab5118e27c221c3c48af1001087f8628ef920d10dbf1ca8",
+        "topics": "220b5ed4b57a693aa37dd7af3f2652647f8f6a7ae57bca4f179691748625e8aa",
+        "guides": "960c1b36e416ea0055325799ed8caa831da79703e6d50fbfb6464a3ebec10ea2",
+        "questions": "86858de20bd7619cf256628c4b44cc1083f2fc6b4a82775611cb9685b14be319"
+      }
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "shortName": "React",
+      "order": 2,
+      "counts": {
+        "topics": 9,
+        "guides": 3,
+        "questions": 12
+      },
+      "files": {
+        "metadata": "content/technologies/react/technology.json",
+        "topics": "content/technologies/react/topics.json",
+        "guides": "content/technologies/react/guides.json",
+        "questions": "content/technologies/react/questions.json"
+      },
+      "checksums": {
+        "metadata": "ebb26aa437d751801a1d8e5173d3866c1bfa5a49136a1fe05234ccb757d5d6a8",
+        "topics": "70ffe077ccf15e03101c672889492c4aadf37e7acab10a110017c98c517d03f4",
+        "guides": "4d38b21d3caefc283b412b8beb59d011b53fb67b011e9e42771cfe12b407b450",
+        "questions": "1abefe6c59f425a9a5da0f4ff246e897b257794748c6c9a404b38bf7747404bf"
+      }
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "shortName": "RN",
+      "order": 3,
+      "counts": {
+        "topics": 10,
+        "guides": 3,
+        "questions": 12
+      },
+      "files": {
+        "metadata": "content/technologies/react-native/technology.json",
+        "topics": "content/technologies/react-native/topics.json",
+        "guides": "content/technologies/react-native/guides.json",
+        "questions": "content/technologies/react-native/questions.json"
+      },
+      "checksums": {
+        "metadata": "9f80bf8577d3f23249b05de14cc90a6ac0bf7e246ce0d30cb390d69d68174f12",
+        "topics": "c43b6263fa24329fb2151a760e29644233815990e4d41b0158bfb29d4e163ba2",
+        "guides": "611871ad6bb657770705734be3e35a13e812d7a8475371795b46f8a4ffc5a881",
+        "questions": "9b85884fbd8652d79fffa4e22e3c8004a8900e731cdf657fe056e1b0177af9d8"
+      }
+    }
+  ]
+}
