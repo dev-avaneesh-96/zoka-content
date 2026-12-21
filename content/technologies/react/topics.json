@@ -1,0 +1,110 @@
+[
+  {
+    "id": "react-components",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Components",
+    "summary": "Reusable, composable UI functions that map props and state to React elements.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": ["components", "jsx", "composition"],
+    "order": 1,
+    "relatedTopicIds": ["react-props-state", "react-rendering"]
+  },
+  {
+    "id": "react-props-state",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Props and State",
+    "summary": "Read-only external inputs vs mutable component-owned state that triggers re-renders.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": ["props", "state", "data-flow"],
+    "order": 2,
+    "relatedTopicIds": ["react-components", "react-rendering"]
+  },
+  {
+    "id": "react-virtual-dom",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "title": "Virtual DOM",
+    "summary": "Lightweight JS element trees describing desired UI before committing minimal host mutations.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "tags": ["virtual-dom", "elements", "internals"],
+    "order": 3,
+    "relatedTopicIds": ["react-reconciliation", "react-rendering"]
+  },
+  {
+    "id": "react-reconciliation",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "title": "Reconciliation",
+    "summary": "How React Fiber diffs previous and next element trees, handles keys, and schedules work.",
+    "difficulty": "senior",
+    "estimatedMinutes": 18,
+    "tags": ["reconciliation", "fiber", "keys", "diffing"],
+    "order": 4,
+    "relatedTopicIds": ["react-virtual-dom", "react-performance"]
+  },
+  {
+    "id": "react-hooks",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "React Hooks",
+    "summary": "Rules of Hooks, hook call-order storage on fibers, and reusable custom hook composition.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["hooks", "rules-of-hooks", "custom-hooks"],
+    "order": 5,
+    "relatedTopicIds": ["react-use-effect", "react-use-memo-callback"]
+  },
+  {
+    "id": "react-use-effect",
+    "technologyId": "react",
+    "categoryId": "programming-logic",
+    "title": "useEffect",
+    "summary": "Synchronizing components with external systems, dependency arrays, and cleanup lifecycles.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 16,
+    "tags": ["useEffect", "side-effects", "cleanup", "dependencies"],
+    "order": 6,
+    "relatedTopicIds": ["react-hooks", "react-rendering"]
+  },
+  {
+    "id": "react-use-memo-callback",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "title": "useMemo and useCallback",
+    "summary": "Referential stability, memoized computations, and avoiding premature optimization traps.",
+    "difficulty": "senior",
+    "estimatedMinutes": 14,
+    "tags": ["useMemo", "useCallback", "memoization", "referential-equality"],
+    "order": 7,
+    "relatedTopicIds": ["react-performance", "react-rendering"]
+  },
+  {
+    "id": "react-rendering",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "title": "Component Rendering",
+    "summary": "Render phase vs commit phase, batching state updates, and why parents trigger child renders.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["rendering", "commit-phase", "batching", "re-render"],
+    "order": 8,
+    "relatedTopicIds": ["react-reconciliation", "react-performance"]
+  },
+  {
+    "id": "react-performance",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "title": "Performance Optimization",
+    "summary": "State colocation, component memoization, transitions, virtualization, and profiling.",
+    "difficulty": "senior",
+    "estimatedMinutes": 20,
+    "tags": ["performance", "profiling", "transitions", "memo"],
+    "order": 9,
+    "relatedTopicIds": ["react-use-memo-callback", "react-reconciliation"]
+  }
+]

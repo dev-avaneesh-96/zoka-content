@@ -1,0 +1,74 @@
+[
+  {
+    "id": "lc-react-props-state",
+    "topicId": "react-props-state",
+    "technologyId": "react",
+    "title": "Unidirectional Data Flow with Props and State",
+    "shortExplanation": "Props flow downward from parent to child as read-only inputs, while state is private data owned by a component whose updates schedule a re-render.",
+    "detailedExplanation": "Treating props as immutable keeps UI predictable: given the same props and state, a component produces the same UI description. When state changes via a setter (`setState`), React queues an update, re-executes the component function with the new state snapshot, and reconciles the output against the previous tree.",
+    "commonMistakes": [
+      "Copying props into state without a clear reason, causing stale UI when parent props change.",
+      "Mutating arrays or objects in state directly instead of returning new references."
+    ],
+    "bestPractices": [
+      "Keep state as close as possible to the components that read it.",
+      "Derive computed values during render instead of storing duplicate state."
+    ],
+    "visuals": [
+      {
+        "type": "code-to-ui",
+        "visualizerId": "react-state-update-demo",
+        "title": "Interactive State → Render → UI Demo",
+        "caption": "Trigger state updates and observe which components re-render."
+      }
+    ],
+    "estimatedMinutes": 8,
+    "relatedTopicIds": ["react-components", "react-rendering"],
+    "order": 1
+  },
+  {
+    "id": "lc-react-reconciliation",
+    "topicId": "react-reconciliation",
+    "technologyId": "react",
+    "title": "Reconciliation, Fiber, and Keys",
+    "shortExplanation": "Reconciliation is the algorithm React uses to determine what changed between two UI trees so it updates only the necessary host nodes.",
+    "detailedExplanation": "React uses two key heuristics: (1) elements of different types produce different trees (unmounting the old subtree and mounting the new one), and (2) stable `key` props let React match list items across re-renders instead of blindly comparing by array index. React Fiber represents each unit of work as a linked node so rendering can be prioritized, paused, or abandoned.",
+    "commonMistakes": [
+      "Using array indices as `key` for lists that can be reordered, inserted into, or filtered."
+    ],
+    "bestPractices": [
+      "Use stable, unique domain IDs as keys for dynamic lists.",
+      "Avoid defining component functions inside another component's render body."
+    ],
+    "visuals": [
+      {
+        "type": "animation",
+        "visualizerId": "react-reconciliation-tree",
+        "title": "Fiber Tree Diffing Visualization",
+        "caption": "Compare key-matched moves vs index-based mutations."
+      }
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": ["react-virtual-dom", "react-performance"],
+    "order": 2
+  },
+  {
+    "id": "lc-react-use-effect",
+    "topicId": "react-use-effect",
+    "technologyId": "react",
+    "title": "Thinking in Effects, Not Lifecycles",
+    "shortExplanation": "`useEffect` synchronizes a component with an external system (network, subscriptions, DOM APIs, timers) after React commits the render.",
+    "detailedExplanation": "An effect runs after paint when any dependency changes (compared with `Object.is`). Returning a cleanup function tears down the previous synchronization before the next effect runs and when the component unmounts. If a value can be derived directly from props or state, compute it during render instead of calling `setState` inside an effect.",
+    "codeExamples": [
+      {
+        "id": "react-use-effect-abort",
+        "title": "Safe async fetch with AbortController cleanup",
+        "language": "jsx",
+        "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/topics/${topicId}`, { signal: controller.signal })\n    .then((res) => res.json())\n    .then(setTopic)\n    .catch((err) => {\n      if (err.name !== 'AbortError') setError(err);\n    });\n  return () => controller.abort();\n}, [topicId]);"
+      }
+    ],
+    "estimatedMinutes": 10,
+    "relatedTopicIds": ["react-hooks"],
+    "order": 3
+  }
+]

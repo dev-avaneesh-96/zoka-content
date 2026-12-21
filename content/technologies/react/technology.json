@@ -1,0 +1,11 @@
+{
+  "id": "react",
+  "name": "React",
+  "shortName": "React",
+  "description": "Declarative UI composition, hooks, reconciliation, rendering behavior, and performance optimization patterns.",
+  "icon": "layers",
+  "accentKey": "accent",
+  "order": 2,
+  "isAvailable": true,
+  "tags": ["ui", "frontend", "hooks", "components"]
+}
