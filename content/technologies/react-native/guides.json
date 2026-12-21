@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lc-rn-flexbox",
+    "topicId": "rn-flexbox",
+    "technologyId": "react-native",
+    "title": "Flexbox Defaults in React Native (Yoga)",
+    "shortExplanation": "React Native uses Flexbox via the Yoga C++ engine, with `flexDirection` defaulting to `'column'` instead of CSS web's `'row'`.",
+    "detailedExplanation": "Because mobile screens are tall and narrow, vertical stacking is the natural default. All containers are flex containers by default—you do not need to declare `display: 'flex'`. The `flex` shorthand accepts a single unitless number describing how free space along the main axis is distributed.",
+    "visuals": [
+      {
+        "type": "code-to-ui",
+        "visualizerId": "rn-flexbox-playground",
+        "title": "Interactive Flexbox Code-to-UI Playground",
+        "caption": "Toggle flexDirection, justifyContent, and alignItems to inspect live box positions."
+      }
+    ],
+    "commonMistakes": [
+      "Assuming `flexDirection` defaults to `'row'` like CSS on the web.",
+      "Forgetting `minWidth: 0` or `flexShrink: 1` when long text overflows inside a horizontal row."
+    ],
+    "estimatedMinutes": 8,
+    "order": 1
+  },
+  {
+    "id": "lc-rn-bridge-jsi",
+    "topicId": "rn-bridge-jsi",
+    "technologyId": "react-native",
+    "title": "From the Async Bridge to JSI",
+    "shortExplanation": "The legacy Bridge batched and serialized calls asynchronously as JSON between JS and native. JSI exposes lightweight C++ HostObjects so JavaScript holds direct references to native objects.",
+    "detailedExplanation": "Removing JSON serialization overhead lets JavaScript invoke native methods synchronously when appropriate, share binary buffers without copying, and stay decoupled from a specific JS engine (allowing Hermes or other runtimes to plug in cleanly).",
+    "visuals": [
+      {
+        "type": "diagram",
+        "visualizerId": "rn-bridge-vs-jsi",
+        "title": "Bridge vs JSI Architecture Diagram",
+        "caption": "Comparison of asynchronous JSON message queues and direct C++ host calls."
+      }
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": ["rn-fabric", "rn-turbo-modules"],
+    "order": 2
+  },
+  {
+    "id": "lc-rn-flatlist",
+    "topicId": "rn-flatlist-scrollview",
+    "technologyId": "react-native",
+    "title": "Virtualizing Long Lists with FlatList",
+    "shortExplanation": "`ScrollView` renders all child elements immediately; `FlatList` renders items lazily inside a sliding viewport window to preserve memory and frame rate.",
+    "detailedExplanation": "For a small settings page of 10 rows, `ScrollView` is simple and appropriate. For feeds or catalogs with hundreds or thousands of items, `FlatList` unmounts off-screen rows beyond `windowSize`, reducing peak RAM and initial mount latency. Combine it with memoized row components, stable `keyExtractor`, and `getItemLayout` for fixed-height rows.",
+    "estimatedMinutes": 9,
+    "relatedTopicIds": ["rn-performance"],
+    "order": 3
+  }
+]

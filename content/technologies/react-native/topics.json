@@ -1,0 +1,122 @@
+[
+  {
+    "id": "rn-architecture",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "React Native Architecture",
+    "summary": "Overview of how JavaScript/React drives native iOS and Android views under both Classic and New Architecture.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 16,
+    "tags": ["architecture", "new-architecture", "native-views"],
+    "order": 1,
+    "relatedTopicIds": ["rn-threads", "rn-bridge-jsi", "rn-fabric", "rn-turbo-modules"]
+  },
+  {
+    "id": "rn-threads",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "JavaScript and Native Threads",
+    "summary": "Responsibilities of the JS thread, UI/main thread, layout (Yoga) thread, and background native threads.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": ["threads", "js-thread", "ui-thread", "yoga"],
+    "order": 2,
+    "relatedTopicIds": ["rn-architecture", "rn-performance"]
+  },
+  {
+    "id": "rn-bridge-jsi",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "Bridge and JSI",
+    "summary": "Asynchronous JSON-serialized Bridge vs direct synchronous C++ JavaScript Interface (JSI) host bindings.",
+    "difficulty": "senior",
+    "estimatedMinutes": 18,
+    "tags": ["bridge", "jsi", "hermes", "serialization"],
+    "order": 3,
+    "relatedTopicIds": ["rn-architecture", "rn-turbo-modules", "rn-fabric"]
+  },
+  {
+    "id": "rn-fabric",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "Fabric Renderer",
+    "summary": "New synchronous C++ shadow tree renderer enabling concurrent React features and lower layout overhead.",
+    "difficulty": "expert",
+    "estimatedMinutes": 18,
+    "tags": ["fabric", "renderer", "shadow-tree", "new-architecture"],
+    "order": 4,
+    "relatedTopicIds": ["rn-architecture", "rn-bridge-jsi"]
+  },
+  {
+    "id": "rn-turbo-modules",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "title": "TurboModules",
+    "summary": "Lazy-loaded native modules powered by JSI and Codegen type-safe contracts.",
+    "difficulty": "senior",
+    "estimatedMinutes": 15,
+    "tags": ["turbo-modules", "codegen", "jsi", "native-modules"],
+    "order": 5,
+    "relatedTopicIds": ["rn-native-modules", "rn-bridge-jsi"]
+  },
+  {
+    "id": "rn-flexbox",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "title": "Flexbox in React Native",
+    "summary": "Yoga-powered layout engine defaults (`flexDirection: 'column'`), alignment, sizing, and responsive layouts.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": ["flexbox", "yoga", "layout", "ui"],
+    "order": 6,
+    "relatedTopicIds": ["rn-performance"]
+  },
+  {
+    "id": "rn-flatlist-scrollview",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "title": "FlatList vs ScrollView",
+    "summary": "Eager rendering in ScrollView vs windowed virtualization and memory recycling in FlatList.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 12,
+    "tags": ["flatlist", "scrollview", "virtualization", "lists"],
+    "order": 7,
+    "relatedTopicIds": ["rn-performance"]
+  },
+  {
+    "id": "rn-navigation",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "title": "Navigation",
+    "summary": "Stack, tab, and modal navigation patterns, deep linking, native screens, and state preservation.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["navigation", "expo-router", "deep-linking", "screens"],
+    "order": 8,
+    "relatedTopicIds": ["rn-architecture"]
+  },
+  {
+    "id": "rn-native-modules",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "title": "Native Modules",
+    "summary": "When and how to drop into Swift/Kotlin/C++ for hardware APIs, SDKs, or compute-heavy paths.",
+    "difficulty": "senior",
+    "estimatedMinutes": 16,
+    "tags": ["native-modules", "swift", "kotlin", "interop"],
+    "order": 9,
+    "relatedTopicIds": ["rn-turbo-modules", "rn-bridge-jsi"]
+  },
+  {
+    "id": "rn-performance",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "title": "Performance Optimization",
+    "summary": "Keeping JS and UI threads at 60/120fps, avoiding bridge/serialization spikes, optimizing lists, images, and animations.",
+    "difficulty": "senior",
+    "estimatedMinutes": 20,
+    "tags": ["performance", "fps", "reanimated", "profiling"],
+    "order": 10,
+    "relatedTopicIds": ["rn-threads", "rn-flatlist-scrollview"]
+  }
+]

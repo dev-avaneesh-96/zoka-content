@@ -1,0 +1,11 @@
+{
+  "id": "react-native",
+  "name": "React Native",
+  "shortName": "RN",
+  "description": "Cross-platform mobile architecture, threads, JSI, Fabric, TurboModules, Flexbox layout, lists, navigation, and native performance.",
+  "icon": "smartphone",
+  "accentKey": "success",
+  "order": 3,
+  "isAvailable": true,
+  "tags": ["mobile", "ios", "android", "cross-platform"]
+}

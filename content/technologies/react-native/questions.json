@@ -1,0 +1,188 @@
+[
+  {
+    "id": "rn-q-001",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "What is the default `flexDirection` in React Native compared to CSS on the web?",
+    "shortExplanation": "React Native defaults to `'column'`, whereas CSS on the web defaults to `'row'`.",
+    "options": [
+      { "id": "a", "text": "Both default to `'row'`.", "isCorrect": false },
+      { "id": "b", "text": "React Native defaults to `'column'`; web CSS defaults to `'row'`.", "isCorrect": true },
+      { "id": "c", "text": "React Native defaults to `'column-reverse'`.", "isCorrect": false },
+      { "id": "d", "text": "React Native requires `display: 'flex'` before `flexDirection` works.", "isCorrect": false }
+    ],
+    "tags": ["flexbox", "yoga", "layout"],
+    "estimatedMinutes": 3,
+    "order": 1
+  },
+  {
+    "id": "rn-q-002",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "When should you choose `FlatList` over `ScrollView`?",
+    "shortExplanation": "Use `ScrollView` for a small, bounded set of elements. Use `FlatList` for large or dynamic lists so only items near the viewport are mounted.",
+    "detailedExplanation": "`ScrollView` instantiates every child native view at once, which causes high memory usage and slow initial rendering on long datasets. `FlatList` uses windowed rendering (`initialNumToRender`, `windowSize`) to mount items on demand.",
+    "tags": ["flatlist", "scrollview", "memory", "lists"],
+    "estimatedMinutes": 4,
+    "order": 2
+  },
+  {
+    "id": "rn-q-003",
+    "technologyId": "react-native",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "rn-architecture",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Does React Native render web HTML inside a WebView to build its UI?",
+    "shortExplanation": "No. Core components like `<View>`, `<Text>`, and `<Image>` map to real platform native views (`UIView` / `android.view.View`) controlled by React running in JavaScript.",
+    "tags": ["architecture", "native-views", "fundamentals"],
+    "estimatedMinutes": 3,
+    "order": 3
+  },
+  {
+    "id": "rn-q-004",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-threads",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "What are the primary responsibilities of the JavaScript thread versus the UI (main) thread in React Native?",
+    "shortExplanation": "The JS thread executes React logic, business code, and API handlers; the UI thread renders native views, handles touch gestures, and draws frames at 60–120fps.",
+    "detailedExplanation": "If heavy synchronous computation stalls the JS thread, interactions requiring JS callbacks (like navigation transitions or state updates) feel sluggish—even though native scroll momentum or compositor-driven animations can remain smooth on the UI thread.",
+    "tags": ["threads", "js-thread", "ui-thread"],
+    "estimatedMinutes": 5,
+    "order": 4
+  },
+  {
+    "id": "rn-q-005",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-navigation",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "A mobile app has a deep link `myapp://topic/js-closures` opened from a cold start. What key concerns must your navigation architecture handle?",
+    "shortExplanation": "Ensure the URL maps cleanly to a route/screen ID, wait for critical initialization (e.g., auth/hydration) without dropping the target URL, and ensure the back button returns sensibly to a parent screen.",
+    "bestPractices": [
+      "Pass small serializable IDs in route params and load full data inside the target screen.",
+      "Provide a fallback not-found screen for invalid or expired deep link targets."
+    ],
+    "tags": ["navigation", "deep-linking", "routing"],
+    "estimatedMinutes": 6,
+    "order": 5
+  },
+  {
+    "id": "rn-q-006",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Long text inside a horizontal `View` (`flexDirection: 'row'`) next to an icon overflows off the right edge instead of wrapping. How do you fix it?",
+    "shortExplanation": "Apply `flex: 1` (or `flexShrink: 1`) on the `<Text>` component or its container so Yoga allows it to shrink within the remaining row width.",
+    "codeExamples": [
+      {
+        "id": "rn-q-006-code",
+        "title": "Allowing text wrapping inside a row",
+        "language": "jsx",
+        "code": "<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>\n  <AppIcon name=\"info\" size={18} />\n  <Text style={{ flex: 1 }}>\n    Long explanatory text that now wraps cleanly inside the row.\n  </Text>\n</View>"
+      }
+    ],
+    "tags": ["flexbox", "text-wrapping", "debugging", "layout"],
+    "estimatedMinutes": 4,
+    "order": 6
+  },
+  {
+    "id": "rn-q-007",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-bridge-jsi",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare the legacy React Native Bridge with JSI. What bottlenecks does JSI eliminate?",
+    "shortExplanation": "The legacy Bridge forced asynchronous, batched JSON serialization over a message queue. JSI replaces it with direct C++ HostObject bindings, removing JSON serialization overhead and allowing synchronous calls when required.",
+    "detailedExplanation": "With JSI, JavaScript libraries can invoke native C++/Obj-C/Java methods directly without copying huge payloads through JSON strings—unlocking much faster storage (MMKV), gesture/animation engines (Reanimated worklets), and Fabric.",
+    "tags": ["bridge", "jsi", "performance", "new-architecture"],
+    "estimatedMinutes": 7,
+    "order": 7
+  },
+  {
+    "id": "rn-q-008",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-turbo-modules",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How do TurboModules improve startup time and type safety compared to legacy Native Modules?",
+    "shortExplanation": "TurboModules load lazily on first access instead of eagerly initializing every module at app startup, communicate through JSI without JSON serialization, and use Codegen to generate strongly typed native interfaces.",
+    "tags": ["turbo-modules", "startup-time", "codegen", "jsi"],
+    "estimatedMinutes": 6,
+    "order": 8
+  },
+  {
+    "id": "rn-q-009",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-native-modules",
+    "type": "architecture",
+    "difficulty": "senior",
+    "prompt": "How do you decide whether to implement a feature in JavaScript versus creating a custom Native Module?",
+    "shortExplanation": "Keep business logic, state, and standard UI in JS for maximum reuse. Build a native module only when you need unsupported platform APIs, third-party native SDKs, or CPU-intensive processing that would block the JS thread.",
+    "bestPractices": [
+      "Check if a maintained Expo module already covers the capability before writing custom native code.",
+      "Keep the native module surface small, typed, and well-isolated behind a JS adapter."
+    ],
+    "tags": ["native-modules", "architecture", "trade-offs"],
+    "estimatedMinutes": 6,
+    "order": 9
+  },
+  {
+    "id": "rn-q-010",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-fabric",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "Explain the Fabric rendering pipeline and how its shared C++ shadow tree unlocks concurrent React and synchronous layout measurements.",
+    "shortExplanation": "Fabric executes a unified C++ renderer across iOS and Android. React creates immutable shadow tree nodes with Yoga layout computed in C++, allowing synchronous measurements (`measure()`) and priority-aware concurrent updates without hopping asynchronously through JSON.",
+    "detailedExplanation": "The pipeline runs in three phases: (1) Render — creating immutable C++ shadow nodes from React elements, (2) Commit — running Yoga layout and promoting the next shadow tree atomically, and (3) Mount — diffing and mutating host views on the UI thread.",
+    "tags": ["fabric", "shadow-tree", "yoga", "new-architecture"],
+    "estimatedMinutes": 10,
+    "order": 10
+  },
+  {
+    "id": "rn-q-011",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-performance",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "A gesture-driven card stack drops to 20fps on mid-range Android devices even after memoizing components. Where is the bottleneck and how do you solve it?",
+    "shortExplanation": "Animated values are likely updated on the JS thread via `useState`, causing a React re-render every frame. Move gesture tracking and style interpolation to UI-thread worklets (e.g., Reanimated + Gesture Handler) so React never re-renders during the drag.",
+    "tags": ["performance", "reanimated", "worklets", "ui-thread", "android"],
+    "estimatedMinutes": 8,
+    "order": 11
+  },
+  {
+    "id": "rn-q-012",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "practical-implementation",
+    "difficulty": "expert",
+    "prompt": "A `FlatList` rendering 5,000 rich media cards shows blank white frames during fast scrolling on Android. Outline a systematic optimization plan.",
+    "shortExplanation": "Provide `getItemLayout` for fixed heights, memoize row components with stable props/keys, use `keyExtractor`, avoid inline closures/styles inside `renderItem`, optimize image caching/sizing, and consider a recycling list implementation (e.g., FlashList) if profiling shows mount cost remains high.",
+    "bestPractices": [
+      "Profile JS frame rate and memory in a release build—never benchmark in dev mode with debugging enabled.",
+      "Tune `windowSize`, `maxToRenderPerBatch`, and `removeClippedSubviews` based on measured memory vs blank-area trade-offs."
+    ],
+    "tags": ["flatlist", "blank-frames", "virtualization", "android", "profiling"],
+    "estimatedMinutes": 9,
+    "order": 12
+  }
+]
