@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.1.0",
-  "lastUpdated": "2026-12-21T18:31:50.673Z",
+  "contentVersion": "1.1.1",
+  "lastUpdated": "2026-12-21T18:36:10.297Z",
   "categories": "content/categories.json",
   "categoriesChecksum": "e6583511ba5cac251f4f182b919dd8f41e114d8e9722ff02916c1385a24582d7",
   "stats": {
@@ -31,7 +31,7 @@
       "checksums": {
         "metadata": "d07cc533894370a3fab5118e27c221c3c48af1001087f8628ef920d10dbf1ca8",
         "topics": "afc61f02da2fc4e2d3793391a4157206a98e6daba54c0f89fec00f92068b3415",
-        "guides": "ba68265ad6c8f36e76b5b2a1682a1c3e9d8670be9e1bd6d1dc5c02a4d1375cf7",
+        "guides": "1767f9f7f905f082ac0d225aa096a079c37bdc012a030ee497f1c2ca5bcb57c9",
         "questions": "c88fcd2e63bb33c49030bb0c535db16cebd28c3102ef447702acfe0854125db6"
       }
     },
@@ -54,7 +54,7 @@
       "checksums": {
         "metadata": "ebb26aa437d751801a1d8e5173d3866c1bfa5a49136a1fe05234ccb757d5d6a8",
         "topics": "989c838c4a1d1aa218872b8079ceeaec2ed5272a61643d67d6bafdd4f1123019",
-        "guides": "96f1784bddf17cf935eec103c2ac488797db58901fbe4188b92e9e64e59d80ee",
+        "guides": "043f61a1876582a61dfcf72944de4bb86f2ca58cdbca3b0b032d52873f8a4a79",
         "questions": "62d79e30516a345d38c5bc96c80c5cac9a58b4e07a6922a3622bb09923f2fdde"
       }
     },

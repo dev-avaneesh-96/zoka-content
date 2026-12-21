@@ -200,7 +200,15 @@
       "js-promise-combinators",
       "js-event-loop"
     ],
-    "order": 5
+    "order": 5,
+    "visuals": [
+      {
+        "type": "animation",
+        "visualizerId": "js-promise-lifecycle",
+        "title": "Interactive Promise Lifecycle",
+        "caption": "Switch between resolve and reject paths and trace pending, fulfilled, rejected, and finally steps."
+      }
+    ]
   },
   {
     "id": "lc-js-scope-guide",

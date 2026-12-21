@@ -20,6 +20,12 @@
         "visualizerId": "react-state-update-demo",
         "title": "Interactive State → Render → UI Demo",
         "caption": "Trigger state updates and observe which components re-render."
+      },
+      {
+        "type": "code-to-ui",
+        "visualizerId": "react-code-to-ui-lab",
+        "title": "Interactive Code-to-UI Lab",
+        "caption": "Experiment with props, state, conditional rendering, and list keys alongside live JSX."
       }
     ],
     "estimatedMinutes": 8,
