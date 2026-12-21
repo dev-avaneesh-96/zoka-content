@@ -1,0 +1,110 @@
+[
+  {
+    "id": "js-closures",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Closures",
+    "summary": "How inner functions retain lexical access to outer scope variables after the outer call returns.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["closures", "lexical-scope", "functions", "memory"],
+    "order": 1,
+    "relatedTopicIds": ["js-scope", "js-hoisting", "js-debouncing-throttling"]
+  },
+  {
+    "id": "js-hoisting",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Hoisting",
+    "summary": "Creation-phase binding behavior for var, let, const, function declarations, and the Temporal Dead Zone.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": ["hoisting", "tdz", "var", "let", "const"],
+    "order": 2,
+    "relatedTopicIds": ["js-scope", "js-closures"]
+  },
+  {
+    "id": "js-event-loop",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "title": "Event Loop",
+    "summary": "Call stack, Web APIs, microtask queue, macrotask queue, and rendering ticks in JavaScript runtimes.",
+    "difficulty": "senior",
+    "estimatedMinutes": 20,
+    "tags": ["event-loop", "microtasks", "macrotasks", "concurrency"],
+    "order": 3,
+    "relatedTopicIds": ["js-promises", "js-async-await"]
+  },
+  {
+    "id": "js-promises",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "title": "Promises",
+    "summary": "State machine semantics, chaining, error propagation, and combinators like Promise.all and Promise.allSettled.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 18,
+    "tags": ["promises", "async", "error-handling", "combinators"],
+    "order": 4,
+    "relatedTopicIds": ["js-async-await", "js-event-loop"]
+  },
+  {
+    "id": "js-async-await",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "title": "Async / Await",
+    "summary": "Syntactic abstraction over Promises, sequential vs parallel awaits, and structured error handling.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["async-await", "promises", "concurrency"],
+    "order": 5,
+    "relatedTopicIds": ["js-promises", "js-event-loop"]
+  },
+  {
+    "id": "js-this-keyword",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "The `this` Keyword",
+    "summary": "Call-site binding rules: default, implicit, explicit (call/apply/bind), new, and lexical arrow functions.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "tags": ["this", "bind", "call", "apply", "arrow-functions"],
+    "order": 6,
+    "relatedTopicIds": ["js-prototypes", "js-scope"]
+  },
+  {
+    "id": "js-prototypes",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "title": "Prototypes",
+    "summary": "Prototype chains, property lookup delegation, Object.create, and how ES6 classes map to prototypes.",
+    "difficulty": "senior",
+    "estimatedMinutes": 18,
+    "tags": ["prototypes", "inheritance", "classes", "object-model"],
+    "order": 7,
+    "relatedTopicIds": ["js-this-keyword"]
+  },
+  {
+    "id": "js-scope",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "title": "Scope",
+    "summary": "Global, function, block, and lexical scope chains, plus shadowing and module encapsulation.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "tags": ["scope", "lexical-scope", "block-scope", "variables"],
+    "order": 8,
+    "relatedTopicIds": ["js-hoisting", "js-closures"]
+  },
+  {
+    "id": "js-debouncing-throttling",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "title": "Debouncing and Throttling",
+    "summary": "Rate-limiting high-frequency events using closures and timers for responsive search, scroll, and resize handlers.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["debounce", "throttle", "performance", "timers"],
+    "order": 9,
+    "relatedTopicIds": ["js-closures", "js-event-loop"]
+  }
+]

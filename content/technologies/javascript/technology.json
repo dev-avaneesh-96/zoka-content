@@ -1,0 +1,11 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "shortName": "JS",
+  "description": "Core language mechanics, asynchronous runtime behavior, execution contexts, prototypes, and practical patterns.",
+  "icon": "code",
+  "accentKey": "warning",
+  "order": 1,
+  "isAvailable": true,
+  "tags": ["web", "frontend", "runtime", "es6"]
+}

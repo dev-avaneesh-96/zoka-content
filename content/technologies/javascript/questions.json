@@ -1,0 +1,247 @@
+[
+  {
+    "id": "js-q-001",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-scope",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `var`, `let`, and `const` in terms of scope and reassignment?",
+    "shortExplanation": "`var` is function-scoped and allows redeclaration/reassignment; `let` and `const` are block-scoped, cannot be redeclared in the same scope, and `const` prevents binding reassignment.",
+    "detailedExplanation": "`var` leaks out of `if` and `for` blocks because its scope is the nearest enclosing function (or global scope). `let` and `const` are scoped to the enclosing `{ ... }` block. Importantly, `const` makes the variable binding immutable, not the referenced object or array contents—you can still mutate properties on a `const` object unless you freeze it.",
+    "commonMistakes": [
+      "Thinking `const obj = {}` prevents mutating `obj.name`."
+    ],
+    "bestPractices": [
+      "Default to `const`, use `let` when reassignment is genuinely required, and avoid `var` in modern code."
+    ],
+    "tags": ["var", "let", "const", "scope"],
+    "estimatedMinutes": 4,
+    "order": 1
+  },
+  {
+    "id": "js-q-002",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-hoisting",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does this snippet log, and why does `let` behave differently from `var`?",
+    "shortExplanation": "It logs `undefined` for `var a`, and throws a `ReferenceError` for `let b` because `let` is in the Temporal Dead Zone (TDZ) until its declaration executes.",
+    "detailedExplanation": "During the creation phase, `var` declarations are hoisted and initialized to `undefined`. `let` and `const` declarations are also hoisted in scope awareness, but remain uninitialized until the line of declaration executes. Accessing them beforehand throws a `ReferenceError`.",
+    "codeExamples": [
+      {
+        "id": "js-q-002-code",
+        "title": "Hoisting comparison",
+        "language": "javascript",
+        "code": "console.log(a);\nvar a = 5;\n\nconsole.log(b);\nlet b = 10;",
+        "expectedOutput": "undefined\nReferenceError: Cannot access 'b' before initialization"
+      }
+    ],
+    "expectedOutput": "undefined\nReferenceError: Cannot access 'b' before initialization",
+    "tags": ["hoisting", "tdz", "var", "let"],
+    "estimatedMinutes": 4,
+    "order": 2
+  },
+  {
+    "id": "js-q-003",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-this-keyword",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "How is `this` determined inside an arrow function?",
+    "shortExplanation": "Arrow functions do not bind their own `this`; they inherit `this` lexically from their enclosing scope.",
+    "options": [
+      { "id": "a", "text": "It is bound to the object left of the dot when called.", "isCorrect": false },
+      { "id": "b", "text": "It inherits `this` lexically from the enclosing scope where it was defined.", "isCorrect": true },
+      { "id": "c", "text": "It can be overridden dynamically using `.bind()`.", "isCorrect": false },
+      { "id": "d", "text": "It is always `undefined` even inside a class method.", "isCorrect": false }
+    ],
+    "tags": ["this", "arrow-functions"],
+    "estimatedMinutes": 3,
+    "order": 3
+  },
+  {
+    "id": "js-q-004",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-closures",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does the loop below log `3, 3, 3`, and what are two clean ways to fix it?",
+    "shortExplanation": "`var i` creates a single function-scoped binding shared by all three callbacks, which equals `3` when the timers run. Fix it by using `let i` (block scope per iteration) or capturing `i` in a per-iteration closure.",
+    "codeExamples": [
+      {
+        "id": "js-q-004-code",
+        "title": "Classic loop closure bug",
+        "language": "javascript",
+        "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}",
+        "expectedOutput": "3\n3\n3"
+      }
+    ],
+    "bestPractices": [
+      "Prefer `for (let i = 0; i < 3; i++)` so JavaScript creates a fresh lexical binding per iteration."
+    ],
+    "tags": ["closures", "loop", "var", "let", "setTimeout"],
+    "estimatedMinutes": 5,
+    "order": 4
+  },
+  {
+    "id": "js-q-005",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-promises",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `Promise.all` and `Promise.allSettled`. When should you choose each?",
+    "shortExplanation": "`Promise.all` fails fast on the first rejection, while `Promise.allSettled` waits for every promise to finish and returns `{ status, value | reason }` for each.",
+    "detailedExplanation": "Use `Promise.all` when all parallel requests are required to succeed together (for example, fetching a user profile and permissions before rendering a gated screen). Use `Promise.allSettled` when partial results are acceptable and you want to report individual failures (for example, refreshing several independent dashboard widgets).",
+    "tags": ["promises", "Promise.all", "Promise.allSettled"],
+    "estimatedMinutes": 5,
+    "order": 5
+  },
+  {
+    "id": "js-q-006",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-async-await",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "You have three independent API calls inside an `async` function written with three consecutive `await` statements. How can you cut total latency?",
+    "shortExplanation": "Start all three promises concurrently before awaiting them with `Promise.all`, instead of waiting for each request to finish before launching the next.",
+    "codeExamples": [
+      {
+        "id": "js-q-006-code",
+        "title": "Avoiding request waterfalls",
+        "language": "javascript",
+        "code": "// Parallel instead of sequential waterfall\nconst [user, stats, notifications] = await Promise.all([\n  fetchUser(id),\n  fetchStats(id),\n  fetchNotifications(id),\n]);"
+      }
+    ],
+    "commonMistakes": [
+      "Using sequential `await` inside loops when requests have no data dependency on each other."
+    ],
+    "tags": ["async-await", "waterfall", "Promise.all", "performance"],
+    "estimatedMinutes": 5,
+    "order": 6
+  },
+  {
+    "id": "js-q-007",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-event-loop",
+    "type": "output-based",
+    "difficulty": "senior",
+    "prompt": "Determine the exact console output of this mixed sync, Promise, `queueMicrotask`, and `setTimeout` snippet.",
+    "shortExplanation": "Output is `start`, `end`, `promise-1`, `microtask`, `promise-2`, `timeout`. All microtasks (including ones queued by microtasks) drain before the macrotask runs.",
+    "codeExamples": [
+      {
+        "id": "js-q-007-code",
+        "title": "Chained microtasks vs macrotask",
+        "language": "javascript",
+        "code": "console.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve()\n  .then(() => console.log('promise-1'))\n  .then(() => console.log('promise-2'));\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('end');",
+        "expectedOutput": "start\nend\npromise-1\nmicrotask\npromise-2\ntimeout"
+      }
+    ],
+    "detailedExplanation": "First, synchronous logs `start` and `end` execute. Next, the microtask queue holds `promise-1` and `microtask`. When `promise-1` runs, it enqueues `promise-2` behind `microtask`. After `microtask` finishes, `promise-2` runs. Only when the microtask queue is completely empty does the event loop invoke the `setTimeout` callback.",
+    "tags": ["event-loop", "microtasks", "queueMicrotask", "promises"],
+    "estimatedMinutes": 6,
+    "order": 7
+  },
+  {
+    "id": "js-q-008",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-debouncing-throttling",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a `throttle(fn, interval)` helper that runs immediately on the leading edge and suppresses extra calls until `interval` milliseconds pass.",
+    "shortExplanation": "Track `lastRun` in a closure. Only invoke `fn` when `Date.now() - lastRun >= interval`, preserving `this` and arguments.",
+    "codeExamples": [
+      {
+        "id": "js-q-008-code",
+        "title": "Leading-edge throttle implementation",
+        "language": "javascript",
+        "code": "function throttle(fn, interval) {\n  let lastRun = 0;\n  return function throttled(...args) {\n    const now = Date.now();\n    if (now - lastRun >= interval) {\n      lastRun = now;\n      return fn.apply(this, args);\n    }\n    return undefined;\n  };\n}"
+      }
+    ],
+    "followUpQuestions": [
+      {
+        "id": "js-q-008-f1",
+        "prompt": "How would you also ensure the final trailing event isn't lost?",
+        "answer": "Schedule a trailing timer when a call arrives during cooldown and clear/replace it when a newer call arrives, resetting `lastRun` when the trailing call fires.",
+        "difficulty": "senior"
+      }
+    ],
+    "tags": ["throttle", "closures", "coding", "performance"],
+    "estimatedMinutes": 8,
+    "order": 8
+  },
+  {
+    "id": "js-q-009",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-prototypes",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "Explain how JavaScript resolves a property lookup along the prototype chain and how ES6 `class` relates to it.",
+    "shortExplanation": "When accessing `obj.prop`, JS checks `obj`'s own properties first, then walks `Object.getPrototypeOf(obj)` recursively until it finds the property or hits `null`. ES6 `class` is syntactic sugar over constructor functions and prototype linkage.",
+    "detailedExplanation": "Methods declared in a `class` body are placed on `ClassName.prototype` rather than copied onto every instance, keeping memory usage low. `extends` links `Sub.prototype`'s prototype to `Super.prototype` (and `Sub`'s prototype to `Super` for static inheritance). Property shadowing occurs when you assign directly on the instance.",
+    "tags": ["prototypes", "classes", "lookup", "inheritance"],
+    "estimatedMinutes": 6,
+    "order": 9
+  },
+  {
+    "id": "js-q-010",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "topicId": "js-closures",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "How can two sibling closures inside the same function cause an unexpected memory leak in V8 even when only one closure references a large object?",
+    "shortExplanation": "JavaScript engines often allocate a single shared lexical context object per function scope. If a long-lived closure shares that context with a sibling closure that captures a large buffer, the buffer can stay retained until the shared context is collected.",
+    "detailedExplanation": "Although modern engines optimize unused bindings away where provable, a binding referenced by *any* live inner function in the same scope can keep the entire shared context alive—especially in patterns that retain callbacks or use `eval`/debugging hooks. Breaking the reference explicitly (`largeBuffer = null`) or isolating scopes avoids accidental retention.",
+    "bestPractices": [
+      "Extract minimal values needed by long-lived callbacks before creating the closure.",
+      "Null out large temporary references once processed and verify with heap snapshots."
+    ],
+    "tags": ["closures", "memory-leak", "v8", "garbage-collection"],
+    "estimatedMinutes": 8,
+    "order": 10
+  },
+  {
+    "id": "js-q-011",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-event-loop",
+    "type": "scenario-based",
+    "difficulty": "expert",
+    "prompt": "A browser app freezes completely despite wrapping heavy work in `Promise.resolve().then(...)` chunks. Why does this happen and how do you fix it?",
+    "shortExplanation": "Chained Promises queue microtasks, and the event loop must drain the *entire* microtask queue before yielding to paint or handle input. Yield with macrotasks (`setTimeout`, `MessageChannel`, or `scheduler.yield()`) instead.",
+    "detailedExplanation": "Microtasks execute at the end of the current turn before the browser runs layout/paint. So breaking a loop into Promise steps prevents stack overflow but never gives the compositor a frame. Scheduling each slice as a macrotask allows user events and rendering frames between slices.",
+    "tags": ["event-loop", "microtask-starvation", "responsiveness", "scheduling"],
+    "estimatedMinutes": 7,
+    "order": 11
+  },
+  {
+    "id": "js-q-012",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-promises",
+    "type": "practical-implementation",
+    "difficulty": "expert",
+    "prompt": "Design a concurrency limiter that processes 100 async tasks with at most `N` requests in flight simultaneously.",
+    "shortExplanation": "Use a worker pool of `N` async loops pulling the next task index from a shared counter, storing results at the original index to preserve output order.",
+    "codeExamples": [
+      {
+        "id": "js-q-012-code",
+        "title": "Bounded async pool",
+        "language": "javascript",
+        "code": "async function runWithLimit(tasks, limit) {\n  const results = new Array(tasks.length);\n  let nextIndex = 0;\n\n  async function worker() {\n    while (nextIndex < tasks.length) {\n      const current = nextIndex;\n      nextIndex += 1;\n      results[current] = await tasks[current]();\n    }\n  }\n\n  const pool = Array.from({ length: Math.min(limit, tasks.length) }, worker);\n  await Promise.all(pool);\n  return results;\n}"
+      }
+    ],
+    "tags": ["promises", "concurrency", "async-pool", "architecture"],
+    "estimatedMinutes": 10,
+    "order": 12
+  }
+]

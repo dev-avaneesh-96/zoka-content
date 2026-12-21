@@ -1,0 +1,112 @@
+[
+  {
+    "id": "lc-js-closures",
+    "topicId": "js-closures",
+    "technologyId": "javascript",
+    "title": "Understanding Lexical Closures",
+    "shortExplanation": "A closure is created when a function remembers and continues to access variables from its outer lexical scope even after the outer function has finished executing.",
+    "detailedExplanation": "JavaScript uses lexical scoping: variable visibility is determined by where functions are declared in source code, not where they are called. Each function carries an internal link to its enclosing lexical environment. If an inner function escapes the outer function (for example, by being returned or passed to a callback), the engine keeps referenced outer bindings alive in memory rather than garbage collecting them with the outer stack frame.",
+    "practicalExample": "Factories that encapsulate private state—such as rate limiters, memoization caches, and event handlers configured per row—rely directly on closures.",
+    "codeExamples": [
+      {
+        "id": "js-closure-counter",
+        "title": "Counter factory with private state",
+        "language": "javascript",
+        "code": "function createCounter(initial = 0) {\n  let count = initial;\n  return {\n    increment() {\n      count += 1;\n      return count;\n    },\n    value() {\n      return count;\n    },\n  };\n}\n\nconst counter = createCounter(10);\nconsole.log(counter.increment());\nconsole.log(counter.value());",
+        "expectedOutput": "11\n11",
+        "lineExplanations": [
+          {
+            "lines": [1, 2],
+            "explanation": "Declares `count` inside `createCounter`'s local lexical environment."
+          },
+          {
+            "lines": [4, 10],
+            "explanation": "Returned methods close over `count`, keeping it alive and inaccessible from outside."
+          },
+          {
+            "lines": [13, 15],
+            "explanation": "Even after `createCounter` returns, `increment()` mutates the retained `count` binding."
+          }
+        ]
+      }
+    ],
+    "visuals": [
+      {
+        "type": "diagram",
+        "visualizerId": "js-closure-scope-chain",
+        "title": "Closure Environment Retention",
+        "caption": "Heap-allocated lexical environment kept alive by returned inner functions."
+      }
+    ],
+    "commonMistakes": [
+      "Assuming closures snapshot primitive values at creation time—they hold live references to the binding.",
+      "Capturing large unused objects inside long-lived listeners, unintentionally delaying garbage collection."
+    ],
+    "bestPractices": [
+      "Keep closed-over state minimal and explicit.",
+      "Clean up timers or event listeners that retain closures when a view unmounts."
+    ],
+    "estimatedMinutes": 10,
+    "relatedTopicIds": ["js-scope", "js-debouncing-throttling"],
+    "order": 1
+  },
+  {
+    "id": "lc-js-event-loop",
+    "topicId": "js-event-loop",
+    "technologyId": "javascript",
+    "title": "Event Loop, Microtasks, and Macrotasks",
+    "shortExplanation": "JavaScript executes synchronous code on a single call stack, then drains the entire microtask queue before running the next macrotask.",
+    "detailedExplanation": "When the call stack becomes empty, the event loop prioritizes microtasks (Promise `.then`/`.catch`/`.finally`, `queueMicrotask`, `MutationObserver`) and drains every queued microtask—including microtasks scheduled by other microtasks—before picking one macrotask (`setTimeout`, `setInterval`, I/O callbacks, UI events). In browsers, rendering typically happens between macrotasks after microtasks finish.",
+    "codeExamples": [
+      {
+        "id": "js-event-loop-order",
+        "title": "Classic sync vs microtask vs macrotask order",
+        "language": "javascript",
+        "code": "console.log('sync 1');\nsetTimeout(() => console.log('macrotask'), 0);\nPromise.resolve().then(() => console.log('microtask'));\nconsole.log('sync 2');",
+        "expectedOutput": "sync 1\nsync 2\nmicrotask\nmacrotask"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "animation",
+        "visualizerId": "js-event-loop",
+        "title": "Interactive Event Loop Stepper",
+        "caption": "Step through call stack, microtask queue, and macrotask queue transitions."
+      }
+    ],
+    "commonMistakes": [
+      "Assuming `setTimeout(fn, 0)` runs immediately or before resolved Promise callbacks.",
+      "Scheduling recursive microtasks endlessly, starving rendering and user input."
+    ],
+    "bestPractices": [
+      "Use `requestAnimationFrame` or chunked macrotasks when breaking up heavy UI work.",
+      "Never block the main thread with long synchronous loops."
+    ],
+    "estimatedMinutes": 12,
+    "relatedTopicIds": ["js-promises", "js-async-await"],
+    "order": 2
+  },
+  {
+    "id": "lc-js-debounce-throttle",
+    "topicId": "js-debouncing-throttling",
+    "technologyId": "javascript",
+    "title": "Rate Limiting with Debounce and Throttle",
+    "shortExplanation": "Debounce delays execution until activity pauses for a wait period; throttle guarantees execution at most once per fixed interval.",
+    "detailedExplanation": "Both patterns use closures to remember timer or timestamp state across calls. Debounce resets its timer on every event—ideal for search autocomplete inputs where you only want the final query. Throttle allows periodic execution during sustained bursts—ideal for scroll position updates or window resize recalculations.",
+    "codeExamples": [
+      {
+        "id": "js-debounce-impl",
+        "title": "Basic debounce helper",
+        "language": "javascript",
+        "code": "function debounce(fn, delay) {\n  let timerId;\n  return function debounced(...args) {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn.apply(this, args), delay);\n  };\n}"
+      }
+    ],
+    "bestPractices": [
+      "Cancel pending timers when tearing down components to avoid updates on unmounted state.",
+      "Preserve `this` and arguments when wrapping methods."
+    ],
+    "estimatedMinutes": 8,
+    "relatedTopicIds": ["js-closures"],
+    "order": 3
+  }
+]
