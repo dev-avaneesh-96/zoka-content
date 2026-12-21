@@ -71,7 +71,8 @@
       {
         "id": "b",
         "text": "It inherits `this` lexically from the enclosing scope where it was defined.",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "Arrow functions do not bind their own `this`; they inherit `this` lexically from their enclosing scope."
       },
       {
         "id": "c",
@@ -282,7 +283,7 @@
     "difficulty": "expert",
     "prompt": "A browser app freezes completely despite wrapping heavy work in `Promise.resolve().then(...)` chunks. Why does this happen and how do you fix it?",
     "shortExplanation": "Chained Promises queue microtasks, and the event loop must drain the *entire* microtask queue before yielding to paint or handle input. Yield with macrotasks (`setTimeout`, `MessageChannel`, or `scheduler.yield()`) instead.",
-    "detailedExplanation": "Microtasks execute at the end of the current turn before the browser runs layout/paint. So breaking a loop into Promise steps prevents stack overflow but never gives the compositor a frame. Scheduling each slice as a macrotask allows user events and rendering frames between slices.",
+    "detailedExplanation": "Microtasks execute at the end of the current turn before the browser runs layout/paint. Breaking a loop into Promise steps prevents stack overflow but never gives the compositor a frame. Yield with macrotasks (`setTimeout`, `MessageChannel`, or browser-specific `scheduler.yield()` where supported) so user events and rendering frames can run between slices.",
     "tags": [
       "event-loop",
       "microtask-starvation",
@@ -403,7 +404,8 @@
       {
         "id": "b",
         "text": "`Object.is(NaN, NaN)`",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "`Object.is(NaN, NaN)` returns `true`, whereas `NaN === NaN` is `false`."
       },
       {
         "id": "c",
@@ -626,7 +628,8 @@
       {
         "id": "b",
         "text": "`Set`",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "`Set` stores unique values (using SameValueZero equality) and provides O(1) average `.has()` lookup."
       },
       {
         "id": "c",
@@ -988,7 +991,8 @@
       {
         "id": "b",
         "text": "`Promise.all([])` fulfills with `[]`; `Promise.any([])` rejects with `AggregateError`.",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "`Promise.all([])` fulfills immediately with `[]`, whereas `Promise.any([])` rejects with an `AggregateError`."
       },
       {
         "id": "c",
@@ -1714,14 +1718,17 @@
     "codeExamples": [
       {
         "id": "js-q-076-c",
-        "title": "Immutable deepMerge",
+        "title": "Immutable prototype-safe deepMerge",
         "language": "javascript",
-        "code": "const isPlain = (v) => v && typeof v === \"object\" && !Array.isArray(v);\nfunction deepMerge(target, source) {\n  const out = { ...target };\n  for (const [k, v] of Object.entries(source)) {\n    out[k] = isPlain(v) && isPlain(out[k]) ? deepMerge(out[k], v) : v;\n  }\n  return out;\n}"
+        "code": "const BLOCKED = new Set([\"__proto__\", \"constructor\", \"prototype\"]);\nconst isPlain = (v) => v && typeof v === \"object\" && !Array.isArray(v);\nfunction deepMerge(target, source) {\n  const out = { ...target };\n  for (const [k, v] of Object.entries(source)) {\n    if (BLOCKED.has(k)) continue;\n    out[k] = isPlain(v) && isPlain(out[k]) ? deepMerge(out[k], v) : v;\n  }\n  return out;\n}"
       }
     ],
     "tags": [
       "objects",
       "deep-merge"
+    ],
+    "commonMistakes": [
+      "Not guarding against prototype pollution keys (`__proto__`, `constructor`, `prototype`) when merging untrusted JSON objects."
     ]
   },
   {
@@ -1872,7 +1879,7 @@
     "topicId": "js-memory-management",
     "type": "scenario-based",
     "difficulty": "senior",
-    "prompt": "Your single-page app slows down after users open and close a modal 50 times. How do you diagnose a memory leak?",
+    "prompt": "In a browser single-page app, memory climbs after opening and closing a modal 50 times. How do you diagnose the leak?",
     "shortExplanation": "Take two Chrome DevTools Heap Snapshots (before opening and after opening/closing + GC), switch to **Comparison**, and inspect growing retained sizes or detached DOM nodes—then check unremoved `window`/`document` listeners, timers, or global caches.",
     "estimatedMinutes": 7,
     "order": 84,
@@ -1963,7 +1970,8 @@
       "v8",
       "performance",
       "hidden-classes"
-    ]
+    ],
+    "detailedExplanation": "V8 (used by Chrome and Node.js) assigns objects sharing the same property insertion order the same hidden class (shape) so property offsets are cached inline. Dynamically adding/deleting properties in varying orders triggers shape transitions that degrade monomorphic lookups to slower megamorphic paths."
   },
   {
     "id": "js-q-089",
@@ -2149,7 +2157,8 @@
       "event-loop",
       "scheduling",
       "message-channel"
-    ]
+    ],
+    "detailedExplanation": "In browser environments, nested `setTimeout(..., 0)` calls are clamped to a ~4ms minimum delay per the HTML Living Standard. `MessageChannel` schedules a macrotask without timer clamping (Node.js uses libuv phases instead and has `setImmediate`)."
   },
   {
     "id": "js-q-098",
@@ -2217,5 +2226,165 @@
       "trie",
       "architecture"
     ]
+  },
+  {
+    "id": "js-q-101",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "js-prototypes",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "What is prototype pollution in JavaScript, how does it occur, and how do you prevent it?",
+    "shortExplanation": "Prototype pollution occurs when untrusted input controls object keys (such as `__proto__`, `constructor`, or `prototype`) during recursive merges or dynamic assignments, mutating `Object.prototype` across the entire runtime.",
+    "detailedExplanation": "If an attacker sends `{\"__proto__\": {\"isAdmin\": true}}` to an unsafe deep-merge utility, every plain object inherits `isAdmin: true`. Prevent it by blocking dangerous keys (`__proto__`, `constructor`, `prototype`), validating schemas before merging, using `Map` or `Object.create(null)` for untrusted dictionaries, and considering `Object.freeze(Object.prototype)` in hardened runtimes.",
+    "commonMistakes": [
+      "Relying on `for...in` without checking `Object.hasOwn(source, key)`."
+    ],
+    "bestPractices": [
+      "Use `Map` for arbitrary user-supplied string keys instead of plain objects."
+    ],
+    "tags": [
+      "security",
+      "prototype-pollution",
+      "objects"
+    ],
+    "estimatedMinutes": 7,
+    "order": 101
+  },
+  {
+    "id": "js-q-102",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "js-async-await",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "How do you write reliable, deterministic unit tests for asynchronous JavaScript involving timers and retries?",
+    "shortExplanation": "Inject dependencies (clock/fetcher) or use fake timers, avoid real `setTimeout` sleeps, assert both resolved and rejected paths, and ensure every Promise is awaited so unhandled rejections never leak across tests.",
+    "detailedExplanation": "Real-time waits make test suites slow and flaky under CI CPU load. Use fake timers to advance retries/debounces deterministically, mock `fetch` to simulate HTTP errors, timeouts, and out-of-order responses, and verify cleanup logic (like `clearTimeout` / `AbortController.abort()`).",
+    "tags": [
+      "testing",
+      "async",
+      "timers"
+    ],
+    "estimatedMinutes": 6,
+    "order": 102
+  },
+  {
+    "id": "js-q-103",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-promises",
+    "type": "practical-implementation",
+    "difficulty": "senior",
+    "prompt": "How do you use `AbortController` to cancel a superseded `fetch` request when a user types a new search query?",
+    "shortExplanation": "Create a fresh `AbortController` per request, pass `controller.signal` into `fetch()`, abort the previous controller before starting the next request, and ignore `AbortError` in the catch block.",
+    "codeExamples": [
+      {
+        "id": "js-q-103-c",
+        "title": "Cancelling stale search requests",
+        "language": "javascript",
+        "code": "let activeController = null;\nasync function search(query) {\n  if (activeController) activeController.abort();\n  activeController = new AbortController();\n  try {\n    const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {\n      signal: activeController.signal,\n    });\n    return await res.json();\n  } catch (err) {\n    if (err.name === \"AbortError\") return null;\n    throw err;\n  }\n}"
+      }
+    ],
+    "tags": [
+      "abort-controller",
+      "fetch",
+      "race-condition"
+    ],
+    "estimatedMinutes": 7,
+    "order": 103
+  },
+  {
+    "id": "js-q-104",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-hoisting",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "What does this snippet print regarding function declaration vs `var` function expression hoisting?",
+    "shortExplanation": "It prints `\"decl\"` then throws a `TypeError: expr is not a function` because `sayDecl` is hoisted with its body, while `var expr` is hoisted as `undefined` until assignment.",
+    "codeExamples": [
+      {
+        "id": "js-q-104-c",
+        "title": "Declaration vs expression hoisting",
+        "language": "javascript",
+        "code": "console.log(sayDecl());\nfunction sayDecl() { return \"decl\"; }\nconsole.log(typeof expr);\nvar expr = function () { return \"expr\"; };",
+        "expectedOutput": "decl\nundefined"
+      }
+    ],
+    "expectedOutput": "decl\nundefined",
+    "tags": [
+      "hoisting",
+      "functions"
+    ],
+    "estimatedMinutes": 5,
+    "order": 104
+  },
+  {
+    "id": "js-q-105",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-async-await",
+    "type": "output-based",
+    "difficulty": "expert",
+    "prompt": "Predict the exact console output of this interleaved `async`/`await` and `Promise` snippet.",
+    "shortExplanation": "Output is `1, 2, 3, 4`. Calling `demo()` logs `1` synchronously, pauses at `await` queueing `3` as a microtask, logs `2` synchronously, and then drains microtasks in FIFO order (`3`, then `4`).",
+    "codeExamples": [
+      {
+        "id": "js-q-105-c",
+        "title": "async/await microtask interleaving",
+        "language": "javascript",
+        "code": "async function demo() {\n  console.log(1);\n  await Promise.resolve();\n  console.log(3);\n}\ndemo();\nconsole.log(2);\nPromise.resolve().then(() => console.log(4));",
+        "expectedOutput": "1\n2\n3\n4"
+      }
+    ],
+    "tags": [
+      "async-await",
+      "event-loop",
+      "microtasks"
+    ],
+    "estimatedMinutes": 7,
+    "order": 105,
+    "expectedOutput": "1\n2\n3\n4"
+  },
+  {
+    "id": "js-q-106",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "js-error-handling",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which block always runs whether a `try` block succeeds or throws an error?",
+    "shortExplanation": "The `finally` block always executes after `try` (and `catch`, if entered), making it ideal for cleanup logic.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`catch`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "text": "`finally`",
+        "isCorrect": true,
+        "explanation": "`finally` always executes after `try`/`catch` completes, regardless of whether an error was thrown."
+      },
+      {
+        "id": "c",
+        "text": "`else`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "text": "`throw`",
+        "isCorrect": false
+      }
+    ],
+    "tags": [
+      "try-catch",
+      "finally",
+      "errors"
+    ],
+    "estimatedMinutes": 3,
+    "order": 106
   }
 ]

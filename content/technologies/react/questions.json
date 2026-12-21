@@ -35,7 +35,8 @@
       {
         "id": "b",
         "text": "JSX compiles lowercase names to string host tag names and capitalized names to variable references.",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "JSX treats lowercase tags as built-in host elements (like `div` or `span`) and capitalized tags as JavaScript component references."
       },
       {
         "id": "c",
@@ -351,7 +352,8 @@
       {
         "id": "b",
         "text": "`useState(() => compute())`",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "Pass a **function reference** `useState(() => compute())`, not the invoked result `useState(compute())`."
       },
       {
         "id": "c",
@@ -438,7 +440,8 @@
       {
         "id": "b",
         "text": "Directly on the outermost element returned inside `.map()`.",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "On the outermost element returned directly inside the `.map()` callback—not on a nested child inside the component."
       },
       {
         "id": "c",
@@ -925,7 +928,8 @@
       {
         "id": "b",
         "text": "Every keystroke triggers a re-render of the owning component and its un-memoized children.",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "Every keystroke updates top-level state, re-rendering all sibling inputs unless state is colocated, memoized, or moved to uncontrolled refs."
       },
       {
         "id": "c",
@@ -1224,7 +1228,7 @@
     "type": "scenario-based",
     "difficulty": "senior",
     "prompt": "How do you forward a ref from a parent to a child DOM input in modern React (React 19 vs React 18)?",
-    "shortExplanation": "In React 19, function components accept `ref` directly as a regular prop. In React 18 and earlier, wrap the child with `React.forwardRef((props, ref) => ...)`.",
+    "shortExplanation": "In React 19, function components accept `ref` directly as a regular prop (no wrapper needed). In React 18 and earlier, wrap the child with `React.forwardRef((props, ref) => ...)`.",
     "estimatedMinutes": 7,
     "order": 65,
     "tags": [
@@ -1420,7 +1424,7 @@
     "type": "conceptual",
     "difficulty": "expert",
     "prompt": "What problem does the React Compiler aim to solve relative to manual `useMemo`, `useCallback`, and `React.memo`?",
-    "shortExplanation": "It statically analyzes pure component/hook JavaScript at build time to automatically insert fine-grained memoization, eliminating manual dependency array bugs and boilerplate.",
+    "shortExplanation": "When enabled at build time, the React Compiler statically analyzes pure component and hook JavaScript to automatically memoize components and values—reducing manual `useMemo`, `useCallback`, and `React.memo` boilerplate.",
     "estimatedMinutes": 9,
     "order": 77,
     "tags": [
@@ -1651,5 +1655,112 @@
       "streaming",
       "suspense"
     ]
+  },
+  {
+    "id": "react-q-091",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "conceptual",
+    "difficulty": "intermediate",
+    "prompt": "How do React 19 `useActionState` and `useFormStatus` simplify async form handling?",
+    "shortExplanation": "`useActionState` wraps an async action function and returns `[state, formAction, isPending]`, eliminating manual loading/error `useState` boilerplate. `useFormStatus` (from `react-dom`) lets nested submit buttons read the parent `<form>` pending status without prop drilling.",
+    "tags": [
+      "react-19",
+      "forms",
+      "useActionState",
+      "useFormStatus"
+    ],
+    "estimatedMinutes": 6,
+    "order": 91
+  },
+  {
+    "id": "react-q-092",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-data-fetching",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How does React 19’s `use()` API differ from traditional hooks like `useContext` and `useEffect`?",
+    "shortExplanation": "`use()` can read Promises (suspending inside `<Suspense>`) or Context directly during render, and uniquely **can be called conditionally** inside `if` statements or loops—unlike traditional hooks.",
+    "commonMistakes": [
+      "Creating a brand new Promise directly inside render every time instead of passing a cached/stable Promise from outside or a loader."
+    ],
+    "tags": [
+      "react-19",
+      "use-api",
+      "suspense"
+    ],
+    "estimatedMinutes": 6,
+    "order": 92
+  },
+  {
+    "id": "react-q-093",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "How does React 19’s `useOptimistic` hook improve perceived performance during mutations?",
+    "shortExplanation": "`useOptimistic(currentState, updateFn)` displays a temporary optimistic UI value immediately while an async Action is pending, then automatically reconciles or reverts once the authoritative state settles.",
+    "tags": [
+      "react-19",
+      "useOptimistic",
+      "ux"
+    ],
+    "estimatedMinutes": 6,
+    "order": 93
+  },
+  {
+    "id": "react-q-094",
+    "technologyId": "react",
+    "categoryId": "best-practices",
+    "topicId": "react-custom-hooks",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "What is the guiding principle for writing resilient tests for React components and custom hooks?",
+    "shortExplanation": "Test observable **user behavior** (rendered roles, labels, text, triggered outcomes) rather than implementation details like internal `useState` names or private helper calls, so refactoring never breaks valid tests.",
+    "tags": [
+      "testing",
+      "react-testing-library",
+      "best-practices"
+    ],
+    "estimatedMinutes": 5,
+    "order": 94
+  },
+  {
+    "id": "react-q-095",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-lifecycle",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "Outline a low-risk strategy for migrating a large legacy class-component codebase to modern function components and hooks.",
+    "shortExplanation": "Migrate incrementally from leaf components upward: keep Error Boundaries as classes, avoid big-bang rewrites, cover critical flows with behavioral tests before converting, translate lifecycle methods carefully into `useEffect` (not 1:1 blindly), and verify re-render behavior with Profiler.",
+    "tags": [
+      "migration",
+      "classes",
+      "hooks"
+    ],
+    "estimatedMinutes": 7,
+    "order": 95
+  },
+  {
+    "id": "react-q-096",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-rendering",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "Which parts of React belong to React core versus host renderers like React DOM or React Native?",
+    "shortExplanation": "**React core** owns components, elements, hooks, state, context, Fiber reconciliation, and concurrent scheduling. **Host renderers** (`react-dom` for web, React Native Fabric for iOS/Android) own mounting platform nodes, event systems, and host-only APIs like `createPortal` or `useFormStatus`.",
+    "tags": [
+      "react-core",
+      "react-dom",
+      "react-native",
+      "architecture"
+    ],
+    "estimatedMinutes": 7,
+    "order": 96
   }
 ]

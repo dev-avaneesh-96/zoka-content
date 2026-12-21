@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.1.1",
-  "lastUpdated": "2026-12-21T18:36:10.297Z",
+  "contentVersion": "1.2.0",
+  "lastUpdated": "2026-12-21T18:52:02.878Z",
   "categories": "content/categories.json",
   "categoriesChecksum": "e6583511ba5cac251f4f182b919dd8f41e114d8e9722ff02916c1385a24582d7",
   "stats": {
@@ -9,7 +9,7 @@
     "categories": 12,
     "topics": 95,
     "guides": 30,
-    "questions": 280
+    "questions": 298
   },
   "technologies": [
     {
@@ -20,7 +20,7 @@
       "counts": {
         "topics": 35,
         "guides": 10,
-        "questions": 100
+        "questions": 106
       },
       "files": {
         "metadata": "content/technologies/javascript/technology.json",
@@ -32,7 +32,7 @@
         "metadata": "d07cc533894370a3fab5118e27c221c3c48af1001087f8628ef920d10dbf1ca8",
         "topics": "afc61f02da2fc4e2d3793391a4157206a98e6daba54c0f89fec00f92068b3415",
         "guides": "1767f9f7f905f082ac0d225aa096a079c37bdc012a030ee497f1c2ca5bcb57c9",
-        "questions": "c88fcd2e63bb33c49030bb0c535db16cebd28c3102ef447702acfe0854125db6"
+        "questions": "b45828de36749c7d2e59e88d8489cea3ae1d21c4fe4a9d249283f969a6e28dd8"
       }
     },
     {
@@ -43,7 +43,7 @@
       "counts": {
         "topics": 30,
         "guides": 10,
-        "questions": 90
+        "questions": 96
       },
       "files": {
         "metadata": "content/technologies/react/technology.json",
@@ -55,7 +55,7 @@
         "metadata": "ebb26aa437d751801a1d8e5173d3866c1bfa5a49136a1fe05234ccb757d5d6a8",
         "topics": "989c838c4a1d1aa218872b8079ceeaec2ed5272a61643d67d6bafdd4f1123019",
         "guides": "043f61a1876582a61dfcf72944de4bb86f2ca58cdbca3b0b032d52873f8a4a79",
-        "questions": "62d79e30516a345d38c5bc96c80c5cac9a58b4e07a6922a3622bb09923f2fdde"
+        "questions": "a0b137e865c2624ca71480db3cf66a2ad9cc485593e9e3853d2b729d59025321"
       }
     },
     {
@@ -66,7 +66,7 @@
       "counts": {
         "topics": 30,
         "guides": 10,
-        "questions": 90
+        "questions": 96
       },
       "files": {
         "metadata": "content/technologies/react-native/technology.json",
@@ -78,7 +78,7 @@
         "metadata": "9f80bf8577d3f23249b05de14cc90a6ac0bf7e246ce0d30cb390d69d68174f12",
         "topics": "69aa1beef6e7fee3dcc16e006441d128768d4bb7740bed42f926de294e255315",
         "guides": "1b4523f819426f882fe72b5d59546bbfb17a0eea1c90f7faaade75e35be20afb",
-        "questions": "bedb1a47e2f5d3970de8551091b59d011a562874100a1c81581e6a72ee1e1bc6"
+        "questions": "2b8d03ec91bbf42a3cb1ea888b0a2db0a404285cf2c7f13ce227c27179ba3b78"
       }
     }
   ]

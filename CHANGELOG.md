@@ -2,6 +2,15 @@
 
 All notable content releases for `zoka-content` are documented in this file.
 
+## [1.2.0] — 2026-12-22
+
+### Added
+- 18 interview-verified questions filling real coverage gaps (+6 JS security/testing/AbortController/hoisting/async, +6 React 19 hooks/testing/migration/core-vs-DOM, +6 RN vs-native/push-notifications/rollbacks/CI-CD/Expo-CNG/New-Arch-timeline).
+
+### Changed
+- Improved 22 existing questions across JS, React, and React Native: browser/Node runtime scoping, prototype-pollution guard in deepMerge, current RN New Architecture defaults (0.76+/0.82+), React 19 ref/Compiler clarity, and MCQ explanation feedback.
+- Total catalog: **3 technologies, 12 categories, 95 topics, 30 guides, 298 questions**.
+
 ## [1.1.0] — 2026-12-22
 
 ### Added

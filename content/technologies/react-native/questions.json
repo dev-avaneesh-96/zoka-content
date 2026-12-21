@@ -17,7 +17,8 @@
       {
         "id": "b",
         "text": "React Native defaults to `'column'`; web CSS defaults to `'row'`.",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "React Native defaults to `'column'`, whereas CSS on the web defaults to `'row'`."
       },
       {
         "id": "c",
@@ -146,9 +147,9 @@
     "topicId": "rn-bridge-jsi",
     "type": "comparison",
     "difficulty": "senior",
-    "prompt": "Compare the legacy React Native Bridge with JSI. What bottlenecks does JSI eliminate?",
+    "prompt": "Compare the legacy/historical React Native Bridge with JSI (New Architecture). What bottlenecks does JSI eliminate?",
     "shortExplanation": "The legacy Bridge forced asynchronous, batched JSON serialization over a message queue. JSI replaces it with direct C++ HostObject bindings, removing JSON serialization overhead and allowing synchronous calls when required.",
-    "detailedExplanation": "With JSI, JavaScript libraries can invoke native C++/Obj-C/Java methods directly without copying huge payloads through JSON strings—unlocking much faster storage (MMKV), gesture/animation engines (Reanimated worklets), and Fabric.",
+    "detailedExplanation": "Historically (Classic Architecture), every JS-to-native call crossed an async JSON-serialized Bridge. With the **New Architecture** (enabled by default in RN 0.76+ and mandatory in RN 0.82+), JSI exposes direct C++ HostObject bindings—removing JSON serialization overhead and allowing synchronous calls when appropriate.",
     "tags": [
       "bridge",
       "jsi",
@@ -166,7 +167,7 @@
     "type": "conceptual",
     "difficulty": "senior",
     "prompt": "How do TurboModules improve startup time and type safety compared to legacy Native Modules?",
-    "shortExplanation": "TurboModules load lazily on first access instead of eagerly initializing every module at app startup, communicate through JSI without JSON serialization, and use Codegen to generate strongly typed native interfaces.",
+    "shortExplanation": "TurboModules load lazily on first access instead of eagerly initializing every module at app startup, communicate through JSI without JSON serialization, and use Codegen to generate strongly typed native interfaces. They are part of the default New Architecture (RN 0.76+).",
     "tags": [
       "turbo-modules",
       "startup-time",
@@ -204,7 +205,7 @@
     "topicId": "rn-fabric",
     "type": "architecture",
     "difficulty": "expert",
-    "prompt": "Explain the Fabric rendering pipeline and how its shared C++ shadow tree unlocks concurrent React and synchronous layout measurements.",
+    "prompt": "Explain the Fabric rendering pipeline (replacing the legacy Paper renderer) and how its shared C++ shadow tree unlocks concurrent React and synchronous layout measurements.",
     "shortExplanation": "Fabric executes a unified C++ renderer across iOS and Android. React creates immutable shadow tree nodes with Yoga layout computed in C++, allowing synchronous measurements (`measure()`) and priority-aware concurrent updates without hopping asynchronously through JSON.",
     "detailedExplanation": "The pipeline runs in three phases: (1) Render — creating immutable C++ shadow nodes from React elements, (2) Commit — running Yoga layout and promoting the next shadow tree atomically, and (3) Mount — diffing and mutating host views on the UI thread.",
     "tags": [
@@ -375,7 +376,8 @@
       {
         "id": "b",
         "text": "`Platform.select()`",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "`Platform.select({ ios: ..., android: ..., web: ..., default: ... })` selects the matching value for the active runtime."
       },
       {
         "id": "c",
@@ -493,7 +495,8 @@
       {
         "id": "b",
         "text": "Vertical (main axis)",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "`justifyContent` always aligns items along the **main axis**—which is vertical when `flexDirection` is `\"column\"`."
       },
       {
         "id": "c",
@@ -808,7 +811,8 @@
       {
         "id": "b",
         "text": "Small serializable identifiers (IDs or slugs).",
-        "isCorrect": true
+        "isCorrect": true,
+        "explanation": "Pass small, serializable primitive IDs or slugs and fetch full entity data inside the destination screen."
       },
       {
         "id": "c",
@@ -1611,5 +1615,109 @@
       "hermes",
       "performance"
     ]
+  },
+  {
+    "id": "rn-q-091",
+    "technologyId": "react-native",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "rn-architecture",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "When should a team choose React Native over fully separate native Swift/Kotlin apps?",
+    "shortExplanation": "Choose React Native when sharing business logic, UI, and engineering velocity across iOS and Android (and optionally Web via Expo) matters most. Choose pure native for ultra-specialized GPU/AR apps, heavy platform-exclusive system extensions, or teams already staffed separately for native.",
+    "tags": [
+      "architecture",
+      "trade-offs",
+      "cross-platform"
+    ],
+    "estimatedMinutes": 5,
+    "order": 91
+  },
+  {
+    "id": "rn-q-092",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-permissions",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "What are the key lifecycle cases to handle when integrating push notifications in React Native?",
+    "shortExplanation": "Handle (1) contextual permission prompts (and denied states), (2) device token registration/rotation with your backend, (3) foreground presentation behavior, (4) background/quit notification receipt, and (5) cold-start deep linking when a user taps a notification.",
+    "tags": [
+      "notifications",
+      "permissions",
+      "deep-linking"
+    ],
+    "estimatedMinutes": 6,
+    "order": 92
+  },
+  {
+    "id": "rn-q-093",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-release-builds",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "How do you plan staged rollouts and fast rollbacks for React Native production releases?",
+    "shortExplanation": "Use Play Store staged rollouts / iOS phased releases for native binaries, runtime-version gating for OTA JS updates, feature flags to kill broken flows instantly without a store review, and verified rollback channels paired with crash-rate monitoring.",
+    "tags": [
+      "release",
+      "rollback",
+      "ota",
+      "reliability"
+    ],
+    "estimatedMinutes": 7,
+    "order": 93
+  },
+  {
+    "id": "rn-q-094",
+    "technologyId": "react-native",
+    "categoryId": "best-practices",
+    "topicId": "rn-debugging",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "Design a practical CI/CD testing strategy for a production React Native application.",
+    "shortExplanation": "Layer fast unit tests for pure logic/repositories, component tests for critical screens/states, static checks (lint/schema validation), automated preview/release builds for both iOS and Android, and focused E2E smoke tests covering login, navigation, and core user journeys.",
+    "tags": [
+      "cicd",
+      "testing",
+      "release"
+    ],
+    "estimatedMinutes": 7,
+    "order": 94
+  },
+  {
+    "id": "rn-q-095",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-architecture",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare Expo (with Continuous Native Generation / Prebuild & Dev Builds) vs maintaining a bare React Native repository.",
+    "shortExplanation": "Expo CNG/Prebuild treats `ios/` and `android/` as generated artifacts configured via `app.json` and config plugins—simplifying SDK upgrades dramatically while still supporting custom native modules via Development Builds. Bare repos give direct manual control over native Xcode/Gradle files at higher upgrade-maintenance cost.",
+    "tags": [
+      "expo",
+      "prebuild",
+      "architecture"
+    ],
+    "estimatedMinutes": 6,
+    "order": 95
+  },
+  {
+    "id": "rn-q-096",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-architecture",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "Summarize the evolution and current status of React Native’s New Architecture (0.68 → 0.76 → 0.82+).",
+    "shortExplanation": "Introduced experimentally in RN 0.68, the **New Architecture** (JSI, Fabric, TurboModules, Codegen) became **enabled by default in RN 0.76**, and legacy architecture code paths were deprecated/removed starting in **RN 0.82+**, making the C++/JSI core the standard runtime.",
+    "tags": [
+      "new-architecture",
+      "jsi",
+      "fabric",
+      "turbo-modules"
+    ],
+    "estimatedMinutes": 6,
+    "order": 96
   }
 ]
