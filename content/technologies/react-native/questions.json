@@ -1721,5 +1721,785 @@
     "estimatedMinutes": 6,
     "order": 96,
     "detailedExplanation": "In React Native 0.82, apps can no longer opt out to the legacy Bridge/Paper architecture via `newArchEnabled=false` or `RCT_NEW_ARCH_ENABLED=0`, and Hermes V1 became available as an experimental opt-in. React Native 0.84 promoted Hermes V1 to the default engine on iOS and Android and enabled precompiled `.xcframework` React Native core binaries on iOS by default."
+  },
+  {
+    "id": "rn-q-097",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "Why should you prefer `useWindowDimensions()` over `Dimensions.get(\"window\")` inside a React Native component?",
+    "shortExplanation": "`useWindowDimensions()` automatically re-renders when the screen rotates, resizes, or enters split-screen mode; `Dimensions.get()` reads the size only once.",
+    "detailedExplanation": "On tablets, foldables, and web responsive layouts, reading `Dimensions.get(\"window\")` at module top level leaves stale widths after orientation changes. `useWindowDimensions()` subscribes and cleans up automatically.",
+    "tags": [
+      "responsive",
+      "dimensions",
+      "layout",
+      "comparison"
+    ],
+    "estimatedMinutes": 2,
+    "order": 97
+  },
+  {
+    "id": "rn-q-098",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-view-text",
+    "type": "debugging",
+    "difficulty": "beginner",
+    "prompt": "Why does rendering `<View>Hello world</View>` crash React Native with an error?",
+    "shortExplanation": "Every piece of visible text must live inside a `<Text>` component in React Native.",
+    "detailedExplanation": "Unlike HTML where text can sit inside a `<div>`, React Native maps `<View>` to native layout containers (`UIView` / `ViewGroup`) that cannot render raw text nodes directly. Wrap it as `<View><Text>Hello world</Text></View>`.",
+    "tags": [
+      "view",
+      "text",
+      "debugging"
+    ],
+    "estimatedMinutes": 2,
+    "order": 98
+  },
+  {
+    "id": "rn-q-099",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-core-components",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "Why do React Native apps use `useSafeAreaInsets()` / `SafeAreaView` from `react-native-safe-area-context`?",
+    "shortExplanation": "To keep buttons and text clear of phone notches, Dynamic Island, status bars, and bottom home indicator bars.",
+    "detailedExplanation": "Core React Native’s built-in `SafeAreaView` only handles iOS reliably. `react-native-safe-area-context` measures exact safe insets on both iOS and Android (including edge-to-edge gesture bars).",
+    "tags": [
+      "safe-area",
+      "layout",
+      "ios",
+      "android"
+    ],
+    "estimatedMinutes": 2,
+    "order": 99
+  },
+  {
+    "id": "rn-q-100",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-view-text",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "How do you truncate a long `<Text>` title to 2 lines with an ellipsis (`...`) at the end in React Native?",
+    "shortExplanation": "Pass `numberOfLines={2}` and `ellipsizeMode=\"tail\"` (tail is the default).",
+    "detailedExplanation": "Unlike CSS where you combine `overflow: hidden`, `-webkit-line-clamp`, and `text-overflow: ellipsis`, React Native handles multi-line truncation natively with the single `numberOfLines` prop on `<Text>`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`maxLines={2}`",
+        "isCorrect": false,
+        "explanation": "React Native uses `numberOfLines`, not `maxLines`."
+      },
+      {
+        "id": "b",
+        "text": "`numberOfLines={2}` and `ellipsizeMode=\"tail\"`",
+        "isCorrect": true,
+        "explanation": "Native truncation supported consistently on iOS and Android."
+      },
+      {
+        "id": "c",
+        "text": "`textOverflow: \"ellipsis\"` in `StyleSheet`",
+        "isCorrect": false,
+        "explanation": "`textOverflow` is a web CSS property ignored by native `<Text>`."
+      },
+      {
+        "id": "d",
+        "text": "`truncate={2}`",
+        "isCorrect": false,
+        "explanation": "Not a valid React Native `<Text>` prop."
+      }
+    ],
+    "tags": [
+      "text",
+      "truncation",
+      "ui",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 100
+  },
+  {
+    "id": "rn-q-101",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-stylesheet",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "In `<View style={[styles.base, isActive && styles.active, { padding: 12 }]} />`, which style wins if all three define `padding`?",
+    "shortExplanation": "The **last** truthy entry (`{ padding: 12 }`) wins.",
+    "detailedExplanation": "React Native merges style arrays left-to-right and ignores falsy values (`false`, `null`, `undefined`). Later styles override earlier keys with the same name.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`styles.base` because it is listed first",
+        "isCorrect": false,
+        "explanation": "Later array entries override earlier ones."
+      },
+      {
+        "id": "b",
+        "text": "`{ padding: 12 }` because it appears last",
+        "isCorrect": true,
+        "explanation": "Style arrays apply left-to-right, so the last definition wins."
+      },
+      {
+        "id": "c",
+        "text": "Throws an error because `false` is inside the array",
+        "isCorrect": false,
+        "explanation": "React Native safely ignores falsy values in style arrays."
+      },
+      {
+        "id": "d",
+        "text": "React Native averages the three padding values",
+        "isCorrect": false,
+        "explanation": "Style keys override; they are never averaged."
+      }
+    ],
+    "tags": [
+      "stylesheet",
+      "styling",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 101
+  },
+  {
+    "id": "rn-q-102",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-images",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which `<Image>` `resizeMode` fills the entire box while keeping aspect ratio, cropping edges that overflow?",
+    "shortExplanation": "`cover` fills the frame completely without stretching, cropping any excess.",
+    "detailedExplanation": "`contain` fits the whole image inside the box (leaving empty bars if ratios differ). `stretch` distorts the image to match width and height. `cover` is the standard choice for avatars and hero banners.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`contain`",
+        "isCorrect": false,
+        "explanation": "`contain` shows the full image and may leave blank margins."
+      },
+      {
+        "id": "b",
+        "text": "`cover`",
+        "isCorrect": true,
+        "explanation": "Scales uniformly to fill the box and clips overflow."
+      },
+      {
+        "id": "c",
+        "text": "`stretch`",
+        "isCorrect": false,
+        "explanation": "Ignores aspect ratio and distorts the image."
+      },
+      {
+        "id": "d",
+        "text": "`center`",
+        "isCorrect": false,
+        "explanation": "Centers the image without scaling it up to fill larger boxes."
+      }
+    ],
+    "tags": [
+      "image",
+      "resizemode",
+      "ui",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 102
+  },
+  {
+    "id": "rn-q-103",
+    "technologyId": "react-native",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "rn-core-components",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which prop disables iOS/Android automatic uppercase for email inputs in `<TextInput>`?",
+    "shortExplanation": "`autoCapitalize=\"none\"`.",
+    "detailedExplanation": "By default, mobile keyboards capitalize the first letter of input fields (`sentences`), which breaks email addresses and usernames unless you pass `autoCapitalize=\"none\"` and `autoCorrect={false}`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`textTransform=\"lowercase\"`",
+        "isCorrect": false,
+        "explanation": "Does not control the mobile keyboard shift key on React Native."
+      },
+      {
+        "id": "b",
+        "text": "`autoCapitalize=\"none\"`",
+        "isCorrect": true,
+        "explanation": "Keeps the keyboard lowercase from the first character."
+      },
+      {
+        "id": "c",
+        "text": "`keyboardType=\"text\"`",
+        "isCorrect": false,
+        "explanation": "Invalid/non-standard value; use `email-address` for email."
+      },
+      {
+        "id": "d",
+        "text": "`multiline={false}`",
+        "isCorrect": false,
+        "explanation": "Only restricts input to a single line."
+      }
+    ],
+    "tags": [
+      "textinput",
+      "forms",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 103
+  },
+  {
+    "id": "rn-q-104",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-platform-specific",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "When should you use `Platform.select()` vs separate `.ios.js` / `.android.js` files?",
+    "shortExplanation": "Use `Platform.select()` for tiny tweaks (like padding or shadows); use `.ios.js` / `.android.js` when an entire component behaves differently per OS.",
+    "detailedExplanation": "Platform file extensions let Metro bundle only the matching file per OS, keeping complex native-specific code clean and readable without messy `if/else` blocks.",
+    "tags": [
+      "platform-specific",
+      "metro",
+      "comparison"
+    ],
+    "estimatedMinutes": 3,
+    "order": 104
+  },
+  {
+    "id": "rn-q-105",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-sectionlist",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "What shape must each group object inside `SectionList` `sections` have?",
+    "shortExplanation": "Each group needs a `data` array containing that section’s rows, plus any custom header fields like `title`.",
+    "detailedExplanation": "`SectionList` reads `section.data` to render and virtualize rows under each heading. Custom fields such as `title` or `id` are passed directly into `renderSectionHeader({ section })`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`{ heading, items: [...] }`",
+        "isCorrect": false,
+        "explanation": "React Native specifically looks for the `data` array key, not `items`."
+      },
+      {
+        "id": "b",
+        "text": "`{ title, data: [...] }`",
+        "isCorrect": true,
+        "explanation": "`data` is required for each section object in `SectionList`."
+      },
+      {
+        "id": "c",
+        "text": "A flat array of strings",
+        "isCorrect": false,
+        "explanation": "Flat arrays belong in `FlatList`, not `SectionList`."
+      },
+      {
+        "id": "d",
+        "text": "`{ rows: [...], label }`",
+        "isCorrect": false,
+        "explanation": "Without a `data` key, `SectionList` throws or renders empty sections."
+      }
+    ],
+    "tags": [
+      "sectionlist",
+      "lists",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 105
+  },
+  {
+    "id": "rn-q-106",
+    "technologyId": "react-native",
+    "categoryId": "coding-problems",
+    "topicId": "rn-storage",
+    "type": "practical-implementation",
+    "difficulty": "intermediate",
+    "prompt": "Write a reusable `useAsyncStorage(key, initialValue)` hook that safely loads, parses, and saves JSON state.",
+    "shortExplanation": "Read once inside `useEffect` with an unmount guard, parse inside `try/catch`, and expose `[value, saveValue, loading]`.",
+    "detailedExplanation": "Always wrap `JSON.parse` in `try/catch` so corrupted saved data falls back cleanly to `initialValue` instead of crashing the screen.",
+    "codeExamples": [
+      {
+        "id": "rn-q-106-ex",
+        "title": "useAsyncStorage hook",
+        "language": "jsx",
+        "code": "function useAsyncStorage(key, initialValue) {\n  const [value, setValue] = useState(initialValue);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    let active = true;\n    AsyncStorage.getItem(key)\n      .then((raw) => {\n        if (active && raw !== null) setValue(JSON.parse(raw));\n      })\n      .catch(() => {})\n      .finally(() => { if (active) setLoading(false); });\n    return () => { active = false; };\n  }, [key]);\n\n  const saveValue = useCallback(async (next) => {\n    setValue(next);\n    await AsyncStorage.setItem(key, JSON.stringify(next));\n  }, [key]);\n\n  return [value, saveValue, loading];\n}"
+      }
+    ],
+    "tags": [
+      "async-storage",
+      "custom-hooks",
+      "practical-implementation"
+    ],
+    "estimatedMinutes": 7,
+    "order": 106
+  },
+  {
+    "id": "rn-q-107",
+    "technologyId": "react-native",
+    "categoryId": "coding-problems",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "practical-implementation",
+    "difficulty": "intermediate",
+    "prompt": "Implement a paginated `FlatList` with pull-to-refresh, footer loader, and duplicate-page protection.",
+    "shortExplanation": "Track `loadingMore` and `hasMore` guards so `onEndReached` never fetches the same page twice.",
+    "detailedExplanation": "`onEndReached` can fire multiple times while a user bounces near the bottom. Guarding with `if (loadingMore || !hasMore) return;` prevents duplicate API requests.",
+    "codeExamples": [
+      {
+        "id": "rn-q-107-ex",
+        "title": "Paginated FlatList pattern",
+        "language": "jsx",
+        "code": "function FeedList({ items, loadingMore, refreshing, hasMore, onRefresh, onLoadMore }) {\n  const handleEnd = useCallback(() => {\n    if (!loadingMore && hasMore) onLoadMore();\n  }, [loadingMore, hasMore, onLoadMore]);\n\n  return (\n    <FlatList\n      data={items}\n      keyExtractor={(item) => item.id}\n      renderItem={({ item }) => <FeedRow item={item} />}\n      refreshing={refreshing}\n      onRefresh={onRefresh}\n      onEndReached={handleEnd}\n      onEndReachedThreshold={0.4}\n      ListFooterComponent={loadingMore ? <ActivityIndicator /> : null}\n      ListEmptyComponent={<Text>No items found.</Text>}\n    />\n  );\n}"
+      }
+    ],
+    "tags": [
+      "flatlist",
+      "pagination",
+      "machine-coding"
+    ],
+    "estimatedMinutes": 7,
+    "order": 107
+  },
+  {
+    "id": "rn-q-108",
+    "technologyId": "react-native",
+    "categoryId": "system-design",
+    "topicId": "rn-offline-handling",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "In React Native, why isn’t checking `NetInfo` `isConnected === true` enough to assume API calls will succeed?",
+    "shortExplanation": "A phone can be connected to Wi-Fi with no internet (captive portal, weak router, or API outage) — check `isInternetReachable` AND handle real request timeouts gracefully.",
+    "detailedExplanation": "Always pair connectivity hints with defensive fetch handling: short timeouts, clear offline retry banners, and keeping previously cached content visible on screen.",
+    "tags": [
+      "offline",
+      "netinfo",
+      "networking",
+      "scenario"
+    ],
+    "estimatedMinutes": 4,
+    "order": 108
+  },
+  {
+    "id": "rn-q-109",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-textinput",
+    "type": "practical-implementation",
+    "difficulty": "intermediate",
+    "prompt": "How do you jump focus from an Email `<TextInput>` directly to a Password `<TextInput>` when the user taps \"Next\" on the keyboard?",
+    "shortExplanation": "Set `returnKeyType=\"next\"` and `onSubmitEditing={() => passwordRef.current?.focus()}` on the email field.",
+    "detailedExplanation": "Use `submitBehavior=\"submit\"` (or `blurOnSubmit={false}` on older RN) so the keyboard stays open smoothly instead of flashing down and back up between fields.",
+    "tags": [
+      "textinput",
+      "keyboard",
+      "forms",
+      "ux"
+    ],
+    "estimatedMinutes": 4,
+    "order": 109
+  },
+  {
+    "id": "rn-q-110",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-screen-lifecycle",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why doesn’t `useEffect(..., [])` re-run when a user switches from Tab A to Tab B and comes back to Tab A?",
+    "shortExplanation": "Tab navigators keep inactive tab screens **mounted** in memory — returning triggers focus, not a new mount.",
+    "detailedExplanation": "Use `useFocusEffect` (from React Navigation / Expo Router) wrapped in `useCallback` to re-fetch or start listeners whenever a tab screen regains focus.",
+    "tags": [
+      "navigation",
+      "focus",
+      "debugging"
+    ],
+    "estimatedMinutes": 4,
+    "order": 110
+  },
+  {
+    "id": "rn-q-111",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-view-text",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "How do you support users with large system font settings without breaking compact button or header layouts?",
+    "shortExplanation": "Keep `allowFontScaling` enabled by default and cap extreme sizes cleanly with `maxFontSizeMultiplier` only on tight chrome.",
+    "detailedExplanation": "Never blindly set `allowFontScaling={false}` across your app — it harms accessibility. Let body text scale freely, allow headers/rows to wrap (`flexShrink: 1`), and reserve `maxFontSizeMultiplier={1.3}` strictly for fixed tab bars or compact badges.",
+    "tags": [
+      "accessibility",
+      "font-scaling",
+      "ui"
+    ],
+    "estimatedMinutes": 4,
+    "order": 111
+  },
+  {
+    "id": "rn-q-112",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-android-ios-diff",
+    "type": "multiple-choice",
+    "difficulty": "intermediate",
+    "prompt": "On a dark-background screen, which `StatusBar` `barStyle` makes clock and battery icons readable?",
+    "shortExplanation": "`barStyle=\"light-content\"` draws white icons on dark backgrounds.",
+    "detailedExplanation": "Always match `barStyle` to the top background surface (`light-content` for dark themes, `dark-content` for light themes) so system icons never disappear.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`barStyle=\"dark-content\"`",
+        "isCorrect": false,
+        "explanation": "Draws dark icons that become nearly invisible against dark headers."
+      },
+      {
+        "id": "b",
+        "text": "`barStyle=\"light-content\"`",
+        "isCorrect": true,
+        "explanation": "Draws crisp light/white status icons over dark backgrounds."
+      },
+      {
+        "id": "c",
+        "text": "`hidden={true}`",
+        "isCorrect": false,
+        "explanation": "Hides the status bar instead of making icons legible."
+      },
+      {
+        "id": "d",
+        "text": "`translucent={false}`",
+        "isCorrect": false,
+        "explanation": "Controls layout overlap on Android, not icon foreground color."
+      }
+    ],
+    "tags": [
+      "statusbar",
+      "theming",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 112
+  },
+  {
+    "id": "rn-q-113",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-deep-linking",
+    "type": "scenario-based",
+    "difficulty": "intermediate",
+    "prompt": "What is the difference between a custom URL scheme (`zoka://`) and Universal Links / App Links (`https://`)?",
+    "shortExplanation": "Custom schemes work without domain verification but can collide with other apps and fail in browsers; Universal/App Links verify domain ownership and fall back gracefully to the website.",
+    "detailedExplanation": "Production apps prefer HTTPS Universal Links (iOS `apple-app-site-association`) and App Links (Android `assetlinks.json`) so shared links open the app if installed or the web page if not.",
+    "tags": [
+      "deep-linking",
+      "universal-links",
+      "navigation"
+    ],
+    "estimatedMinutes": 4,
+    "order": 113
+  },
+  {
+    "id": "rn-q-114",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-flatlist-scrollview",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "A 1,500-item catalog `FlatList` drops frames and shows blank white gaps on mid-range Android phones. Walk through your exact optimization plan.",
+    "shortExplanation": "Measure first, add `getItemLayout` for fixed rows, stabilize `renderItem`/`keyExtractor`, memoize row cards, tune `windowSize`/`maxToRenderPerBatch`, optimize images, or switch to FlashList.",
+    "detailedExplanation": "Check row render counts in React Profiler and JS frame drops first. Fix inline anonymous props, avoid heavy shadows/overdraw, add `expo-image` for disk caching + downsampling, tune `initialNumToRender` to match ~1 viewport, and adopt `FlashList` when heterogeneous recycling is needed.",
+    "tags": [
+      "flatlist",
+      "performance",
+      "android",
+      "scenario"
+    ],
+    "estimatedMinutes": 7,
+    "order": 114
+  },
+  {
+    "id": "rn-q-115",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-hermes",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "Why must `runtimeVersion` be set carefully when shipping Expo **EAS Update** (OTA) bundles with Hermes?",
+    "shortExplanation": "OTA JS bundles compiled to Hermes bytecode can crash older native binaries if the Hermes or native module versions don’t match.",
+    "detailedExplanation": "`runtimeVersion` tags every native build with a contract fingerprint. EAS Update delivers an OTA update *only* to devices running a matching `runtimeVersion`, preventing incompatible bytecode or missing native TurboModules from crashing on launch.",
+    "tags": [
+      "expo",
+      "eas-update",
+      "hermes",
+      "runtime-version"
+    ],
+    "estimatedMinutes": 5,
+    "order": 115
+  },
+  {
+    "id": "rn-q-116",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-bridge-jsi",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare the **Classic Bridge** and **JSI** across serialization, thread timing, and engine coupling.",
+    "shortExplanation": "Bridge serialized batched JSON asynchronously and bound tightly to JS execution queues; JSI exposes direct C++ `HostObject` references with optional synchronous calls.",
+    "detailedExplanation": "Because JSI removes JSON stringifying/parsing, JS can share binary buffers zero-copy, call native methods synchronously when appropriate (like layout measurement), and stay decoupled from a specific JS engine (allowing Hermes cleanly).",
+    "tags": [
+      "bridge",
+      "jsi",
+      "new-architecture",
+      "comparison"
+    ],
+    "estimatedMinutes": 5,
+    "order": 116
+  },
+  {
+    "id": "rn-q-117",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-android-ios-diff",
+    "type": "debugging",
+    "difficulty": "senior",
+    "prompt": "Android hardware Back button closes the entire app instead of navigating back or closing an open modal. How do you fix it?",
+    "shortExplanation": "Handle `BackHandler.addEventListener(\"hardwareBackPress\", ...)`, return `true` when you consume the press (close modal/step back), and remove the listener on cleanup.",
+    "detailedExplanation": "React Navigation handles screen stack pops automatically, but custom overlays, multi-step wizards, and drawers need an explicit `BackHandler` returning `true` to prevent exiting the app.",
+    "tags": [
+      "android",
+      "backhandler",
+      "navigation",
+      "debugging"
+    ],
+    "estimatedMinutes": 4,
+    "order": 117
+  },
+  {
+    "id": "rn-q-118",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-storage",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Choose the right React Native persistence tool for these 4 items: (1) JWT refresh token, (2) user theme preference, (3) hot feature-flag reads on startup, (4) 50,000 searchable offline catalog rows.",
+    "shortExplanation": "(1) `SecureStore`, (2) `AsyncStorage`, (3) `MMKV`, (4) `SQLite`.",
+    "detailedExplanation": "Matching storage to security, speed, and query needs avoids both security vulnerabilities (tokens in plaintext `AsyncStorage`) and startup slowdowns (parsing huge JSON blobs instead of indexed SQLite queries).",
+    "tags": [
+      "storage",
+      "mmkv",
+      "securestore",
+      "sqlite",
+      "comparison"
+    ],
+    "estimatedMinutes": 5,
+    "order": 118
+  },
+  {
+    "id": "rn-q-119",
+    "technologyId": "react-native",
+    "categoryId": "real-world-scenarios",
+    "topicId": "rn-forms-validation",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "How do you handle a long checkout form on both iOS and Android so the active input and inline validation errors are never hidden by the keyboard?",
+    "shortExplanation": "Use `KeyboardAvoidingView` (`behavior=\"padding\"` on iOS), a scrollable container with `keyboardShouldPersistTaps=\"handled\"`, focus chaining, and scroll-to-first-error on submit.",
+    "detailedExplanation": "Android handles `windowSoftInputMode=\"adjustResize\"` natively in many setups, whereas iOS needs `KeyboardAvoidingView` with safe-area offset (`keyboardVerticalOffset`). Setting `keyboardShouldPersistTaps=\"handled\"` ensures tapping Submit works on the first tap without dismissing the keyboard first.",
+    "tags": [
+      "forms",
+      "keyboard",
+      "ux",
+      "ios",
+      "android"
+    ],
+    "estimatedMinutes": 5,
+    "order": 119
+  },
+  {
+    "id": "rn-q-120",
+    "technologyId": "react-native",
+    "categoryId": "ui-and-layout",
+    "topicId": "rn-flexbox",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "Compare React Native `LayoutAnimation` vs Reanimated Layout Transitions when animating dynamic list insertions and Flexbox reflows.",
+    "shortExplanation": "`LayoutAnimation` animates the *entire* next native layout pass automatically with minimal JS, but offers limited interruption/control; Reanimated gives fine-grained, cancelable per-element transitions across Android, iOS, and Web.",
+    "detailedExplanation": "`LayoutAnimation.configureNext()` is convenient for simple expands/collapses, yet can animate unrelated views that resize simultaneously. Reanimated `entering`/`exiting`/`layout` modifiers scope animations cleanly to specific rows with predictable spring physics.",
+    "tags": [
+      "animations",
+      "layout-animation",
+      "reanimated",
+      "comparison"
+    ],
+    "estimatedMinutes": 6,
+    "order": 120
+  },
+  {
+    "id": "rn-q-121",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-architecture",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How do **Expo Config Plugins** replace manual edits to `Info.plist`, `AndroidManifest.xml`, and `build.gradle` in a CNG workflow?",
+    "shortExplanation": "Config plugins are pure JS transforms run during `expo prebuild` that apply deterministic native configuration changes on top of freshly generated `ios/` and `android/` folders.",
+    "detailedExplanation": "Instead of hand-editing native files and fighting merge conflicts on every SDK upgrade, teams express permissions, entitlements, and SDK keys inside reusable plugins declared in `app.json` / `app.config.js`.",
+    "tags": [
+      "expo",
+      "config-plugins",
+      "cng",
+      "architecture"
+    ],
+    "estimatedMinutes": 6,
+    "order": 121
+  },
+  {
+    "id": "rn-q-122",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-debugging",
+    "type": "scenario-based",
+    "difficulty": "expert",
+    "prompt": "A production release crashes 2% of Android users with native `SIGSEGV` in a third-party library, but zero JS errors show in Sentry. How do you triage it?",
+    "shortExplanation": "Inspect symbolicated native crash stacks (Play Console / Crashlytics / `adb logcat`), correlate OS version & ABI, isolate the TurboModule/native SDK version, and ship a targeted native rollback or hotfix.",
+    "detailedExplanation": "JS error boundaries never catch C++/Java/Kotlin crashes. Ensure ProGuard mapping files and NDK debug symbols are uploaded per release, check whether the crash aligns with low-RAM devices (OOM kill vs SIGSEGV), and verify whether Hermes or New Architecture interop changed in that release.",
+    "tags": [
+      "crashes",
+      "android",
+      "ndk",
+      "production",
+      "debugging"
+    ],
+    "estimatedMinutes": 8,
+    "order": 122
+  },
+  {
+    "id": "rn-q-123",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-release-builds",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "Design a **multi-environment build pipeline** (`dev`, `staging`, `prod`) so QA testers can install Staging and Production side-by-side on the same phone.",
+    "shortExplanation": "Use distinct bundle IDs / package names (`com.app.dev`, `com.app.staging`, `com.app`), distinct app names/icons, environment-scoped API URLs, and separate signing/EAS Update channels.",
+    "detailedExplanation": "With `app.config.js`, drive `ios.bundleIdentifier`, `android.package`, icon badge, and deep-link scheme from `APP_VARIANT`. Never embed real server secrets inside client JS bundles — treat anything bundled into the app as publicly inspectable.",
+    "tags": [
+      "ci-cd",
+      "environments",
+      "release-builds",
+      "architecture"
+    ],
+    "estimatedMinutes": 7,
+    "order": 123
+  },
+  {
+    "id": "rn-q-124",
+    "technologyId": "react-native",
+    "categoryId": "performance-optimization",
+    "topicId": "rn-images",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "Why can displaying twenty `4000×3000` remote photos inside `200×150` thumbnails crash Android with `OutOfMemoryError`?",
+    "shortExplanation": "Image RAM depends on **decoded pixel dimensions**, not compressed JPEG file size — one `4000×3000` RGBA bitmap uses ~`48 MB` of RAM (`20 × 48 MB ≈ 960 MB`!).",
+    "detailedExplanation": "Fix at two layers: (1) request appropriately sized CDN thumbnails (`?w=400&h=300`), and (2) use `expo-image` (or Glide/SDWebImage downsampling) so bitmaps decode strictly at target view dimensions with aggressive LRU memory eviction.",
+    "tags": [
+      "images",
+      "oom",
+      "android",
+      "memory",
+      "performance"
+    ],
+    "estimatedMinutes": 6,
+    "order": 124
+  },
+  {
+    "id": "rn-q-125",
+    "technologyId": "react-native",
+    "categoryId": "framework-internals",
+    "topicId": "rn-hermes",
+    "type": "multiple-choice",
+    "difficulty": "expert",
+    "prompt": "How does **Hermes** handle JavaScript parsing and compilation in production mobile builds?",
+    "shortExplanation": "Hermes compiles JavaScript **ahead-of-time (AOT)** into compact bytecode during the build so the app skips heavy runtime parsing on launch.",
+    "detailedExplanation": "Instead of shipping plain JS text and parsing/JIT-compiling on every cold start, Hermes loads memory-mapped `.hbc` bytecode directly — cutting startup time and RAM footprint significantly on Android.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compiles JS directly into ARM64 native machine code at runtime using JIT",
+        "isCorrect": false,
+        "explanation": "Hermes intentionally avoids JIT compilation on mobile."
+      },
+      {
+        "id": "b",
+        "text": "Precompiles JS into compact bytecode ahead-of-time during bundling",
+        "isCorrect": true,
+        "explanation": "AOT bytecode skips runtime parsing and improves cold start & memory."
+      },
+      {
+        "id": "c",
+        "text": "Sends JS to a remote cloud worker for execution",
+        "isCorrect": false,
+        "explanation": "Hermes runs locally inside the mobile app process."
+      },
+      {
+        "id": "d",
+        "text": "Converts JSX into WebAssembly automatically",
+        "isCorrect": false,
+        "explanation": "React Native executes Hermes bytecode, not WebAssembly."
+      }
+    ],
+    "tags": [
+      "hermes",
+      "bytecode",
+      "startup",
+      "mcq"
+    ],
+    "estimatedMinutes": 4,
+    "order": 125
+  },
+  {
+    "id": "rn-q-126",
+    "technologyId": "react-native",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "rn-architecture",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How would you architect a shared **Design System & Theming Layer** for a React Native app targeting light/dark mode, tablets, and RTL languages?",
+    "shortExplanation": "Centralize semantic color/spacing/type tokens via Theme Context, use logical layout properties (`marginStart`/`paddingEnd`, `start`/`end`), and build accessible primitive components.",
+    "detailedExplanation": "Replace hardcoded `marginLeft`/`marginRight` with `marginStart`/`marginEnd` so `I18nManager.isRTL` mirrors screens automatically. Derive breakpoints from `useWindowDimensions()`, avoid scattering raw hex codes in screens, and enforce contrast ratios + touch target minimums (`44×44`pt) inside primitives.",
+    "tags": [
+      "design-system",
+      "theming",
+      "rtl",
+      "architecture"
+    ],
+    "estimatedMinutes": 7,
+    "order": 126
+  },
+  {
+    "id": "rn-q-127",
+    "technologyId": "react-native",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "rn-flexbox",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "When supporting Arabic or Hebrew (RTL) in React Native, why do `marginLeft` and `left` icons appear on the wrong side — and how do you fix them cleanly?",
+    "shortExplanation": "Directional props (`marginLeft`, `paddingRight`, `left`) stay pinned physically; logical props (`marginStart`, `paddingEnd`, `start`) flip automatically under `I18nManager.isRTL`.",
+    "detailedExplanation": "Also mirror directional icons (like back/forward arrows) using `transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }]`, and remember that changing `I18nManager.forceRTL()` requires a full app restart to take effect across native views.",
+    "tags": [
+      "rtl",
+      "i18n",
+      "flexbox",
+      "debugging"
+    ],
+    "estimatedMinutes": 5,
+    "order": 127
   }
 ]

@@ -1783,5 +1783,745 @@
     ],
     "estimatedMinutes": 7,
     "order": 97
+  },
+  {
+    "id": "react-q-098",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-jsx",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Why can’t you write an `if (...) { ... }` statement directly inside JSX curly braces `{}`?",
+    "shortExplanation": "JSX curly braces only accept JavaScript **expressions** that produce a value, not statements like `if` or `for`.",
+    "detailedExplanation": "Inside `{ }`, React compiles the expression directly into an argument passed to the `jsx()` function call. Use a ternary (`cond ? a : b`), logical `&&` (with boolean conditions), or compute a variable before `return`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "JSX strips out the `if` keyword during compilation",
+        "isCorrect": false,
+        "explanation": "JSX simply requires expressions inside `{}` arguments."
+      },
+      {
+        "id": "b",
+        "text": "Curly braces `{}` only allow JavaScript expressions that evaluate to a value, not statements",
+        "isCorrect": true,
+        "explanation": "Expressions like ternaries or `map()` evaluate to values; `if`/`for` statements do not."
+      },
+      {
+        "id": "c",
+        "text": "React forbids conditional UI inside components",
+        "isCorrect": false,
+        "explanation": "Conditional rendering is a core React pattern."
+      },
+      {
+        "id": "d",
+        "text": "`if` only works inside class components",
+        "isCorrect": false,
+        "explanation": "You can use `if` in any function component *outside* the JSX return expression."
+      }
+    ],
+    "tags": [
+      "jsx",
+      "expressions",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 98
+  },
+  {
+    "id": "react-q-099",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-jsx",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "In JSX, how should you write the HTML attributes `class`, `for`, and inline `style=\"font-size: 16px\"`?",
+    "shortExplanation": "Use `className`, `htmlFor`, and an object `style={{ fontSize: 16 }}`.",
+    "detailedExplanation": "JSX is JavaScript under the hood, where `class` and `for` are reserved keywords. Inline `style` takes a camelCased JS object rather than a raw CSS string, and numeric pixel properties like `fontSize: 16` default to `px`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`class`, `for`, and `style=\"font-size: 16px\"`",
+        "isCorrect": false,
+        "explanation": "Matches raw HTML, not JSX prop syntax."
+      },
+      {
+        "id": "b",
+        "text": "`className`, `htmlFor`, and `style={{ fontSize: 16 }}`",
+        "isCorrect": true,
+        "explanation": "Correct JSX camelCase and object-style conventions."
+      },
+      {
+        "id": "c",
+        "text": "`cssClass`, `labelFor`, and `style={{ \"font-size\": 16 }}`",
+        "isCorrect": false,
+        "explanation": "Not standard React prop names."
+      },
+      {
+        "id": "d",
+        "text": "`className`, `for`, and `style=\"fontSize: 16\"`",
+        "isCorrect": false,
+        "explanation": "`for` should be `htmlFor` and `style` must be an object."
+      }
+    ],
+    "tags": [
+      "jsx",
+      "attributes",
+      "styling",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 99
+  },
+  {
+    "id": "react-q-100",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-events",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "Inside a React click handler on a `<button>` containing an `<svg>` icon, what is the difference between `e.target` and `e.currentTarget`?",
+    "shortExplanation": "`e.target` is the exact element clicked (maybe the inner `<svg>`); `e.currentTarget` is the element that owns the `onClick` handler (`<button>`).",
+    "detailedExplanation": "When reading `data-*` attributes or focus info from a button containing icons or spans, rely on `e.currentTarget` so inner clicks don’t return unexpected child elements.",
+    "tags": [
+      "events",
+      "synthetic-event",
+      "comparison"
+    ],
+    "estimatedMinutes": 3,
+    "order": 100
+  },
+  {
+    "id": "react-q-101",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "debugging",
+    "difficulty": "beginner",
+    "prompt": "How do you update a nested field like `user.address.city` in React state without overwriting `user.name` or mutating state?",
+    "shortExplanation": "Spread every level along the changed path: `setUser((u) => ({ ...u, address: { ...u.address, city: \"Pune\" } }))`.",
+    "detailedExplanation": "Object spread `{ ...u }` is only a **shallow** copy. Mutating `u.address.city = \"Pune\"` directly changes the existing nested object reference. Spreading each nested level along the updated path keeps React state immutable.",
+    "codeExamples": [
+      {
+        "id": "react-q-101-ex",
+        "title": "Immutable nested object state update",
+        "language": "jsx",
+        "code": "setUser((prev) => ({\n  ...prev,\n  address: {\n    ...prev.address,\n    city: \"Pune\",\n  },\n}));"
+      }
+    ],
+    "tags": [
+      "usestate",
+      "immutability",
+      "nested-state",
+      "debugging"
+    ],
+    "estimatedMinutes": 3,
+    "order": 101
+  },
+  {
+    "id": "react-q-102",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "If `count` starts at `0`, what is `count` after calling `setCount(count + 1)` three times in one click handler vs `setCount((c) => c + 1)` three times?",
+    "shortExplanation": "Direct value produces `1`; functional updater produces `3`.",
+    "detailedExplanation": "All three `setCount(count + 1)` calls capture the same snapshot `count = 0`, queuing `1, 1, 1`. Passing an updater function `(c) => c + 1` receives the latest queued value each time: `0 → 1 → 2 → 3`.",
+    "codeExamples": [
+      {
+        "id": "react-q-102-ex",
+        "title": "Snapshot vs functional updater",
+        "language": "jsx",
+        "code": "// Ends at 1:\nsetCount(count + 1);\nsetCount(count + 1);\nsetCount(count + 1);\n\n// Ends at 3:\nsetCount((c) => c + 1);\nsetCount((c) => c + 1);\nsetCount((c) => c + 1);"
+      }
+    ],
+    "tags": [
+      "usestate",
+      "batching",
+      "output-based"
+    ],
+    "estimatedMinutes": 3,
+    "order": 102
+  },
+  {
+    "id": "react-q-103",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-use-state",
+    "type": "debugging",
+    "difficulty": "beginner",
+    "prompt": "Why does pushing directly into state (`items.push(\"New\"); setItems(items);`) fail to update the screen?",
+    "shortExplanation": "Because `items` keeps the exact same array reference, so React thinks nothing changed and skips the redraw.",
+    "detailedExplanation": "React compares old and new state with `Object.is()`. Mutating the existing array returns the same reference. Always pass a brand-new array (`setItems((prev) => [...prev, \"New\"])`).",
+    "codeExamples": [
+      {
+        "id": "react-q-103-ex",
+        "title": "Immutable array state update",
+        "language": "jsx",
+        "code": "// Broken:\nitems.push(\"New\");\nsetItems(items);\n\n// Correct:\nsetItems((prev) => [...prev, \"New\"]);"
+      }
+    ],
+    "tags": [
+      "usestate",
+      "immutability",
+      "debugging"
+    ],
+    "estimatedMinutes": 3,
+    "order": 103
+  },
+  {
+    "id": "react-q-104",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-lifting-state",
+    "type": "scenario-based",
+    "difficulty": "beginner",
+    "prompt": "Two sibling components (a search box and a results list) need the same search query. Where should that state live?",
+    "shortExplanation": "Lift `query` up to their closest common parent and pass it down as props.",
+    "detailedExplanation": "When both siblings read from the parent’s `query` state, typing in the search box updates the parent and immediately refreshes the results list with the exact same value.",
+    "tags": [
+      "lifting-state",
+      "composition",
+      "scenario"
+    ],
+    "estimatedMinutes": 3,
+    "order": 104
+  },
+  {
+    "id": "react-q-105",
+    "technologyId": "react",
+    "categoryId": "ui-and-layout",
+    "topicId": "react-forms",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which prop binds a controlled React checkbox (`<input type=\"checkbox\" />`) to boolean state?",
+    "shortExplanation": "Use `checked={isEnabled}` with `onChange={(e) => setIsEnabled(e.target.checked)}`.",
+    "detailedExplanation": "Text inputs use `value` / `e.target.value`, whereas checkboxes and radio buttons reflect boolean state through `checked` and `e.target.checked`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`value={isEnabled}` and `e.target.value`",
+        "isCorrect": false,
+        "explanation": "`e.target.value` defaults to `\"on\"` for checkboxes regardless of checked state."
+      },
+      {
+        "id": "b",
+        "text": "`checked={isEnabled}` and `e.target.checked`",
+        "isCorrect": true,
+        "explanation": "Correct controlled binding for checkboxes."
+      },
+      {
+        "id": "c",
+        "text": "`selected={isEnabled}`",
+        "isCorrect": false,
+        "explanation": "Not a standard HTML/React checkbox prop."
+      },
+      {
+        "id": "d",
+        "text": "`defaultChecked={isEnabled}`",
+        "isCorrect": false,
+        "explanation": "`defaultChecked` makes the checkbox *uncontrolled*."
+      }
+    ],
+    "tags": [
+      "forms",
+      "checkbox",
+      "controlled-inputs",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 105
+  },
+  {
+    "id": "react-q-106",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-components",
+    "type": "conceptual",
+    "difficulty": "beginner",
+    "prompt": "What is the `children` prop in React and how does it help build reusable wrapper components?",
+    "shortExplanation": "`children` automatically holds whatever JSX you place between a component’s opening and closing tags.",
+    "detailedExplanation": "Using `children` lets you design flexible shells like `<Card>`, `<Dialog>`, or `<PageLayout>` that style and position arbitrary inner content without rigid prop lists.",
+    "tags": [
+      "components",
+      "children",
+      "composition"
+    ],
+    "estimatedMinutes": 2,
+    "order": 106
+  },
+  {
+    "id": "react-q-107",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-use-state",
+    "type": "comparison",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `useState(parseHugeJson())` and `useState(() => parseHugeJson())`?",
+    "shortExplanation": "Passing a function runs `parseHugeJson()` **only once** on mount; calling it directly re-runs the expensive function on every single render (even though React ignores the return value after mount).",
+    "detailedExplanation": "This is called **lazy state initialization**. Pass the function reference itself `useState(createInitialState)` or an arrow `useState(() => JSON.parse(localStorage.getItem(\"draft\")))` whenever initial state is expensive.",
+    "tags": [
+      "usestate",
+      "lazy-init",
+      "performance",
+      "comparison"
+    ],
+    "estimatedMinutes": 3,
+    "order": 107
+  },
+  {
+    "id": "react-q-108",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-custom-hooks",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a reusable `useLocalStorage(key, initialValue)` custom hook that handles corrupted JSON and missing `window` safely.",
+    "shortExplanation": "Use lazy `useState` guarded by `typeof window === \"undefined\"` and `try/catch`, and sync updates to `localStorage` cleanly.",
+    "detailedExplanation": "Guarding `window` avoids crashes during SSR, while `try/catch` protects against private-browsing quota errors or invalid stored JSON.",
+    "codeExamples": [
+      {
+        "id": "react-q-108-ex",
+        "title": "Safe useLocalStorage hook",
+        "language": "jsx",
+        "code": "function useLocalStorage(key, initialValue) {\n  const [value, setValue] = useState(() => {\n    if (typeof window === \"undefined\") return initialValue;\n    try {\n      const raw = window.localStorage.getItem(key);\n      return raw !== null ? JSON.parse(raw) : initialValue;\n    } catch {\n      return initialValue;\n    }\n  });\n\n  const setStored = useCallback((next) => {\n    setValue((prev) => {\n      const resolved = typeof next === \"function\" ? next(prev) : next;\n      try {\n        window.localStorage.setItem(key, JSON.stringify(resolved));\n      } catch {\n        // Ignore storage quota / private mode failures\n      }\n      return resolved;\n    });\n  }, [key]);\n\n  return [value, setStored];\n}"
+      }
+    ],
+    "tags": [
+      "custom-hooks",
+      "local-storage",
+      "coding"
+    ],
+    "estimatedMinutes": 6,
+    "order": 108
+  },
+  {
+    "id": "react-q-109",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-custom-hooks",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Build a `useClickOutside(ref, onOutside)` hook to dismiss dropdown menus and popovers.",
+    "shortExplanation": "Attach a `pointerdown` listener on `document`, ignore clicks inside `ref.current.contains(event.target)`, and remove the listener on cleanup.",
+    "detailedExplanation": "Using `pointerdown` handles both mouse and touch screens consistently. Checking `ref.current && !ref.current.contains(event.target)` ensures clicking options inside the menu won’t prematurely close it.",
+    "codeExamples": [
+      {
+        "id": "react-q-109-ex",
+        "title": "useClickOutside hook",
+        "language": "jsx",
+        "code": "function useClickOutside(ref, onOutside) {\n  useEffect(() => {\n    const handlePointer = (event) => {\n      if (!ref.current || ref.current.contains(event.target)) return;\n      onOutside(event);\n    };\n    document.addEventListener(\"pointerdown\", handlePointer);\n    return () => document.removeEventListener(\"pointerdown\", handlePointer);\n  }, [ref, onOutside]);\n}"
+      }
+    ],
+    "tags": [
+      "custom-hooks",
+      "useref",
+      "dropdown",
+      "coding"
+    ],
+    "estimatedMinutes": 5,
+    "order": 109
+  },
+  {
+    "id": "react-q-110",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-use-effect",
+    "type": "debugging",
+    "difficulty": "intermediate",
+    "prompt": "Why does React Strict Mode run `useEffect` twice on mount in development, and how should your code handle it?",
+    "shortExplanation": "Strict Mode intentionally runs mount → cleanup → mount in dev to catch missing cleanups early. Production runs it once.",
+    "detailedExplanation": "If running your effect twice causes duplicate sockets, double timers, or stuck loaders, add a proper cleanup function (`controller.abort()`, `clearInterval`, unsubscribe). Never disable Strict Mode just to hide the bug.",
+    "tags": [
+      "strict-mode",
+      "useeffect",
+      "debugging"
+    ],
+    "estimatedMinutes": 4,
+    "order": 110
+  },
+  {
+    "id": "react-q-111",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-components",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Build an accessible **Star Rating** component (`1..5`) supporting click selection and hover preview.",
+    "shortExplanation": "Keep `hovered` state alongside `value`; highlight every star `<= (hovered || value)` and render real `<button>` elements with `aria-label`.",
+    "detailedExplanation": "Common frontend machine-coding round exercise. Resetting `hovered` to `0` on `onMouseLeave` snaps the display cleanly back to the selected rating.",
+    "codeExamples": [
+      {
+        "id": "react-q-111-ex",
+        "title": "Interactive StarRating component",
+        "language": "jsx",
+        "code": "function StarRating({ value = 0, onChange, count = 5 }) {\n  const [hovered, setHovered] = useState(0);\n  const active = hovered || value;\n  return (\n    <div role=\"radiogroup\" aria-label=\"Rating\" onMouseLeave={() => setHovered(0)}>\n      {Array.from({ length: count }, (_, idx) => {\n        const star = idx + 1;\n        return (\n          <button\n            key={star}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={value === star}\n            aria-label={`${star} star${star > 1 ? \"s\" : \"\"}`}\n            onMouseEnter={() => setHovered(star)}\n            onClick={() => onChange(star)}\n          >\n            {star <= active ? \"★\" : \"☆\"}\n          </button>\n        );\n      })}\n    </div>\n  );\n}"
+      }
+    ],
+    "tags": [
+      "machine-coding",
+      "accessibility",
+      "coding"
+    ],
+    "estimatedMinutes": 7,
+    "order": 111
+  },
+  {
+    "id": "react-q-112",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-composition",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Implement an accessible `<Modal>` component that closes on the `Escape` key and when clicking the backdrop.",
+    "shortExplanation": "Listen for `keydown` (`Escape`) inside `useEffect` with cleanup; close on backdrop click only when `e.target === e.currentTarget`.",
+    "detailedExplanation": "Stopping inner clicks from closing the modal via `e.target === e.currentTarget` keeps forms and buttons inside usable. Add `role=\"dialog\"` and `aria-modal=\"true\"` for screen readers.",
+    "codeExamples": [
+      {
+        "id": "react-q-112-ex",
+        "title": "Keyboard & backdrop-safe Modal",
+        "language": "jsx",
+        "code": "function Modal({ open, onClose, children }) {\n  useEffect(() => {\n    if (!open) return undefined;\n    const onKey = (e) => { if (e.key === \"Escape\") onClose(); };\n    window.addEventListener(\"keydown\", onKey);\n    return () => window.removeEventListener(\"keydown\", onKey);\n  }, [open, onClose]);\n  if (!open) return null;\n  return (\n    <div role=\"dialog\" aria-modal=\"true\" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>\n      <div>{children}</div>\n    </div>\n  );\n}"
+      }
+    ],
+    "tags": [
+      "machine-coding",
+      "modal",
+      "accessibility",
+      "coding"
+    ],
+    "estimatedMinutes": 7,
+    "order": 112
+  },
+  {
+    "id": "react-q-113",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-hooks",
+    "type": "multiple-choice",
+    "difficulty": "intermediate",
+    "prompt": "Why can’t you call `useState` inside an `if` block?",
+    "shortExplanation": "React tracks Hooks by their **call order** on every render; skipping a Hook shifts all following Hooks.",
+    "detailedExplanation": "If render #1 calls Hooks `[stateA, effectB, stateC]` and render #2 skips `stateA`, React matches `effectB` to `stateA`’s saved slot and crashes or corrupts state.",
+    "options": [
+      {
+        "id": "a",
+        "text": "JavaScript syntax forbids calling functions inside `if`",
+        "isCorrect": false,
+        "explanation": "JS allows calling functions anywhere; this is a React rule."
+      },
+      {
+        "id": "b",
+        "text": "React matches Hook state across renders by exact call order",
+        "isCorrect": true,
+        "explanation": "Conditional Hooks break slot alignment between renders."
+      },
+      {
+        "id": "c",
+        "text": "`useState` only accepts constant initial values",
+        "isCorrect": false,
+        "explanation": "`useState` accepts any expression or initializer function."
+      },
+      {
+        "id": "d",
+        "text": "Hooks cannot be garbage collected inside blocks",
+        "isCorrect": false,
+        "explanation": "Memory is tied to the component fiber, not block scoping."
+      }
+    ],
+    "tags": [
+      "hooks",
+      "rules-of-hooks",
+      "mcq"
+    ],
+    "estimatedMinutes": 3,
+    "order": 113
+  },
+  {
+    "id": "react-q-114",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-use-reducer",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Write a pure `useReducer` reducer for an async data fetch that prevents impossible states (like `loading: true` and `error` both set).",
+    "shortExplanation": "Model status as a single enum string (`\"idle\" | \"loading\" | \"success\" | \"error\"`) inside one reducer function.",
+    "detailedExplanation": "Using explicit status transitions guarantees old errors clear when a retry begins and stale data flags never collide with loading indicators.",
+    "codeExamples": [
+      {
+        "id": "react-q-114-ex",
+        "title": "Fetch state machine reducer",
+        "language": "javascript",
+        "code": "function fetchReducer(state, action) {\n  switch (action.type) {\n    case \"FETCH_START\":\n      return { status: \"loading\", data: null, error: null };\n    case \"FETCH_SUCCESS\":\n      return { status: \"success\", data: action.payload, error: null };\n    case \"FETCH_ERROR\":\n      return { status: \"error\", data: null, error: action.error };\n    default:\n      return state;\n  }\n}\nconst s1 = fetchReducer({ status: \"idle\" }, { type: \"FETCH_START\" });\nconst s2 = fetchReducer(s1, { type: \"FETCH_SUCCESS\", payload: [1, 2] });\nconsole.log(s1.status, s2.status, s2.data.length);",
+        "expectedOutput": "loading success 2"
+      }
+    ],
+    "tags": [
+      "usereducer",
+      "state-machine",
+      "coding"
+    ],
+    "estimatedMinutes": 5,
+    "order": 114
+  },
+  {
+    "id": "react-q-115",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-data-fetching",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Build a machine-coding **Autocomplete Search** input with debouncing, request cancellation, and safe loading/empty states.",
+    "shortExplanation": "Combine a debounced query state with `AbortController` inside `useEffect` so stale slow replies never overwrite newer results.",
+    "detailedExplanation": "Frequently reported frontend machine-coding pattern. Interviewers look for debouncing, cancelling in-flight requests, guarding empty queries, and clear loading/error/empty UI states.",
+    "codeExamples": [
+      {
+        "id": "react-q-115-ex",
+        "title": "Autocomplete with debounce & AbortController",
+        "language": "jsx",
+        "code": "function SearchBox({ fetchItems }) {\n  const [query, setQuery] = useState(\"\");\n  const [items, setItems] = useState([]);\n  const [loading, setLoading] = useState(false);\n  const debounced = useDebounce(query.trim(), 250);\n\n  useEffect(() => {\n    if (!debounced) { setItems([]); return undefined; }\n    const ctrl = new AbortController();\n    setLoading(true);\n    fetchItems(debounced, ctrl.signal)\n      .then(setItems)\n      .catch((err) => { if (err.name !== \"AbortError\") setItems([]); })\n      .finally(() => { if (!ctrl.signal.aborted) setLoading(false); });\n    return () => ctrl.abort();\n  }, [debounced, fetchItems]);\n\n  return (\n    <div>\n      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder=\"Search...\" />\n      {loading ? <p>Loading...</p> : items.map((it) => <div key={it.id}>{it.name}</div>)}\n    </div>\n  );\n}"
+      }
+    ],
+    "tags": [
+      "machine-coding",
+      "autocomplete",
+      "abort-controller",
+      "coding"
+    ],
+    "estimatedMinutes": 10,
+    "order": 115
+  },
+  {
+    "id": "react-q-116",
+    "technologyId": "react",
+    "categoryId": "coding-problems",
+    "topicId": "react-composition",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Write a recursive `<FileExplorer node={tree} />` component that expands and collapses nested folders.",
+    "shortExplanation": "Track `open` state inside each folder node so expanding one folder doesn’t re-render unrelated branches.",
+    "detailedExplanation": "Colocating `open` state per folder keeps updates fast on large directory trees. Render leaf files directly and recurse on `node.children` only when `open` is `true`.",
+    "codeExamples": [
+      {
+        "id": "react-q-116-ex",
+        "title": "Recursive FileExplorer node",
+        "language": "jsx",
+        "code": "function FileNode({ node }) {\n  const [open, setOpen] = useState(false);\n  if (!node.children) return <div style={{ paddingLeft: 16 }}>📄 {node.name}</div>;\n  return (\n    <div style={{ paddingLeft: 12 }}>\n      <button onClick={() => setOpen((o) => !o)}>{open ? \"▾\" : \"▸\"} {node.name}</button>\n      {open ? node.children.map((child) => <FileNode key={child.id} node={child} />) : null}\n    </div>\n  );\n}"
+      }
+    ],
+    "tags": [
+      "machine-coding",
+      "recursion",
+      "file-explorer",
+      "coding"
+    ],
+    "estimatedMinutes": 8,
+    "order": 116
+  },
+  {
+    "id": "react-q-117",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-use-memo-callback",
+    "type": "comparison",
+    "difficulty": "senior",
+    "prompt": "Compare `startTransition` vs debouncing for keeping a search/filter UI responsive.",
+    "shortExplanation": "Debouncing delays starting work until typing pauses; `startTransition` starts work immediately at low priority and lets React interrupt it on new keystrokes.",
+    "detailedExplanation": "Use **debouncing** when you want to avoid spamming a **network API**. Use **`startTransition`** when filtering/rendering large **local** UI lists so fast devices update instantly and slower devices never freeze the input box.",
+    "tags": [
+      "transitions",
+      "debounce",
+      "performance",
+      "comparison"
+    ],
+    "estimatedMinutes": 5,
+    "order": 117
+  },
+  {
+    "id": "react-q-118",
+    "technologyId": "react",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "react-hooks",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What new capabilities do **ref cleanup functions** and **async `startTransition`** bring in React 19?",
+    "shortExplanation": "Ref callbacks can now return a cleanup function on unmount (replacing `null` checks), and `startTransition` supports `async` functions while automatically managing `isPending`.",
+    "detailedExplanation": "Returning `() => observer.disconnect()` directly from `ref={(el) => { ... }}` eliminates manual `if (el === null)` branches. Async transitions automatically keep `isPending` `true` until the awaited update resolves and commits.",
+    "tags": [
+      "react-19",
+      "ref-cleanup",
+      "transitions"
+    ],
+    "estimatedMinutes": 4,
+    "order": 118
+  },
+  {
+    "id": "react-q-119",
+    "technologyId": "react",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "react-error-boundaries",
+    "type": "scenario-based",
+    "difficulty": "senior",
+    "prompt": "After a React Error Boundary shows its fallback UI, how do you let the user click \"Try again\" or recover automatically when navigating to a new route?",
+    "shortExplanation": "Provide a reset callback that clears `hasError: false`, and pass a `resetKey` (such as `pathname`) to reset the boundary when the user moves to another screen.",
+    "detailedExplanation": "Once an Error Boundary enters error state, it stays stuck displaying the fallback until its own state resets or it remounts. Resetting on a **Retry** click or via `key={pathname}` / `componentDidUpdate` restores normal rendering without forcing a full page refresh.",
+    "tags": [
+      "error-boundaries",
+      "recovery",
+      "routing",
+      "scenario"
+    ],
+    "estimatedMinutes": 4,
+    "order": 119
+  },
+  {
+    "id": "react-q-120",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-components",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "In React Testing Library, why should tests query with `getByRole` / user interactions instead of internal state assertions or `getByTestId` everywhere?",
+    "shortExplanation": "Querying by ARIA roles tests the real contract users and screen readers depend on, so refactoring internals doesn’t break valid tests.",
+    "detailedExplanation": "Tests coupled to internal Hook state or private method names fail during harmless refactors while missing real accessibility regressions (like unclickable `<div>`s). Reserve `data-testid` strictly for elements with no accessible role or text.",
+    "tags": [
+      "testing",
+      "accessibility",
+      "architecture"
+    ],
+    "estimatedMinutes": 5,
+    "order": 120
+  },
+  {
+    "id": "react-q-121",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-use-effect",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "In what exact order do `useInsertionEffect`, `useLayoutEffect`, and `useEffect` run during a commit, and why does `useInsertionEffect` exist?",
+    "shortExplanation": "`useInsertionEffect` → DOM mutations → `useLayoutEffect` → browser paint → `useEffect`.",
+    "detailedExplanation": "`useInsertionEffect` exists for CSS-in-JS libraries to inject `<style>` rules *before* `useLayoutEffect` reads computed DOM dimensions, avoiding forced style recalculations and layout flicker. Application code should rarely call it directly.",
+    "tags": [
+      "useinsertioneffect",
+      "uselayouteffect",
+      "useeffect",
+      "internals"
+    ],
+    "estimatedMinutes": 6,
+    "order": 121
+  },
+  {
+    "id": "react-q-122",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-state-management",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How do you architect a React app’s state layers for a large e-commerce product with 100+ screens?",
+    "shortExplanation": "Split state into 4 distinct layers: local UI state, URL state (filters/pagination), server cache (TanStack Query), and a tiny global client store (Zustand/RTK).",
+    "detailedExplanation": "Putting API responses inside Redux balloons boilerplate and stale-data bugs. Let server-state tools handle caching, retries, deduplication, and invalidation. Put shareable filters/sort/tabs in URL search params. Keep modal/form state local. Reserve Context/Zustand for auth, cart, theme, and feature flags.",
+    "tags": [
+      "architecture",
+      "state-management",
+      "system-design"
+    ],
+    "estimatedMinutes": 8,
+    "order": 122
+  },
+  {
+    "id": "react-q-123",
+    "technologyId": "react",
+    "categoryId": "performance-optimization",
+    "topicId": "react-memo",
+    "type": "debugging",
+    "difficulty": "expert",
+    "prompt": "A developer wrapped `<ExpensiveChart data={data}>` in `React.memo`, yet it still re-renders every time the parent updates. List the 4 most likely causes.",
+    "shortExplanation": "New object/array props, inline arrow callbacks, unstable `children` JSX, or a subscribed Context value changing reference.",
+    "detailedExplanation": "`React.memo` checks props with shallow `Object.is()`. Passing `options={{ color: \"blue\" }}`, `onHover={() => ...}`, or JSX `children` creates brand-new references every render — defeating memoization. Internal `useContext()` updates also bypass `React.memo`.",
+    "tags": [
+      "react-memo",
+      "debugging",
+      "performance"
+    ],
+    "estimatedMinutes": 5,
+    "order": 123
+  },
+  {
+    "id": "react-q-124",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-rendering",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "What can and cannot be passed as props from a **React Server Component (RSC)** to a **Client Component**?",
+    "shortExplanation": "Props crossing the server→client boundary must be **serializable** (JSON-like values, Dates, Maps, JSX/Promises); plain functions and class instances cannot be passed.",
+    "detailedExplanation": "Event handlers like `onClick={() => ...}` cannot travel over the RSC flight stream from server to browser (Server Actions marked `\"use server\"` are the exception, serialized as reference stubs). Keep `\"use client\"` boundaries as low in the tree as possible to shrink shipped JS.",
+    "tags": [
+      "rsc",
+      "server-components",
+      "serialization",
+      "architecture"
+    ],
+    "estimatedMinutes": 6,
+    "order": 124
+  },
+  {
+    "id": "react-q-125",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-composition",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "How do you design a flexible `<Tabs>` **Compound Component** API using React Context so callers can arrange headers and panels freely?",
+    "shortExplanation": "Share `activeTab` and `setActiveTab` through a dedicated `TabsContext` inside `<Tabs>`, exposing `<Tabs.List>`, `<Tabs.Trigger>`, and `<Tabs.Panel>` sub-components.",
+    "detailedExplanation": "Compound components eliminate bloated prop APIs (`tabs`, `headerPosition`, `renderIcon`) by letting consumers compose JSX freely. Throw a clear error if a sub-component renders outside `<Tabs>` to make misuse obvious immediately.",
+    "tags": [
+      "compound-components",
+      "design-system",
+      "context",
+      "architecture"
+    ],
+    "estimatedMinutes": 7,
+    "order": 125
+  },
+  {
+    "id": "react-q-126",
+    "technologyId": "react",
+    "categoryId": "framework-internals",
+    "topicId": "react-hooks",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does `useId()` guarantee matching IDs across server rendering and client hydration — and why shouldn’t it be used as a list `key`?",
+    "shortExplanation": "`useId()` derives a deterministic ID from the component’s position in the React tree rather than a global counter.",
+    "detailedExplanation": "If you need `htmlFor`/`id` pairs for accessible labels on an SSR page, random or incrementing IDs cause hydration mismatches. `useId()` stays identical on server and client. Never use it as a list `key` — keys must come from the *data item* so reorders stay accurate.",
+    "tags": [
+      "useid",
+      "ssr",
+      "hydration",
+      "accessibility"
+    ],
+    "estimatedMinutes": 5,
+    "order": 126
+  },
+  {
+    "id": "react-q-127",
+    "technologyId": "react",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "react-code-splitting",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "What happens when a user deploys a new version of a code-split React web app while another user still has an old tab open and clicks a lazy-loaded route?",
+    "shortExplanation": "The old hashed JS chunk no longer exists on the server, causing a `ChunkLoadError` — handle it with an Error Boundary that prompts or performs a safe reload.",
+    "detailedExplanation": "Guard against infinite reload loops using a single `sessionStorage` flag before reloading, keep previous hashed assets briefly on the CDN during rollout, and wrap route `<Suspense>` trees in an Error Boundary that shows a calm \"Update available — reload\" fallback.",
+    "tags": [
+      "code-splitting",
+      "deployments",
+      "error-boundaries",
+      "architecture"
+    ],
+    "estimatedMinutes": 6,
+    "order": 127
   }
 ]

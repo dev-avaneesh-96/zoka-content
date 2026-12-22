@@ -2386,5 +2386,880 @@
     ],
     "estimatedMinutes": 3,
     "order": 106
+  },
+  {
+    "id": "js-q-107",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-variables",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "What happens if you reassign a property inside an object declared with `const`?",
+    "shortExplanation": "`const` locks the variable binding itself, not the contents inside an object or array.",
+    "detailedExplanation": "Declaring `const user = { name: \"Asha\" }` stops you from doing `user = {}`, because that reassigns the variable. Changing `user.name = \"Riya\"` still works because `user` points to the same object in memory.",
+    "codeExamples": [
+      {
+        "id": "js-q-107-ex",
+        "title": "Mutating a const object",
+        "language": "javascript",
+        "code": "const user = { name: \"Asha\" };\nuser.name = \"Riya\";\nconsole.log(user.name);",
+        "expectedOutput": "Riya"
+      }
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Throws a TypeError immediately",
+        "isCorrect": false,
+        "explanation": "TypeError happens only if you try to reassign the `user` variable itself (`user = {}`)."
+      },
+      {
+        "id": "b",
+        "text": "Succeeds and updates the property value",
+        "isCorrect": true,
+        "explanation": "`const` prevents reassigning the reference, not mutating object properties."
+      },
+      {
+        "id": "c",
+        "text": "Silently ignores the change",
+        "isCorrect": false,
+        "explanation": "That only happens on a frozen object (`Object.freeze`) in non-strict mode."
+      },
+      {
+        "id": "d",
+        "text": "Creates a brand-new copy of the object",
+        "isCorrect": false,
+        "explanation": "Property assignment mutates the existing object in place."
+      }
+    ],
+    "commonMistakes": [
+      "Assuming `const` makes objects or arrays deeply immutable."
+    ],
+    "bestPractices": [
+      "Use `Object.freeze()` (or a deep-freeze helper) when you need true immutability."
+    ],
+    "tags": [
+      "const",
+      "objects",
+      "immutability",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 107
+  },
+  {
+    "id": "js-q-108",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-equality",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does `console.log(NaN === NaN, Object.is(NaN, NaN), Object.is(-0, +0))` print?",
+    "shortExplanation": "Prints `false true false`.",
+    "detailedExplanation": "Per IEEE-754 rules, `NaN` is never strictly equal (`===`) to anything, including itself, while `-0 === +0` is `true`. `Object.is()` fixes both edge cases: it treats `NaN` as equal to `NaN` and distinguishes `-0` from `+0`.",
+    "codeExamples": [
+      {
+        "id": "js-q-108-ex",
+        "title": "Strict equality vs Object.is",
+        "language": "javascript",
+        "code": "console.log(NaN === NaN, Object.is(NaN, NaN), Object.is(-0, +0));",
+        "expectedOutput": "false true false"
+      }
+    ],
+    "commonMistakes": [
+      "Checking `x === NaN` instead of `Number.isNaN(x)`."
+    ],
+    "tags": [
+      "equality",
+      "object-is",
+      "nan",
+      "output-based"
+    ],
+    "estimatedMinutes": 3,
+    "order": 108
+  },
+  {
+    "id": "js-q-109",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does `console.log(Boolean([]), Boolean({}), Boolean(\"\"))` log?",
+    "shortExplanation": "Prints `true true false`.",
+    "detailedExplanation": "Every object in JavaScript — including empty arrays `[]` and empty objects `{}` — is truthy. Only the empty string `\"\"` (along with `false`, `0`, `-0`, `0n`, `null`, `undefined`, and `NaN`) is falsy.",
+    "codeExamples": [
+      {
+        "id": "js-q-109-ex",
+        "title": "Truthy objects vs empty string",
+        "language": "javascript",
+        "code": "console.log(Boolean([]), Boolean({}), Boolean(\"\"));",
+        "expectedOutput": "true true false"
+      }
+    ],
+    "commonMistakes": [
+      "Writing `if (items)` expecting it to be false for an empty array `[]`."
+    ],
+    "bestPractices": [
+      "Check `items.length > 0` for arrays and `Object.keys(obj).length > 0` for objects."
+    ],
+    "tags": [
+      "truthy",
+      "falsy",
+      "coercion",
+      "output-based"
+    ],
+    "estimatedMinutes": 2,
+    "order": 109
+  },
+  {
+    "id": "js-q-110",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "Which array method returns a **new** array containing only elements that pass a test function?",
+    "shortExplanation": "`Array.prototype.filter()` returns a new shallow array with only matching items.",
+    "detailedExplanation": "`filter()` keeps every element for which the callback returns a truthy value without mutating the original array. `find()` returns only the first matching element, `forEach()` returns `undefined`, and `some()` returns a boolean.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`find()`",
+        "isCorrect": false,
+        "explanation": "`find()` stops at and returns the first matching element, not an array."
+      },
+      {
+        "id": "b",
+        "text": "`filter()`",
+        "isCorrect": true,
+        "explanation": "`filter()` creates a new array of all elements matching the predicate."
+      },
+      {
+        "id": "c",
+        "text": "`forEach()`",
+        "isCorrect": false,
+        "explanation": "`forEach()` always returns `undefined`."
+      },
+      {
+        "id": "d",
+        "text": "`some()`",
+        "isCorrect": false,
+        "explanation": "`some()` returns `true` or `false`, not an array."
+      }
+    ],
+    "tags": [
+      "arrays",
+      "filter",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 110
+  },
+  {
+    "id": "js-q-111",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-objects-arrays",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What is the difference between `arr.slice(1, 3)` and `arr.splice(1, 2)` in terms of return value and mutation?",
+    "shortExplanation": "`slice()` returns a shallow copy without mutating the array; `splice()` mutates the array in place and returns the removed items.",
+    "detailedExplanation": "`slice(start, end)` stops *before* `end` and leaves the original array untouched. `splice(start, deleteCount, ...items)` deletes/inserts elements directly inside the original array.",
+    "codeExamples": [
+      {
+        "id": "js-q-111-ex",
+        "title": "slice vs splice mutation",
+        "language": "javascript",
+        "code": "const a = [\"x\", \"y\", \"z\", \"w\"];\nconsole.log(a.slice(1, 3), a);\nconsole.log(a.splice(1, 2), a);",
+        "expectedOutput": "[ 'y', 'z' ] [ 'x', 'y', 'z', 'w' ]\n[ 'y', 'z' ] [ 'x', 'w' ]"
+      }
+    ],
+    "commonMistakes": [
+      "Treating the second argument of `splice(start, count)` as an end index like `slice(start, end)`."
+    ],
+    "tags": [
+      "arrays",
+      "slice",
+      "splice",
+      "output-based"
+    ],
+    "estimatedMinutes": 3,
+    "order": 111
+  },
+  {
+    "id": "js-q-112",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-destructuring",
+    "type": "multiple-choice",
+    "difficulty": "beginner",
+    "prompt": "What does optional chaining `user?.address?.city` return if `user.address` is `undefined`?",
+    "shortExplanation": "It short-circuits and returns `undefined` instead of throwing a `TypeError`.",
+    "detailedExplanation": "Optional chaining (`?.`) checks if the value on the left is `null` or `undefined`. If it is, evaluation stops immediately and returns `undefined`. Combine it with `??` to provide a fallback value.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Throws `TypeError: Cannot read properties of undefined`",
+        "isCorrect": false,
+        "explanation": "Regular dot access throws; optional chaining prevents that error."
+      },
+      {
+        "id": "b",
+        "text": "`null`",
+        "isCorrect": false,
+        "explanation": "Optional chaining always returns `undefined` when short-circuiting."
+      },
+      {
+        "id": "c",
+        "text": "`undefined`",
+        "isCorrect": true,
+        "explanation": "Evaluation stops safely and yields `undefined`."
+      },
+      {
+        "id": "d",
+        "text": "`\"\"` (empty string)",
+        "isCorrect": false,
+        "explanation": "JavaScript never invents an empty string fallback automatically."
+      }
+    ],
+    "tags": [
+      "optional-chaining",
+      "es2020",
+      "mcq"
+    ],
+    "estimatedMinutes": 2,
+    "order": 112
+  },
+  {
+    "id": "js-q-113",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-string-problems",
+    "type": "coding",
+    "difficulty": "beginner",
+    "prompt": "Write a function `slugify(text)` that turns `\"Hello World! JS 2026\"` into `\"hello-world-js-2026\"`.",
+    "shortExplanation": "Lowercase, trim, replace non-alphanumeric runs with `-`, and strip leading/trailing hyphens.",
+    "detailedExplanation": "Clean whitespace and punctuation consistently with regex so URLs never contain spaces, double dashes, or trailing hyphens.\n\n**Complexity:** Time `O(n)`, Space `O(n)`.",
+    "codeExamples": [
+      {
+        "id": "js-q-113-ex",
+        "title": "URL slug generator",
+        "language": "javascript",
+        "code": "function slugify(text) {\n  return String(text)\n    .toLowerCase()\n    .trim()\n    .replace(/[^a-z0-9]+/g, \"-\")\n    .replace(/^-+|-+$/g, \"\");\n}\nconsole.log(slugify(\"  Hello World! JS 2026  \"));",
+        "expectedOutput": "hello-world-js-2026"
+      }
+    ],
+    "commonMistakes": [
+      "Using `.replace(\" \", \"-\")`, which replaces only the first space and leaves punctuation."
+    ],
+    "tags": [
+      "strings",
+      "regex",
+      "coding"
+    ],
+    "estimatedMinutes": 4,
+    "order": 113
+  },
+  {
+    "id": "js-q-114",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "output-based",
+    "difficulty": "beginner",
+    "prompt": "What does `console.log(typeof null, typeof [], Array.isArray([]))` print, and why?",
+    "shortExplanation": "Prints `object object true`.",
+    "detailedExplanation": "Because of a historic bug from JavaScript’s very first implementation, `typeof null` returns `\"object\"`. Arrays are also objects, so `typeof []` returns `\"object\"`. Use `val === null` to check for `null`, and `Array.isArray(val)` to check for arrays reliably (even across iframes).",
+    "codeExamples": [
+      {
+        "id": "js-q-114-ex",
+        "title": "Checking null and arrays accurately",
+        "language": "javascript",
+        "code": "console.log(typeof null, typeof [], Array.isArray([]));",
+        "expectedOutput": "object object true"
+      }
+    ],
+    "commonMistakes": [
+      "Checking `typeof value === \"object\"` without guarding `value !== null`."
+    ],
+    "tags": [
+      "typeof",
+      "null",
+      "arrays",
+      "output-based"
+    ],
+    "estimatedMinutes": 2,
+    "order": 114
+  },
+  {
+    "id": "js-q-115",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-functions",
+    "type": "coding",
+    "difficulty": "intermediate",
+    "prompt": "Polyfill `Array.prototype.myMap` so it skips sparse holes and passes `(value, index, array)` to the callback.",
+    "shortExplanation": "Allocate a result array of the same length, check `Object.prototype.hasOwnProperty.call(this, i)`, and apply `thisArg`.",
+    "detailedExplanation": "A proper `map` polyfill respects `thisArg` and preserves sparse array holes (`[1, , 3]`). Checking `i in this` (or `hasOwnProperty` for own slots) avoids calling `callback` on empty slots.\n\n**Complexity:** Time `O(n)`, Space `O(n)`.",
+    "codeExamples": [
+      {
+        "id": "js-q-115-ex",
+        "title": "myMap polyfill",
+        "language": "javascript",
+        "code": "Array.prototype.myMap = function (cb, thisArg) {\n  const out = new Array(this.length);\n  for (let i = 0; i < this.length; i += 1) {\n    if (Object.prototype.hasOwnProperty.call(this, i)) {\n      out[i] = cb.call(thisArg, this[i], i, this);\n    }\n  }\n  return out;\n};\nconsole.log([1, 2, 3].myMap((x) => x * 2));",
+        "expectedOutput": "[ 2, 4, 6 ]"
+      }
+    ],
+    "commonMistakes": [
+      "Using `out.push(...)`, which turns sparse holes into dense slots and shifts indices."
+    ],
+    "tags": [
+      "polyfill",
+      "arrays",
+      "map",
+      "coding"
+    ],
+    "estimatedMinutes": 6,
+    "order": 115
+  },
+  {
+    "id": "js-q-116",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-data-types",
+    "type": "output-based",
+    "difficulty": "intermediate",
+    "prompt": "Why does `0.1 + 0.2 === 0.3` return `false`, and how do you compare decimal numbers safely?",
+    "shortExplanation": "IEEE-754 binary floating-point rounding produces `0.30000000000000004`.",
+    "detailedExplanation": "JavaScript numbers are 64-bit binary floats, so base-10 fractions like `0.1` and `0.2` cannot be represented exactly. Compare using `Math.abs(a - b) < Number.EPSILON`, or store money in integer minor units (e.g., paise/cents) to avoid rounding drift altogether.",
+    "codeExamples": [
+      {
+        "id": "js-q-116-ex",
+        "title": "Floating-point comparison",
+        "language": "javascript",
+        "code": "console.log(0.1 + 0.2 === 0.3);\nconsole.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON);",
+        "expectedOutput": "false\ntrue"
+      }
+    ],
+    "bestPractices": [
+      "Store currency amounts as integers (cents/paise) instead of floats."
+    ],
+    "tags": [
+      "numbers",
+      "ieee-754",
+      "output-based"
+    ],
+    "estimatedMinutes": 3,
+    "order": 116
+  },
+  {
+    "id": "js-q-117",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-promises",
+    "type": "multiple-choice",
+    "difficulty": "intermediate",
+    "prompt": "What does `Promise.withResolvers()` return?",
+    "shortExplanation": "An object `{ promise, resolve, reject }` so you can settle the Promise from outside the executor.",
+    "detailedExplanation": "Added in ES2024, `Promise.withResolvers()` removes the boilerplate of assigning `let resolve, reject; const p = new Promise((res, rej) => { resolve = res; reject = rej; });`. Useful for streams, deferred queues, and event-to-Promise adapters.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An array `[promise, resolve, reject]`",
+        "isCorrect": false,
+        "explanation": "It returns a plain object with named properties, not a tuple array."
+      },
+      {
+        "id": "b",
+        "text": "An object `{ promise, resolve, reject }`",
+        "isCorrect": true,
+        "explanation": "Matches the MDN/ECMAScript ES2024 specification."
+      },
+      {
+        "id": "c",
+        "text": "A pre-fulfilled Promise wrapping a resolver map",
+        "isCorrect": false,
+        "explanation": "The returned `promise` starts pending."
+      },
+      {
+        "id": "d",
+        "text": "A cancellable `AbortController` pair",
+        "isCorrect": false,
+        "explanation": "Use `new AbortController()` for cancellation."
+      }
+    ],
+    "tags": [
+      "promises",
+      "es2024",
+      "mcq"
+    ],
+    "estimatedMinutes": 3,
+    "order": 117
+  },
+  {
+    "id": "js-q-118",
+    "technologyId": "javascript",
+    "categoryId": "programming-logic",
+    "topicId": "js-copying",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "prompt": "Compare `structuredClone()` and `JSON.parse(JSON.stringify())` for deep cloning.",
+    "shortExplanation": "`structuredClone()` handles `Date`, `Map`, `Set`, `RegExp`, and circular references; JSON drops or crashes on them.",
+    "detailedExplanation": "Use `structuredClone(value)` in modern browsers and Node 17+. It preserves `Date` instances, `Map`, `Set`, `ArrayBuffer`, `undefined` values in objects, and circular links. Both methods **cannot** clone functions or DOM nodes (`structuredClone` throws `DataCloneError` on functions).",
+    "codeExamples": [
+      {
+        "id": "js-q-118-ex",
+        "title": "Circular reference with structuredClone",
+        "language": "javascript",
+        "code": "const node = { name: \"root\", created: new Date(\"2026-01-01\") };\nnode.self = node;\nconst copy = structuredClone(node);\nconsole.log(copy !== node, copy.self === copy, copy.created instanceof Date);",
+        "expectedOutput": "true true true"
+      }
+    ],
+    "commonMistakes": [
+      "Passing objects containing functions or class methods into `structuredClone()`."
+    ],
+    "tags": [
+      "deep-copy",
+      "structured-clone",
+      "comparison"
+    ],
+    "estimatedMinutes": 4,
+    "order": 118
+  },
+  {
+    "id": "js-q-119",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-this-keyword",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Polyfill `Function.prototype.myBind` so it supports partial arguments **and** works correctly when called with `new`.",
+    "shortExplanation": "Check `this instanceof boundFn` inside the wrapper so constructor calls keep their new instance as `this`.",
+    "detailedExplanation": "Simple `bind` polyfills forget the `new` rule: when a bound function is invoked with `new`, the newly created instance must become `this` (ignoring the pre-bound context) while still keeping the prototype chain.\n\n**Complexity:** Time `O(args)`, Space `O(args)`.",
+    "codeExamples": [
+      {
+        "id": "js-q-119-ex",
+        "title": "myBind handling new constructor calls",
+        "language": "javascript",
+        "code": "Function.prototype.myBind = function (context, ...presetArgs) {\n  const targetFn = this;\n  function bound(...callArgs) {\n    const isNew = this instanceof bound;\n    return targetFn.apply(isNew ? this : context, [...presetArgs, ...callArgs]);\n  }\n  if (targetFn.prototype) {\n    bound.prototype = Object.create(targetFn.prototype);\n  }\n  return bound;\n};\nfunction Person(role, name) { this.role = role; this.name = name; }\nconst Dev = Person.myBind({ ignored: true }, \"Engineer\");\nconsole.log(new Dev(\"Asha\").role, new Dev(\"Asha\").name);",
+        "expectedOutput": "Engineer Asha"
+      }
+    ],
+    "commonMistakes": [
+      "Using an arrow function for `bound` — arrow functions cannot be called with `new`."
+    ],
+    "tags": [
+      "polyfill",
+      "bind",
+      "this",
+      "coding"
+    ],
+    "estimatedMinutes": 8,
+    "order": 119
+  },
+  {
+    "id": "js-q-120",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-promise-combinators",
+    "type": "coding",
+    "difficulty": "senior",
+    "prompt": "Implement a `promiseAny(promises)` polyfill that resolves with the first fulfilled value and rejects with `AggregateError` if all fail.",
+    "shortExplanation": "Resolve on the first fulfillment; track rejection count and reject with `new AggregateError(errors, ...)` only when every input rejects.",
+    "detailedExplanation": "Unlike `Promise.all` (which fails fast on the first rejection), `Promise.any` ignores rejections until all promises fail, preserving rejection order in `errors`.\n\n**Complexity:** Time `O(n)`, Space `O(n)`.",
+    "codeExamples": [
+      {
+        "id": "js-q-120-ex",
+        "title": "Promise.any polyfill",
+        "language": "javascript",
+        "code": "function promiseAny(iterable) {\n  const items = Array.from(iterable);\n  return new Promise((resolve, reject) => {\n    if (items.length === 0) {\n      reject(new AggregateError([], \"All promises were rejected\"));\n      return;\n    }\n    const errors = new Array(items.length);\n    let failed = 0;\n    items.forEach((item, idx) => {\n      Promise.resolve(item).then(resolve, (err) => {\n        errors[idx] = err;\n        failed += 1;\n        if (failed === items.length) {\n          reject(new AggregateError(errors, \"All promises were rejected\"));\n        }\n      });\n    });\n  });\n}\npromiseAny([Promise.reject(\"e1\"), Promise.resolve(\"winner\")]).then(console.log);",
+        "expectedOutput": "winner"
+      }
+    ],
+    "tags": [
+      "polyfill",
+      "promises",
+      "promise-any",
+      "coding"
+    ],
+    "estimatedMinutes": 7,
+    "order": 120
+  },
+  {
+    "id": "js-q-121",
+    "technologyId": "javascript",
+    "categoryId": "fundamentals-and-concepts",
+    "topicId": "js-modules",
+    "type": "conceptual",
+    "difficulty": "senior",
+    "prompt": "What are **live bindings** in ES Modules, and how do they differ from CommonJS `require()` exports?",
+    "shortExplanation": "ES Modules export live read-only links to the original variable; CommonJS copies primitive values at `require()` time.",
+    "detailedExplanation": "If an ES module exports `export let count = 0` and later increments `count += 1`, every importer immediately sees `count === 1` through the live binding. Importers cannot reassign `count` directly. In CommonJS, `module.exports = { count }` copies the primitive value `0` once, so later internal updates do not show up on the destructured import.",
+    "commonMistakes": [
+      "Trying to reassign an imported ES module variable from the consumer file (throws `TypeError`)."
+    ],
+    "tags": [
+      "esm",
+      "commonjs",
+      "modules",
+      "live-bindings"
+    ],
+    "estimatedMinutes": 5,
+    "order": 121
+  },
+  {
+    "id": "js-q-122",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-promise-combinators",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Implement a `promiseRace(promises)` polyfill and explain what happens when passed an empty iterable.",
+    "shortExplanation": "Wrap each item in `Promise.resolve()` and forward both fulfill and reject to the outer Promise; an empty array stays pending forever.",
+    "detailedExplanation": "Per the ECMAScript spec, `Promise.race([])` never settles (stays pending forever) because no input can win the race. Also, non-Promise values in the iterable must be wrapped via `Promise.resolve()` so they settle asynchronously on the microtask queue.\n\n**Complexity:** Time `O(n)`, Space `O(1)` extra.",
+    "codeExamples": [
+      {
+        "id": "js-q-122-ex",
+        "title": "Promise.race polyfill",
+        "language": "javascript",
+        "code": "function promiseRace(iterable) {\n  return new Promise((resolve, reject) => {\n    for (const item of iterable) {\n      Promise.resolve(item).then(resolve, reject);\n    }\n  });\n}\npromiseRace([new Promise((r) => setTimeout(() => r(\"slow\"), 40)), Promise.resolve(\"fast\")]).then(console.log);",
+        "expectedOutput": "fast"
+      }
+    ],
+    "tags": [
+      "promises",
+      "race",
+      "polyfill",
+      "coding"
+    ],
+    "estimatedMinutes": 6,
+    "order": 122
+  },
+  {
+    "id": "js-q-123",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-prototypes",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Explain what the `new` operator does internally and implement a `myNew(Constructor, ...args)` helper.",
+    "shortExplanation": "Create an object linked to `Constructor.prototype`, invoke `Constructor` with it as `this`, and return an object result if returned (otherwise the new instance).",
+    "detailedExplanation": "If a constructor explicitly returns a non-null object or function, `new` returns that object instead of `this`. Returning a primitive (`42`, `\"hi\"`, `null`) is ignored and the created instance is returned.",
+    "codeExamples": [
+      {
+        "id": "js-q-123-ex",
+        "title": "myNew helper",
+        "language": "javascript",
+        "code": "function myNew(Ctor, ...args) {\n  const instance = Object.create(Ctor.prototype);\n  const result = Ctor.apply(instance, args);\n  const isObject = result !== null && (typeof result === \"object\" || typeof result === \"function\");\n  return isObject ? result : instance;\n}\nfunction Car(brand) { this.brand = brand; }\nconsole.log(myNew(Car, \"Tata\") instanceof Car, myNew(Car, \"Tata\").brand);",
+        "expectedOutput": "true Tata"
+      }
+    ],
+    "tags": [
+      "prototypes",
+      "new",
+      "internals",
+      "coding"
+    ],
+    "estimatedMinutes": 6,
+    "order": 123
+  },
+  {
+    "id": "js-q-124",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-prototypes",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Implement `myInstanceof(value, Constructor)` without using the `instanceof` operator.",
+    "shortExplanation": "Walk `Object.getPrototypeOf()` upward until hitting `Constructor.prototype` (`true`) or `null` (`false`).",
+    "detailedExplanation": "Primitives always return `false` for `instanceof`. Walking the prototype chain directly mirrors `OrdinaryHasInstance` for standard constructors (excluding custom `Symbol.hasInstance`).\n\n**Complexity:** Time `O(chain depth)`, Space `O(1)`.",
+    "codeExamples": [
+      {
+        "id": "js-q-124-ex",
+        "title": "myInstanceof implementation",
+        "language": "javascript",
+        "code": "function myInstanceof(value, Ctor) {\n  if (value === null || (typeof value !== \"object\" && typeof value !== \"function\")) {\n    return false;\n  }\n  let proto = Object.getPrototypeOf(value);\n  while (proto !== null) {\n    if (proto === Ctor.prototype) return true;\n    proto = Object.getPrototypeOf(proto);\n  }\n  return false;\n}\nconsole.log(myInstanceof([], Array), myInstanceof([], Object), myInstanceof(5, Number));",
+        "expectedOutput": "true true false"
+      }
+    ],
+    "tags": [
+      "prototypes",
+      "instanceof",
+      "coding"
+    ],
+    "estimatedMinutes": 5,
+    "order": 124
+  },
+  {
+    "id": "js-q-125",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "topicId": "js-memory-management",
+    "type": "conceptual",
+    "difficulty": "expert",
+    "prompt": "How does generational garbage collection (Scavenger vs Mark-Sweep-Compact) work in V8?",
+    "shortExplanation": "V8 splits objects into a small Young Generation (fast copying Scavenger) and a large Old Generation (Mark-Sweep-Compact).",
+    "detailedExplanation": "Most objects die young (temporary arrays, closures, event objects). The **Scavenger** copies surviving objects from the active semi-space to the inactive semi-space in `O(survivors)` time, dropping dead ones for free. Objects surviving two cycles promote to the **Old Generation**, where concurrent/incremental **Mark-Sweep-Compact** traces live objects from GC roots, frees unreachable memory, and compacts fragmentation so the main thread rarely pauses.",
+    "bestPractices": [
+      "Avoid allocating huge temporary arrays inside tight animation/scroll loops to prevent GC jank."
+    ],
+    "tags": [
+      "v8",
+      "gc",
+      "memory",
+      "internals"
+    ],
+    "estimatedMinutes": 7,
+    "order": 125
+  },
+  {
+    "id": "js-q-126",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-generators-iterators",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Make a plain object iterable with `for...of` using `[Symbol.iterator]`, and explain when to use `for await...of` instead.",
+    "shortExplanation": "Define a `[Symbol.iterator]()` method returning `{ next() }`; use `for await...of` for async streams returning Promises of `{ value, done }`.",
+    "detailedExplanation": "Any object implementing `[Symbol.iterator]` works with `for...of`, spread `[...obj]`, and array destructuring. Async iterables implement `[Symbol.asyncIterator]` and pair with `async function*` generators to consume paginated APIs or streams sequentially without loading everything into memory.",
+    "codeExamples": [
+      {
+        "id": "js-q-126-ex",
+        "title": "Custom iterable range object",
+        "language": "javascript",
+        "code": "const range = {\n  from: 1,\n  to: 3,\n  [Symbol.iterator]() {\n    let current = this.from;\n    const end = this.to;\n    return {\n      next: () => (current <= end ? { value: current++, done: false } : { done: true }),\n    };\n  },\n};\nconsole.log([...range]);",
+        "expectedOutput": "[ 1, 2, 3 ]"
+      }
+    ],
+    "tags": [
+      "iterators",
+      "symbol",
+      "generators",
+      "coding"
+    ],
+    "estimatedMinutes": 6,
+    "order": 126
+  },
+  {
+    "id": "js-q-127",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-microtasks-macrotasks",
+    "type": "comparison",
+    "difficulty": "expert",
+    "prompt": "Compare scheduling work with `queueMicrotask`, `setTimeout(0)`, `requestAnimationFrame`, and `requestIdleCallback`.",
+    "shortExplanation": "Microtasks run before paint; `rAF` runs right before paint; `setTimeout(0)` runs in a later task; `requestIdleCallback` waits for spare frame time.",
+    "detailedExplanation": "- **`queueMicrotask`**: Urgent follow-up work inside the current turn (drains before paint — can starve UI if abused).\n- **`requestAnimationFrame`**: Visual animations synced to display refresh (typically 60/120Hz).\n- **`setTimeout(fn, 0)`**: Next macrotask turn (clamped to >=4ms when nested >5 times).\n- **`requestIdleCallback`**: Low-priority analytics/prefetch when the browser has idle budget before the next frame.",
+    "tags": [
+      "event-loop",
+      "scheduling",
+      "raf",
+      "performance"
+    ],
+    "estimatedMinutes": 6,
+    "order": 127
+  },
+  {
+    "id": "js-q-128",
+    "technologyId": "javascript",
+    "categoryId": "architecture-and-design-patterns",
+    "topicId": "js-objects-arrays",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Use `Proxy` to build a validated config object that rejects unknown keys and enforces positive numbers for `timeout`.",
+    "shortExplanation": "Intercept property writes with a `set` trap and throw descriptive errors before mutating the target.",
+    "detailedExplanation": "`Proxy` lets you wrap objects to intercept `get`, `set`, `has`, and `deleteProperty` without polluting the target prototype. Always use `Reflect.set(target, prop, value, receiver)` to preserve getter/setter `this` semantics.",
+    "codeExamples": [
+      {
+        "id": "js-q-128-ex",
+        "title": "Proxy config validator",
+        "language": "javascript",
+        "code": "function createConfig(initial) {\n  const allowed = new Set(Object.keys(initial));\n  return new Proxy({ ...initial }, {\n    set(target, prop, value, receiver) {\n      if (!allowed.has(prop)) throw new Error(`Unknown key: ${String(prop)}`);\n      if (prop === \"timeout\" && (typeof value !== \"number\" || value <= 0)) {\n        throw new RangeError(\"timeout must be positive\");\n      }\n      return Reflect.set(target, prop, value, receiver);\n    },\n  });\n}\nconst cfg = createConfig({ timeout: 5000 });\ncfg.timeout = 3000;\nconsole.log(cfg.timeout);",
+        "expectedOutput": "3000"
+      }
+    ],
+    "tags": [
+      "proxy",
+      "reflect",
+      "validation",
+      "coding"
+    ],
+    "estimatedMinutes": 7,
+    "order": 128
+  },
+  {
+    "id": "js-q-129",
+    "technologyId": "javascript",
+    "categoryId": "real-world-scenarios",
+    "topicId": "js-async-coding",
+    "type": "scenario-based",
+    "difficulty": "expert",
+    "prompt": "How do you combine a user cancel button and a 5-second timeout cleanly on a single `fetch` call?",
+    "shortExplanation": "Combine a manual `AbortController` signal with `AbortSignal.timeout(5000)` using `AbortSignal.any([...])`.",
+    "detailedExplanation": "`AbortSignal.any([userController.signal, AbortSignal.timeout(5000)])` produces one composite signal that aborts as soon as *either* source fires — with zero manual `setTimeout` cleanup leaks. In older runtimes without `AbortSignal.any`, fall back to a shared `AbortController` plus `clearTimeout` in `.finally()`.",
+    "codeExamples": [
+      {
+        "id": "js-q-129-ex",
+        "title": "Composite AbortSignal pattern",
+        "language": "javascript",
+        "code": "async function fetchWithCancel(url, userSignal, ms = 5000) {\n  const timeoutSignal = AbortSignal.timeout(ms);\n  const signal = userSignal\n    ? AbortSignal.any([userSignal, timeoutSignal])\n    : timeoutSignal;\n  const res = await fetch(url, { signal });\n  return res.json();\n}"
+      }
+    ],
+    "tags": [
+      "abort-controller",
+      "fetch",
+      "timeouts",
+      "scenario"
+    ],
+    "estimatedMinutes": 6,
+    "order": 129
+  },
+  {
+    "id": "js-q-130",
+    "technologyId": "javascript",
+    "categoryId": "framework-internals",
+    "topicId": "js-modules",
+    "type": "architecture",
+    "difficulty": "expert",
+    "prompt": "Why do circular imports behave differently in ES Modules vs CommonJS, and how do you break them cleanly?",
+    "shortExplanation": "ESM resolves bindings statically before running module bodies (uninitialized `let`/`const` hit TDZ); CJS executes dynamically and can expose partially populated `exports`.",
+    "detailedExplanation": "In a cycle `A -> B -> A`, ESM lets function declarations work across the cycle because they hoist, while reading a `const` before `A` finishes throws `ReferenceError` (TDZ). In CJS, `B` receives whatever `A` attached to `module.exports` *before* requiring `B`. Break cycles by extracting shared contracts/helpers into a leaf module `C`, or using lazy dynamic `import()`.",
+    "tags": [
+      "modules",
+      "circular-imports",
+      "architecture"
+    ],
+    "estimatedMinutes": 7,
+    "order": 130
+  },
+  {
+    "id": "js-q-131",
+    "technologyId": "javascript",
+    "categoryId": "debugging-and-troubleshooting",
+    "topicId": "js-event-loop",
+    "type": "output-based",
+    "difficulty": "expert",
+    "prompt": "Predict the exact output when `Promise.resolve().finally()` throws or returns a value inside a chain.",
+    "shortExplanation": "A normal return inside `.finally()` is **ignored** (the original value passes through), while throwing replaces the outcome.",
+    "detailedExplanation": "`.finally()` is designed purely for side-effect cleanup. If it returns `\"ignored\"`, the chain still passes `\"ok\"` forward. Only returning a rejected Promise or throwing synchronously overrides the downstream value.",
+    "codeExamples": [
+      {
+        "id": "js-q-131-ex",
+        "title": "finally return value vs throw",
+        "language": "javascript",
+        "code": "Promise.resolve(\"ok\")\n  .finally(() => \"ignored\")\n  .then((v) => console.log(\"pass:\", v))\n  .then(() => Promise.resolve(\"ok2\"))\n  .finally(() => { throw new Error(\"boom\"); })\n  .catch((e) => console.log(\"err:\", e.message));",
+        "expectedOutput": "pass: ok\nerr: boom"
+      }
+    ],
+    "tags": [
+      "promises",
+      "finally",
+      "output-based"
+    ],
+    "estimatedMinutes": 5,
+    "order": 131
+  },
+  {
+    "id": "js-q-132",
+    "technologyId": "javascript",
+    "categoryId": "coding-problems",
+    "topicId": "js-object-problems",
+    "type": "coding",
+    "difficulty": "expert",
+    "prompt": "Write a `deepFreeze(obj)` helper that handles nested objects and circular references safely.",
+    "shortExplanation": "Track visited objects in a `WeakSet`, freeze the current object, then recursively freeze every nested object value.",
+    "detailedExplanation": "Without a `WeakSet` guard, circular references (`a.self = a`) cause infinite recursion (`RangeError: Maximum call stack size exceeded`). Check `Reflect.ownKeys(obj)` so symbol-keyed properties are also frozen.\n\n**Complexity:** Time `O(V + E)`, Space `O(V)`.",
+    "codeExamples": [
+      {
+        "id": "js-q-132-ex",
+        "title": "Circular-safe deepFreeze",
+        "language": "javascript",
+        "code": "function deepFreeze(obj, seen = new WeakSet()) {\n  if (obj === null || typeof obj !== \"object\" || seen.has(obj)) return obj;\n  seen.add(obj);\n  Object.freeze(obj);\n  for (const key of Reflect.ownKeys(obj)) {\n    deepFreeze(obj[key], seen);\n  }\n  return obj;\n}\nconst data = { nested: { a: 1 } };\ndata.self = data;\ndeepFreeze(data);\nconsole.log(Object.isFrozen(data), Object.isFrozen(data.nested));",
+        "expectedOutput": "true true"
+      }
+    ],
+    "tags": [
+      "freeze",
+      "weakset",
+      "recursion",
+      "coding"
+    ],
+    "estimatedMinutes": 6,
+    "order": 132
+  },
+  {
+    "id": "js-q-133",
+    "technologyId": "javascript",
+    "categoryId": "performance-optimization",
+    "topicId": "js-async-coding",
+    "type": "practical-implementation",
+    "difficulty": "expert",
+    "prompt": "Design an in-memory TTL (time-to-live) cache in JavaScript supporting `set(k, v, ttlMs)`, `get(k)`, and automatic expiry cleanup.",
+    "shortExplanation": "Store `{ value, expiresAt }` in a `Map`; expire lazily on `get()` and evict expired entries safely without leaking timers per key.",
+    "detailedExplanation": "Creating one `setTimeout` per key hurts memory and CPU at high scale. Storing `expiresAt = Date.now() + ttlMs` lets `get()` check validity in `O(1)` time, optionally paired with a single periodic sweep timer (or `unref()` in Node).",
+    "codeExamples": [
+      {
+        "id": "js-q-133-ex",
+        "title": "Map-backed TTL cache",
+        "language": "javascript",
+        "code": "class TTLCache {\n  constructor() {\n    this.store = new Map();\n  }\n  set(key, value, ttlMs) {\n    this.store.set(key, { value, expiresAt: Date.now() + ttlMs });\n  }\n  get(key) {\n    const entry = this.store.get(key);\n    if (!entry) return undefined;\n    if (Date.now() > entry.expiresAt) {\n      this.store.delete(key);\n      return undefined;\n    }\n    return entry.value;\n  }\n}\nconst cache = new TTLCache();\ncache.set(\"token\", \"abc\", 1000);\nconsole.log(cache.get(\"token\"));",
+        "expectedOutput": "abc"
+      }
+    ],
+    "tags": [
+      "cache",
+      "ttl",
+      "map",
+      "practical-implementation"
+    ],
+    "estimatedMinutes": 7,
+    "order": 133
+  },
+  {
+    "id": "js-q-134",
+    "technologyId": "javascript",
+    "categoryId": "memory-management",
+    "topicId": "js-event-delegation",
+    "type": "multiple-choice",
+    "difficulty": "expert",
+    "prompt": "In the DOM event model, if a parent registers a listener with `{ capture: true }` and a child registers a bubbling listener, which fires first when the child is clicked?",
+    "shortExplanation": "The **capturing** listener on the parent fires first during the capture phase, before the event reaches the target and bubbles back up.",
+    "detailedExplanation": "DOM events travel in three phases: (1) **Capture** (`window → parent → target`), (2) **Target** (at the clicked node), and (3) **Bubble** (`target → parent → window`). Listeners with `{ capture: true }` intercept the event on the way down.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The child’s bubbling listener fires first",
+        "isCorrect": false,
+        "explanation": "Bubbling happens *after* capture and target phases."
+      },
+      {
+        "id": "b",
+        "text": "The parent’s capturing listener fires first",
+        "isCorrect": true,
+        "explanation": "Capture travels top-down from `window` to the target before bubbling starts."
+      },
+      {
+        "id": "c",
+        "text": "They fire in random browser-dependent order",
+        "isCorrect": false,
+        "explanation": "The W3C UI Events specification strictly defines capture → target → bubble."
+      },
+      {
+        "id": "d",
+        "text": "Only the child fires because capture blocks target events",
+        "isCorrect": false,
+        "explanation": "Capture does not stop propagation unless `event.stopPropagation()` is called."
+      }
+    ],
+    "tags": [
+      "dom",
+      "events",
+      "capture",
+      "bubble",
+      "mcq"
+    ],
+    "estimatedMinutes": 4,
+    "order": 134
   }
 ]
